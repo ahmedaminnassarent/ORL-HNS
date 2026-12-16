@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ORL-HNS-SB-Notebook</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ORL-HNS Library">
+<meta name="application-name" content="SB Notebook">
+<meta name="theme-color" content="#13294b">
+<meta name="author" content="Ahmed Amin Nassar">
+<meta name="description" content="ORL-HNS SB Notebook: clinic and theatre companion to Scott-Brown's Otorhinolaryngology and Head and Neck Surgery, 9th edition. Created by Ahmed Amin Nassar.">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a university-press title page (series line, title, author, affiliation, imprint, contents by Part)
+   opening onto a phone-first reader: navy bar with a gold hairline, one reading column, sheets set like
+   textbook pages with ruled tables and colour-keyed callouts. Bold place: the title page; everything else quiet. */
+:root{
+  --paper:#f3f4f7; --card:#ffffff; --ink:#17213a; --muted:#5a6378; --line:#dbe0e9;
+  --navy:#13294b; --gold:#a9822f; --navy-t:#e8ecf4; --gold-t:#f6efdf; --bar:#13294b; --bar-ink:#ffffff;
+  --c-blue:#1f4f8f; --c-red:#a3212b; --c-green:#1e6b3c; --c-purple:#5a3a8c; --c-orange:#91540b; --c-teal:#0d6a62; --c-brown:#6e4c2c;
+  --t-blue:#edf2f9; --t-red:#fbeeee; --t-green:#ebf5ee; --t-purple:#f3effa; --t-orange:#fbf2e6; --t-teal:#e7f4f2;
+  --hl:rgba(236,196,74,.42); --plate:#ffffff;
+  --display:"EB Garamond", Garamond, "Iowan Old Style", "Times New Roman", serif;
+  --body:"Atkinson Hyperlegible", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fs:16.5px; --r:12px; --sat:env(safe-area-inset-top); --sab:env(safe-area-inset-bottom);
+  --sal:env(safe-area-inset-left); --sar:env(safe-area-inset-right);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0c1220; --card:#141c2a; --ink:#e6eaf2; --muted:#a0a8ba; --line:#273145;
+    --navy:#9db8e8; --gold:#d6b26a; --navy-t:#1a2438; --gold-t:#2a2417; --bar:#0b1a33; --bar-ink:#f2f4f8;
+    --c-blue:#89b1e8; --c-red:#f08b8b; --c-green:#7cca97; --c-purple:#bca2ec; --c-orange:#efb067; --c-teal:#70d0c3; --c-brown:#d4ad86;
+    --t-blue:#152438; --t-red:#311a1d; --t-green:#13291d; --t-purple:#211b33; --t-orange:#2d2214; --t-teal:#10282a;
+    --hl:rgba(214,178,106,.30); --plate:#f7f7f4;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0c1220; --card:#141c2a; --ink:#e6eaf2; --muted:#a0a8ba; --line:#273145;
+  --navy:#9db8e8; --gold:#d6b26a; --navy-t:#1a2438; --gold-t:#2a2417; --bar:#0b1a33; --bar-ink:#f2f4f8;
+  --c-blue:#89b1e8; --c-red:#f08b8b; --c-green:#7cca97; --c-purple:#bca2ec; --c-orange:#efb067; --c-teal:#70d0c3; --c-brown:#d4ad86;
+  --t-blue:#152438; --t-red:#311a1d; --t-green:#13291d; --t-purple:#211b33; --t-orange:#2d2214; --t-teal:#10282a;
+  --hl:rgba(214,178,106,.30); --plate:#f7f7f4;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--body);min-height:100%}
+a{color:var(--c-blue)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.sc{font-variant-caps:all-small-caps;letter-spacing:.09em}
+.tab-n{font-variant-numeric:tabular-nums}
+
+/* ---------- app frame ---------- */
+.bar{position:sticky;top:0;z-index:30;background:var(--bar);color:var(--bar-ink);border-bottom:2px solid var(--gold);
+  padding:calc(var(--sat) + 8px) calc(var(--sar) + 12px) 8px calc(var(--sal) + 12px);display:flex;align-items:center;gap:8px;min-height:56px}
+.bar .bt{flex:1;min-width:0}
+.bar .eb{display:block;font:500 13px/1.1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#d9c08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar h1{margin:1px 0 0;font:600 19px/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;border:0;border-radius:10px;background:rgba(255,255,255,.10);color:var(--bar-ink);padding:0 10px}
+.ib svg{width:20px;height:20px}
+.ib[hidden]{display:none}
+.ib.aa{font:600 17px var(--display);letter-spacing:.02em}
+main{max-width:740px;margin:0 auto;padding:16px calc(var(--sar) + 16px) calc(var(--sab) + 96px) calc(var(--sal) + 16px)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:flex;
+  padding:6px calc(var(--sar) + 4px) calc(var(--sab) + 6px) calc(var(--sal) + 4px)}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--muted);font-size:11.5px;font-weight:700;padding:5px 0 3px;border-radius:10px}
+.tabs svg{width:23px;height:23px}
+.tabs a.on{color:var(--navy);background:var(--navy-t)}
+.panel{position:fixed;z-index:40;right:calc(var(--sar) + 12px);top:calc(var(--sat) + 62px);width:min(300px,calc(100vw - 24px));background:var(--card);
+  border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(10,20,40,.22);padding:14px}
+.panel[hidden]{display:none}
+.panel h3{margin:0 0 8px;font:600 18px var(--display)}
+.steps{display:flex;gap:6px}
+.steps button{flex:1;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-family:var(--display);font-weight:600}
+.steps button.on{background:var(--navy);color:var(--card);border-color:var(--navy)}
+.note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+
+/* ---------- shared blocks ---------- */
+h2.v{font:600 28px/1.15 var(--display);margin:4px 0 6px;text-wrap:balance}
+.eyebrow{font:500 13.5px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0}
+.lead{color:var(--muted);margin:4px 0 14px}
+.rule{height:1px;background:var(--line);border:0;margin:22px 0}
+.sect{margin:26px 0 10px;display:flex;align-items:baseline;gap:10px}
+.sect h3{margin:0;font:600 21px/1.2 var(--display)}
+.sect .cnt{color:var(--muted);font-size:13.5px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.list a,.list .row{display:flex;gap:12px;align-items:baseline;padding:12px 14px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line)}
+.list > :first-child{border-top:0}
+.list .no{flex:none;min-width:46px;font:600 15px var(--display);color:var(--gold);font-variant-numeric:tabular-nums}
+.list .tt{flex:1;min-width:0}
+.list .tt small{display:block;color:var(--muted);font-size:13px;margin-top:1px}
+.list .rt{flex:none;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.list .hit{display:block;color:var(--muted);font-size:13.5px;margin-top:3px;line-height:1.4}
+mark{background:var(--hl);color:inherit;border-radius:2px;padding:0 1px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--navy-t);margin:6px 0 4px;position:sticky;top:calc(var(--sat) + 64px);z-index:10}
+.seg button{flex:1;border:0;background:none;border-radius:9px;padding:9px 6px;font-weight:700;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.field{display:flex;gap:8px;margin:4px 0 12px}
+.field input{flex:1;min-width:0;font:16px var(--body);padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.field button{border:0;border-radius:12px;background:var(--navy);color:var(--card);font-weight:700;padding:0 16px}
+.empty{color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:var(--r);padding:16px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.chip{display:inline-block;font-size:12.5px;font-weight:700;text-decoration:none;border-radius:999px;padding:3px 10px;background:var(--navy-t);color:var(--navy)}
+.chip.t{background:var(--gold-t);color:var(--c-brown)}
+
+/* ---------- title page ---------- */
+.tp{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px;margin:2px 0 18px;box-shadow:0 1px 0 var(--line)}
+.tp .in{border:1px solid var(--gold);outline:3px double var(--gold);outline-offset:-9px;padding:30px 22px 22px;text-align:center}
+.tp .series{font:500 13px/1.45 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+.tp .work{font:italic 500 17px/1.35 var(--display);color:var(--ink);margin:4px auto 0;max-width:30ch;text-wrap:balance}
+.tp .emb{display:block;width:92px;height:92px;margin:18px auto 8px}
+.tp .emb path{fill:none;stroke:var(--gold);stroke-linecap:round}
+.tp .t1{font:600 44px/1 var(--display);letter-spacing:.06em;margin:6px 0 0;color:var(--navy)}
+.tp .t2{font:italic 500 34px/1.05 var(--display);margin:2px 0 0;color:var(--ink)}
+.tp .sub{font:500 15.5px/1.4 var(--display);letter-spacing:.06em;color:var(--muted);margin:12px auto 0;max-width:34ch;text-wrap:balance}
+.tp .orn{display:flex;align-items:center;gap:10px;justify-content:center;margin:20px 0 16px;color:var(--gold)}
+.tp .orn i{height:1px;width:64px;background:var(--gold)}
+.tp .orn b{width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
+.tp .by{font:500 13px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0}
+.tp .au{font:500 25px/1.2 var(--display);margin:4px 0 6px}
+.tp .aff{font-size:13.5px;line-height:1.45;color:var(--muted);margin:0 auto;max-width:36ch;text-wrap:balance}
+.tp .imp{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:10px;border-top:1px solid var(--line);font:500 13px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:0 0 16px}
+.facts div{background:var(--card);padding:10px 6px;text-align:center}
+.facts b{display:block;font:600 23px/1.1 var(--display);color:var(--navy);font-variant-numeric:lining-nums tabular-nums}
+.facts span{font-size:12px;color:var(--muted)}
+.parts{display:grid;gap:14px}
+@media (min-width:700px){.parts{grid-template-columns:1fr 1fr}}
+.part{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.part .ph{padding:14px 14px 10px;border-bottom:1px solid var(--line)}
+.part .ph .eyebrow{font-size:13px}
+.part .ph h3{margin:2px 0 3px;font:600 23px/1.15 var(--display)}
+.part .ph p{margin:0;color:var(--muted);font-size:14px}
+.part a{display:flex;align-items:baseline;gap:10px;padding:10px 14px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.part .ph + a{border-top:0}
+.part a .sn{flex:none;width:58px;font:500 13px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.part a .nm{flex:1;font-weight:700}
+.part a .ct{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.colophon{margin:26px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+.colophon p{margin:0 0 8px}
+.loadline{font-size:13px;color:var(--muted);margin:-6px 0 14px;display:flex;align-items:center;gap:8px}
+.loadline i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.loadline.ok i{background:var(--c-green)}
+
+/* ---------- chapter reader ---------- */
+.chead{padding:6px 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.chead .chno{font:500 15px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:10px 0 0}
+.chead h2{font:600 31px/1.12 var(--display);margin:2px 0 8px;text-wrap:balance}
+.chead .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;color:var(--muted);font-size:14px}
+.save{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:700;color:var(--navy)}
+.save svg{width:16px;height:16px}
+.save[aria-pressed="true"]{background:var(--gold-t);border-color:var(--gold);color:var(--c-brown)}
+.intoc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:0 0 8px}
+.intoc h3{margin:0 0 6px;font:500 13.5px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.intoc ol{margin:0;padding-left:22px}
+.intoc li{margin:3px 0}
+.intoc a{color:var(--ink);text-decoration:none;font-weight:700}
+.sheet{scroll-margin-top:calc(var(--sat) + 70px);padding-top:18px;margin-top:18px;border-top:1px solid var(--line)}
+.sheet:first-of-type{border-top:0}
+.sheet > header{display:flex;align-items:flex-start;gap:10px;margin:0 0 6px}
+.sheet > header .k{flex:none;font:500 14px/1.9 var(--display);letter-spacing:.1em;color:var(--gold);min-width:2.4em}
+.sheet > header h2{flex:1;margin:0;font:600 24px/1.2 var(--display);text-wrap:balance}
+.star{flex:none;border:0;background:none;color:var(--muted);width:40px;height:40px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center}
+.star svg{width:22px;height:22px}
+.star[aria-pressed="true"]{color:var(--gold)}
+.star[aria-pressed="true"] path{fill:currentColor}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:30px 0 0}
+.pn a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;text-decoration:none;color:var(--ink);min-height:64px}
+.pn a.nx{text-align:right;grid-column:2}
+.pn small{display:block;font:500 12.5px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.pn span{font-weight:700;font-size:14.5px;line-height:1.3}
+.loading{color:var(--muted);font-style:italic}
+
+/* ---------- sheet content (restyled notebook classes) ---------- */
+.doc{font-size:var(--fs);line-height:1.52}
+.doc p{margin:6px 0 8px}
+.doc ul,.doc ol{margin:4px 0 8px;padding-left:20px}
+.doc li{margin:3px 0}
+.doc ul.dot,.doc ul.ar{list-style:none;padding-left:18px}
+.doc ul.dot>li,.doc ul.ar>li{position:relative}
+.doc ul.dot>li::before{content:"";position:absolute;left:-14px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.doc ul.ar>li::before{content:"\2192";position:absolute;left:-18px;color:var(--c-blue);font-weight:700}
+.doc h3{font:600 21px/1.2 var(--display);color:var(--c-blue);margin:18px 0 6px;text-wrap:balance}
+.doc h3.r{color:var(--c-red)} .doc h3.g{color:var(--c-green)} .doc h3.p{color:var(--c-purple)} .doc h3.o{color:var(--c-orange)} .doc h3.t{color:var(--c-teal)}
+.doc h4{font:700 14px/1.3 var(--body);letter-spacing:.04em;color:var(--c-purple);margin:12px 0 4px}
+.doc .lede{font:italic 400 1.1em/1.45 var(--display);color:var(--muted);margin:2px 0 10px}
+.doc .b{color:var(--c-blue)} .doc .r{color:var(--c-red)} .doc .g{color:var(--c-green)} .doc .p{color:var(--c-purple)} .doc .o{color:var(--c-orange)} .doc .t{color:var(--c-teal)}
+.doc .hl,.doc .hp,.doc .hg{border-radius:3px;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.doc .hl{background:var(--hl)} .doc .hp{background:var(--t-red)} .doc .hg{background:var(--t-green)}
+.doc .k{font-weight:700}
+.doc .u{text-decoration:underline wavy var(--c-red);text-underline-offset:3px}
+.doc .num{font-weight:700;color:var(--c-orange);font-variant-numeric:tabular-nums}
+.doc .chk{display:inline-block;font:700 10.5px/1.5 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--c-red);border:1px solid var(--c-red);border-radius:5px;padding:0 5px;margin-left:3px;vertical-align:1px}
+.doc .cols,.doc .cols3,.doc .c2-1,.doc .c1-2{display:grid;grid-template-columns:1fr;gap:0 20px;align-items:start}
+@media (min-width:860px){.doc .cols,.doc .c2-1,.doc .c1-2{grid-template-columns:1fr 1fr}}
+.doc .cols>div,.doc .cols3>div,.doc .c2-1>div,.doc .c1-2>div{min-width:0}
+.doc .box{--bc:var(--c-blue);--bt:var(--t-blue);position:relative;background:var(--bt);border:1px solid color-mix(in srgb,var(--bc) 22%,transparent);border-left:4px solid var(--bc);border-radius:10px;padding:10px 12px 6px;margin:12px 0}
+.doc .box>.lab{display:block;font:700 11.5px/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--bc);margin:0 0 4px}
+.doc .box.flag{--bc:var(--c-red);--bt:var(--t-red)} .doc .box.mx{--bc:var(--c-green);--bt:var(--t-green)} .doc .box.anat{--bc:var(--c-purple);--bt:var(--t-purple)}
+.doc .box.nums{--bc:var(--c-orange);--bt:var(--t-orange)} .doc .box.rx{--bc:var(--c-teal);--bt:var(--t-teal);border-left-style:double;border-left-width:5px} .doc .box.def{--bc:var(--c-blue);--bt:var(--t-blue)}
+.doc .box>*:last-child{margin-bottom:4px}
+.doc .pearl{--pc:var(--c-brown);--pt:var(--gold-t);background:var(--pt);border-radius:10px;padding:10px 12px 8px;margin:12px 0;border:1px solid color-mix(in srgb,var(--pc) 25%,transparent)}
+.doc .pearl::before{content:"Pearl";display:block;font:500 13.5px/1.2 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--pc);margin-bottom:3px}
+.doc .pearl.exam{--pc:var(--c-blue);--pt:var(--t-blue)} .doc .pearl.exam::before{content:"Exam and viva"}
+.doc .pearl.new{--pc:var(--c-green);--pt:var(--t-green)} .doc .pearl.new::before{content:"New in the 9th edition"}
+.doc .pearl.tip{--pc:var(--c-teal);--pt:var(--t-teal)} .doc .pearl.tip::before{content:"Clinical tip"}
+.doc .pearl.hz::before{content:"Horizon"}
+.doc .pearl.cairo{--pc:var(--c-purple);--pt:var(--t-purple)} .doc .pearl.cairo::before{content:"Clinic note"}
+.doc .pearl.pink{--pc:var(--c-red);--pt:var(--t-red)} .doc .pearl.blue{--pc:var(--c-blue);--pt:var(--t-blue)} .doc .pearl.green{--pc:var(--c-green);--pt:var(--t-green)}
+.doc .pearl>*:last-child{margin-bottom:0}
+.doc .eg{display:inline-block;font:700 12px/1.5 var(--body);letter-spacing:.03em;color:var(--c-teal);background:var(--t-teal);border:1px solid color-mix(in srgb,var(--c-teal) 35%,transparent);border-radius:6px;padding:0 6px;margin:1px 2px}
+.doc .rxline{margin:4px 0 6px}
+.doc .rxline .gen{font-weight:700}
+.doc .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 12px}
+.doc table.tb{width:100%;border-collapse:collapse;font-size:.9em;line-height:1.4;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--card)}
+.doc table.tb.w4{min-width:560px}
+.doc table.tb th{text-align:left;vertical-align:bottom;font:700 11.5px/1.3 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:7px 8px 6px;border-bottom:1px solid var(--ink)}
+.doc table.tb td{padding:6px 8px;vertical-align:top;border-bottom:1px solid var(--line)}
+.doc table.tb tr:last-child td{border-bottom:0}
+.doc table.tb td:first-child{font-weight:700}
+.doc .fig{margin:10px 0 12px;text-align:center;background:var(--plate);border:1px solid var(--line);border-radius:10px;padding:10px 8px 8px}
+.doc .fig svg{max-width:100%;height:auto}
+.doc .fig .cap{font:italic 400 14px/1.35 var(--display);color:#59606f;margin-top:4px}
+.doc svg text{font-family:var(--body)}
+.doc .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 10px}
+.doc .flow .st{border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:8px;padding:4px 9px;background:var(--card);font-size:.92em;color:var(--ink)}
+.doc .flow .st.b{border-left-color:var(--c-blue)} .doc .flow .st.g{border-left-color:var(--c-green)} .doc .flow .st.r{border-left-color:var(--c-red)} .doc .flow .st.o{border-left-color:var(--c-orange)} .doc .flow .st.p{border-left-color:var(--c-purple)}
+.doc .flow .arr{font-weight:700;color:var(--muted)}
+.doc .flow .arr.d{flex-basis:100%;line-height:1;margin:-2px 0 -2px 10px}
+.doc .mn{font-size:.92em;color:var(--c-brown)}
+.doc .small{font-size:.94em} .doc .tiny{font-size:.84em;color:var(--muted)} .doc .src{font-size:.82em;color:var(--muted)}
+.doc .stamp{display:inline-block;border:1.5px solid var(--c-red);color:var(--c-red);font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:0 6px;border-radius:5px}
+.doc a{color:var(--c-blue);text-underline-offset:2px}
+
+/* ---------- index ---------- */
+.letters{display:flex;gap:4px;overflow-x:auto;padding:4px 2px 8px;margin:0 -2px;scrollbar-width:none;position:sticky;top:calc(var(--sat) + 64px);background:var(--paper);z-index:10}
+.letters button{flex:none;min-width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--card);font:600 16px var(--display);color:var(--ink)}
+.letters button.on{background:var(--navy);border-color:var(--navy);color:var(--card)}
+.ix .row{display:block}
+.ix .term{font-weight:700}
+
+/* ---------- front matter ---------- */
+.fm h3{font:600 22px/1.2 var(--display);margin:26px 0 8px}
+.fm p,.fm li{max-width:65ch}
+.key{display:grid;gap:8px;margin:8px 0}
+.key div{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14.5px}
+.key i{flex:none;width:6px;align-self:stretch;border-radius:3px}
+.cite{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px;font:400 16.5px/1.5 var(--display)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:700;color:var(--navy);margin-top:8px}
+@media (prefers-reduced-motion: no-preference){
+  .tp .emb path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.6s cubic-bezier(.4,.1,.2,1) .15s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+}
+</style>
+<link rel="stylesheet" href="../lib.css">
+</head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs> <marker id="ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1e2a42" stroke-linecap="round" stroke-width="1.8"></path></marker> <marker id="ahr" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#c0262d" stroke-linecap="round" stroke-width="1.8"></path></marker> <marker id="ahb" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1d4fd8" stroke-linecap="round" stroke-width="1.8"></path></marker> <marker id="ahg" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#23803a" stroke-linecap="round" stroke-width="1.8"></path></marker> </defs></svg>
+<header class="bar">
+  <button class="ib" id="back" aria-label="Back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="bt"><span class="eb" id="barEb">Scott-Brown 9th edition</span><h1 id="barTitle">ORL-HNS SB Notebook</h1></div>
+  <button class="ib aa" id="aa" aria-label="Reading options" aria-expanded="false" aria-controls="opts">Aa</button>
+</header>
+<div class="panel" id="opts" hidden>
+  <h3>Reading options</h3>
+  <div class="steps" id="sizes" role="group" aria-label="Text size">
+    <button data-fs="15" style="font-size:14px">A</button><button data-fs="16.5" style="font-size:16px">A</button><button data-fs="18" style="font-size:18px">A</button><button data-fs="19.5" style="font-size:20px">A</button><button data-fs="21" style="font-size:22px">A</button>
+  </div>
+  <p class="note">Text size applies to the sheets. Colours follow your phone's light or dark setting.</p>
+</div>
+<main id="view" tabindex="-1"></main>
+<nav class="tabs" aria-label="Sections">
+  <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-6h-5v6H4z"/></svg>Home</a>
+  <a href="#contents" data-tab="contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 4.5h11a3 3 0 013 3V20H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11M9 8h6M9 11h4"/></svg>Contents</a>
+  <a href="#search" data-tab="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>Search</a>
+  <a href="#index" data-tab="index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 18l4-11 4 11M5 14h5M14 7h6l-6 11h6"/></svg>A–Z</a>
+  <a href="#saved" data-tab="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.8l2.5 5.2 5.6.7-4.1 3.9 1 5.6L12 16.5l-5 2.7 1-5.6-4.1-3.9 5.6-.7z"/></svg>Saved</a>
+</nav>
+<script>
+const TOC = {"parts":[{"k":"A","id":"partC","name":"Outpatient clinic","lede":"History, examination, bedside and office tests, imaging and blood work, medical treatment, Egyptian prescribing, counselling, follow-up and when to refer or operate.","secs":[{"id":"c-otology","name":"Otology","no":1,"chs":[{"id":"c2","no":"2","t":"Physiology and assessment of balance","sh":[[1,"Balance II: history and bedside examination"],[2,"Balance III: laboratory vestibular tests"]]},{"id":"c3","no":"3","t":"Hearing tests","sh":[[3,"Hearing tests I: pure tone audiometry and masking"],[4,"Hearing tests II: speech audiometry and tympanometry"]]},{"id":"c4","no":"4","t":"Prevention of hearing loss","sh":[[5,"Prevention of hearing loss II: trauma, drugs, screening and rehabilitation"]]},{"id":"c5","no":"5","t":"Age-related sensorineural hearing impairment","sh":[[6,"Age-related hearing loss (presbyacusis)"]]},{"id":"c6","no":"6","t":"Noise-induced hearing loss and related conditions","sh":[[7,"Noise-induced hearing loss II: exposure, diagnosis, law and care"]]},{"id":"c7","no":"7","t":"Single-sided deafness","sh":[[8,"Single-sided deafness I: definition, causes and impact"],[9,"Single-sided deafness II: rerouting, restoring and outcomes"]]},{"id":"c8","no":"8","t":"Auditory neuropathy and retrocochlear disorders","sh":[[10,"Auditory neuropathy spectrum disorder II: test battery and infants"],[11,"ANSD III: adult neural causes, differential diagnosis and management"]]},{"id":"c9","no":"9","t":"Tinnitus and hyperacusis","sh":[[12,"Tinnitus II: assessment, treatment and hyperacusis"]]},{"id":"c10","no":"10","t":"Ménière’s disease","sh":[[13,"Menière's disease I: pathology, causes and diagnosis"],[14,"Menière's disease II: examination and tests"],[15,"Menière's disease III: treatment ladder"]]},{"id":"c11","no":"11","t":"Benign paroxysmal positional vertigo","sh":[[16,"BPPV I: mechanism and diagnosis"],[17,"BPPV II: repositioning and beyond"]]},{"id":"c12","no":"12","t":"Superior semi-circular canal dehiscence","sh":[[18,"Superior canal dehiscence and third-window syndromes"]]},{"id":"c13","no":"13","t":"Vestibular neuritis","sh":[[19,"Vestibular neuritis I: definition, causes and the bedside"],[20,"Vestibular neuritis II: tests, recovery and treatment"]]},{"id":"c14","no":"14","t":"Vestibular migraine","sh":[[21,"Vestibular migraine I: diagnosis and acute care"],[22,"Vestibular migraine II: prevention and children"]]},{"id":"c15","no":"15","t":"Vestibular rehabilitation","sh":[[23,"Vestibular rehabilitation"]]},{"id":"c16","no":"16","t":"Auditory processing disorder across the age span","sh":[[24,"Auditory processing disorder across the age span"]]},{"id":"c17","no":"17","t":"Neuropsychiatric aspects of vestibular disorders","sh":[[25,"Neuropsychiatry of dizziness I: concepts and PPPD"],[26,"Neuropsychiatry of dizziness II: differential, models and treatment"]]},{"id":"c20","no":"20","t":"Clinical examination of the ears and hearing","sh":[[27,"Clinical examination of the ears and hearing"]]},{"id":"c22","no":"22","t":"Otalgia","sh":[[28,"Otalgia: primary and referred"]]},{"id":"c23","no":"23","t":"Perichondritis of the external ear","sh":[[29,"Perichondritis of the external ear"]]},{"id":"c24","no":"24","t":"Acquired atresia and exostosis of the external ear","sh":[[30,"Acquired atresia and exostoses of the ear canal"]]},{"id":"c25","no":"25","t":"Otitis externa and necrotising otitis externa","sh":[[31,"Otitis externa I: acute, chronic and fungal"],[32,"Otitis externa II: necrotising otitis externa"]]},{"id":"c26","no":"26","t":"Keratosis obturans and EAC cholesteatoma","sh":[[33,"Keratosis obturans and canal cholesteatoma"]]},{"id":"c27","no":"27","t":"Myringitis","sh":[[34,"Myringitis: bullous and granular"]]},{"id":"c28","no":"28","t":"Mucosal (suppurative) chronic otitis media","sh":[[35,"Mucosal (suppurative) chronic otitis media"]]},{"id":"c29","no":"29","t":"Squamous chronic otitis media","sh":[[36,"Squamous COM I: classification and biology"],[37,"Squamous COM II: assessment and retraction pockets"]]},{"id":"c31","no":"31","t":"Otosclerosis","sh":[[38,"Otosclerosis I: pathology and diagnosis"],[39,"Otosclerosis II: non-surgical care and who to operate on"]]},{"id":"c32","no":"32","t":"Eustachian tube dysfunction","sh":[[40,"Eustachian tube I: function and dysfunction"],[41,"Eustachian tube II: assessment and treatment"]]},{"id":"c33","no":"33","t":"Systemic inflammatory conditions of the middle ear","sh":[[42,"Systemic middle ear disease I: TB, syphilis and EOM"],[43,"Systemic middle ear disease II: AAV, sarcoid and LCH"]]},{"id":"c34","no":"34","t":"Ototoxicity","sh":[[44,"Ototoxicity I: routes, classes and reversible agents"],[45,"Ototoxicity II: aminoglycosides"],[46,"Ototoxicity III: cisplatin and industrial chemicals"]]},{"id":"c35","no":"35","t":"Idiopathic sudden sensorineural hearing loss","sh":[[47,"Sudden SNHL I: definition, causes and assessment"],[48,"Sudden SNHL II: treatment and outcomes"]]},{"id":"c36","no":"36","t":"Ear trauma and temporal bone osteoradionecrosis","sh":[[49,"Ear trauma I: pinna, canal and drum"],[50,"Ear trauma II: ossicles, fractures and concussion"],[51,"Ear trauma III: barotrauma, fistula and ORN"]]},{"id":"c37","no":"37","t":"Bone-conduction hearing devices","sh":[[52,"Bone-conduction devices I: principles and candidacy"]]},{"id":"c38","no":"38","t":"Cochlear implants","sh":[[53,"Cochlear implants I: principles and candidacy"],[54,"Cochlear implants II: assessment, devices and outcomes"]]},{"id":"c39","no":"39","t":"Middle-ear implants","sh":[[55,"Middle ear implants I: devices and candidates"]]},{"id":"c40","no":"40","t":"Auditory brainstem implantation","sh":[[56,"Auditory brainstem implant I: who and why"]]}]},{"id":"c-rhinology","name":"Rhinology","no":3,"chs":[{"id":"c60","no":"60","t":"Radiological investigations used in rhinology","sh":[[57,"Rhinology imaging I: the modalities and reading the sinus CT"],[58,"Rhinology imaging II: what the disease looks like"]]},{"id":"c61","no":"61","t":"Outpatient assessment: Nose and sinuses","sh":[[59,"Rhinology clinic I: the history and the red flags"],[60,"Rhinology clinic II: examination, tests and PROMs"]]},{"id":"c62","no":"62","t":"Nasal airway objective measurements","sh":[[61,"Measuring the nasal airway"]]},{"id":"c63","no":"63","t":"Upper and lower respiratory tract: one airway","sh":[[62,"One airway I: the link and how to diagnose it"],[63,"One airway II: treat the nose, help the chest"]]},{"id":"c64","no":"64","t":"Olfaction and abnormalities of smell","sh":[[64,"Smell I: how it works and why it fails"],[65,"Smell II: testing and treatment"]]},{"id":"c65","no":"65","t":"Rhinitis","sh":[[66,"Rhinitis I: allergic rhinitis, what and how to diagnose"],[67,"Rhinitis II: treating allergic rhinitis"],[68,"Rhinitis III: non-allergic and occupational rhinitis"]]},{"id":"c66","no":"66","t":"Acute rhinosinusitis","sh":[[69,"Acute rhinosinusitis I: definitions, germs and causes"],[70,"Acute rhinosinusitis II: assess, treat, refer"]]},{"id":"c67","no":"67","t":"Rhinosinusitis: Definitions, classification and diagnosis","sh":[[71,"CRS I: definitions, EPOS classification and burden"],[72,"CRS II: polyps or not, and what lies behind them"]]},{"id":"c68","no":"68","t":"Fungal rhinosinusitis","sh":[[73,"Fungal sinusitis I: the non-invasive forms"],[74,"Fungal sinusitis II: the invasive forms"]]},{"id":"c69","no":"69","t":"Management of chronic rhinosinusitis","sh":[[75,"CRS management I: endotype first, then medical therapy"],[76,"CRS management II: biologics, desensitisation and surgery"]]},{"id":"c70","no":"70","t":"The frontal sinus","sh":[[77,"Frontal sinus V: fibro-osseous lesions, malignancy, headache"]]},{"id":"c71","no":"71","t":"Complications of rhinosinusitis","sh":[[78,"Complications of rhinosinusitis I: spread and the orbit"],[79,"Complications of rhinosinusitis II: treatment, brain and bone"]]},{"id":"c73","no":"73","t":"Diagnosis and management of facial pain","sh":[[80,"Facial pain I: is it the sinuses?"],[81,"Facial pain II: primary headaches"],[82,"Facial pain III: neuralgias, other causes, persistent pain"]]},{"id":"c74","no":"74","t":"Management of enlarged turbinates","sh":[[83,"Enlarged turbinates I: the inferior turbinate and when to touch it"]]},{"id":"c76","no":"76","t":"Nasal septal perforation","sh":[[84,"Nasal septal perforation"]]},{"id":"c77","no":"77","t":"Treatment of nasal and facial fractures","sh":[[85,"Nasal and facial fractures I: the nose"]]},{"id":"c78","no":"78","t":"Epistaxis","sh":[[86,"Epistaxis I: anatomy and first-line control"]]},{"id":"c79","no":"79","t":"Granulomatous conditions of the nose","sh":[[87,"Granulomatous conditions I: overview and sarcoidosis"],[88,"Granulomatous conditions II: granulomatosis with polyangiitis"],[89,"Granulomatous conditions III: EGPA, cocaine and NK/T-cell lymphoma"]]},{"id":"c80","no":"80","t":"Benign sinonasal tumours","sh":[[90,"Benign sinonasal tumours I: assessment and endoscopic access"]]},{"id":"c81","no":"81","t":"Lacrimal dysfunction","sh":[[91,"Lacrimal dysfunction I: causes and tests"]]}]},{"id":"c-laryngology","name":"Laryngology","no":7,"chs":[{"id":"c155","no":"155","t":"Voice assessment and laryngeal examination","sh":[[92,"Voice assessment I: history, PROMs and measurement"],[93,"Voice assessment II: examining the larynx"],[94,"Voice assessment III: endoscopy technique and difficult views"]]},{"id":"c156","no":"156","t":"Structural disorders of the vocal cords","sh":[[95,"Structural vocal fold disorders I: classification and management"],[96,"Structural vocal fold disorders II: nodules, polyps, pseudocysts, Reinke's"],[97,"Structural vocal fold disorders III: cysts, vessels, granulomas, autoimmune"]]},{"id":"c157","no":"157","t":"Vocal cord scars and sulci","sh":[[98,"Scar and sulcus I: vocal fold scar"],[99,"Scar and sulcus II: sulcus, bridges and pits"]]},{"id":"c158","no":"158","t":"Functional disorders of the voice","sh":[[100,"Functional disorders of the voice"]]},{"id":"c159","no":"159","t":"Movement disorders of the larynx","sh":[[101,"Laryngeal movement disorders I: neurological voice"],[102,"Laryngeal movement disorders II: spasmodic dysphonia"]]},{"id":"c161","no":"161","t":"Paralysis of the larynx","sh":[[103,"Laryngeal paralysis I: assessment"]]},{"id":"c163","no":"163","t":"The professional voice user","sh":[[104,"The professional voice user"]]},{"id":"c164","no":"164","t":"Office-based laryngeal procedures","sh":[[105,"Office laryngology I: patient, anaesthesia and approach"],[106,"Office laryngology II: lasers, TNO and panendoscopy"]]},{"id":"c165","no":"165","t":"Speech and language therapy for voice disorders","sh":[[107,"Voice therapy I: indications, assessment and delivery"],[108,"Voice therapy II: techniques and special situations"]]},{"id":"c166","no":"166","t":"Acute infections of the larynx","sh":[[109,"Acute laryngeal infection I: laryngitis, epiglottitis, croup"],[110,"Acute laryngeal infection II: pertussis, diphtheria, fungi, pyocoele"]]},{"id":"c167","no":"167","t":"Chronic laryngitis","sh":[[111,"Chronic laryngopharyngitis I: signs, reflux, irritants"],[112,"Chronic laryngopharyngitis II: specific causes"]]},{"id":"c168","no":"168","t":"Pharyngitis","sh":[[113,"Pharyngitis I: causes, scores and testing"],[114,"Pharyngitis II: treating streptococcus and its sequels"],[115,"Pharyngitis III: viral, chronic and specific"]]},{"id":"c171","no":"171","t":"Swallowing assessment","sh":[[116,"Swallowing assessment I: bedside and videofluoroscopy"],[117,"Swallowing assessment II: FEES, manometry and new tools"]]},{"id":"c172","no":"172","t":"Neurological dysphagia","sh":[[118,"Neurological dysphagia I: control, causes, assessment"],[119,"Neurological dysphagia II: disorders and management"]]},{"id":"c173","no":"173","t":"Cricopharyngeal muscle dysfunction","sh":[[120,"Cricopharyngeal dysfunction I: UOS, bar and treatment"]]},{"id":"c174","no":"174","t":"Benign oesophageal diseases","sh":[[121,"Benign oesophagus I: tests, GORD and its treatment"],[122,"Benign oesophagus II: Barrett's, hernia, strictures"],[123,"Benign oesophagus III: motility, EoE, infection, systemic"]]},{"id":"c175","no":"175","t":"Chronic aspiration","sh":[[124,"Chronic aspiration I: definitions, rehabilitation, lungs"]]},{"id":"c176","no":"176","t":"Swallowing rehabilitation","sh":[[125,"Swallowing rehabilitation I: exercise versus compensation"],[126,"Swallowing rehabilitation II: compensation, engagement, packages"]]},{"id":"c177","no":"177","t":"Globus","sh":[[127,"Globus and persistent throat symptoms"]]},{"id":"c178","no":"178","t":"Laryngotracheal trauma","sh":[[128,"Laryngotracheal trauma I: mechanism and the emergency room"]]},{"id":"c179","no":"179","t":"Tracheostomy","sh":[[129,"Tracheostomy II: tubes, care, complications, decannulation"]]},{"id":"c180","no":"180","t":"Adult laryngotracheal stenosis","sh":[[130,"Laryngotracheal stenosis I: physiology and assessment"],[131,"Laryngotracheal stenosis II: causes"]]},{"id":"c181","no":"181","t":"Inducible laryngeal obstruction","sh":[[132,"Inducible laryngeal obstruction I: what it is"],[133,"Inducible laryngeal obstruction II: diagnosis and treatment"]]},{"id":"c182","no":"182","t":"Chronic cough","sh":[[134,"Chronic cough I: the reflex and the ENT view"],[135,"Chronic cough II: treatable traits and cough therapy"]]}]},{"id":"c-head-neck","name":"Head & Neck","no":8,"chs":[{"id":"c185","no":"185","t":"Staging","sh":[[136,"Staging rules and the neck"],[137,"Staging: oral cavity, oropharynx, nasopharynx"],[138,"Staging: larynx, hypopharynx, sinuses, salivary, skin"]]},{"id":"c187","no":"187","t":"Nutrition","sh":[[139,"Nutrition I: find and measure malnutrition"],[140,"Nutrition III: (C)RT, tubes, late effects, palliation"]]},{"id":"c188","no":"188","t":"Speech, voice and swallow rehabilitation","sh":[[141,"Speech, voice & swallow I: before and during RT"],[142,"Speech, voice & swallow II: after RT and late effects"]]},{"id":"c189","no":"189","t":"Clinical outcome and survivorship","sh":[[143,"Survivorship II: what patients live with"]]},{"id":"c190","no":"190","t":"Palliative care","sh":[[144,"Palliative care I: early, planned, and pain"],[145,"Palliative care II: bleeds, airways, the last days"]]},{"id":"c191","no":"191","t":"Oral cavity tumours","sh":[[146,"Oral cancer: numbers, presentation, work-up"]]},{"id":"c192","no":"192","t":"Oropharyngeal tumours","sh":[[147,"Oropharynx: anatomy and the non-SCC tumours"],[148,"OPSCC: epidemiology, HPV and testing"],[149,"OPSCC: presentation, imaging, staging, EUA"],[150,"OPSCC: (chemo)radiotherapy and response"]]},{"id":"c193","no":"193","t":"Malignant tumours of the larynx","sh":[[151,"Larynx I: who, why, and how it presents"],[152,"Larynx II: premalignant lesions and dysplasia"],[153,"Larynx III: work-up, spread and staging"],[154,"Larynx IV: early disease (T1–T2)"],[155,"Larynx V: advanced disease (T3–T4, N+)"],[156,"Larynx VI: recurrence, salvage, surveillance"]]},{"id":"c194","no":"194","t":"Rehabilitation after total laryngectomy","sh":[[157,"After laryngectomy II: breathing, voice, problems"]]},{"id":"c196","no":"196","t":"Management of hypopharyngeal cancer","sh":[[158,"Hypopharynx II: presentation, work-up, staging"],[159,"Hypopharynx III: early disease (T1–T2)"],[160,"Hypopharynx V: organ preservation, salvage, follow-up"]]},{"id":"c197","no":"197","t":"Unknown primary within the head and neck","sh":[[161,"Unknown primary I: definition and the hunt"],[162,"Unknown primary II: treatment and outcome"]]},{"id":"c200","no":"200","t":"Metastatic neck disease","sh":[[163,"The neck I: levels, names, drainage"],[164,"The neck II: what a positive node means"],[165,"The neck III: finding the disease"]]},{"id":"c201","no":"201","t":"Anatomy and physiology of the salivary glands","sh":[[166,"Saliva in disease, stones and radiation"]]},{"id":"c202","no":"202","t":"Benign salivary gland tumours","sh":[[167,"Benign salivary tumours I: who, where, warning signs"],[168,"Benign salivary tumours II: imaging and cytology"]]},{"id":"c203","no":"203","t":"Malignant tumours of the salivary glands","sh":[[169,"Salivary cancer I: who gets it, how to prove it"],[170,"Salivary cancer II: staging and the node-positive neck"],[171,"Salivary cancer V: adjuvant RT, unresectable disease, complications"]]},{"id":"c204","no":"204","t":"Non-neoplastic salivary gland conditions","sh":[[172,"Non-neoplastic I: congenital and viral"],[173,"Non-neoplastic II: bacterial and recurrent sialadenitis"],[174,"Non-neoplastic III: IgG4, granulomas, drugs and iodine"],[175,"Non-neoplastic V: xerostomia, especially after RT"],[176,"Non-neoplastic VI: Sjögren syndrome"],[177,"Non-neoplastic VII: GVHD, sialosis, air, ranula"],[178,"Non-neoplastic VIII: too much saliva, Frey's, minor glands"]]},{"id":"c205","no":"205","t":"Benign skin lesions","sh":[[179,"Benign skin lesions I: moles and cysts"],[180,"Benign skin lesions II: the rest of the clinic"]]},{"id":"c206","no":"206","t":"Non-melanoma skin cancer","sh":[[181,"NMSC I: basal cell carcinoma, the disease"],[182,"NMSC II: treating BCC, and the shared T stage"],[183,"NMSC III: cutaneous SCC, who and how risky"],[184,"NMSC V: the rarer skin cancers"]]},{"id":"c207","no":"207","t":"Cutaneous melanoma","sh":[[185,"Melanoma I: why, who, and the precursors"],[186,"Melanoma II: recognising it and taking the biopsy"],[187,"Melanoma III: AJCC 8th edition staging"],[188,"Melanoma V: systemic therapy, RT, mucosal disease"]]},{"id":"c208","no":"208","t":"Sinonasal, orbital and anterior skull base malignancies","sh":[[189,"Sinonasal cancer II: staging, symptoms, work-up"],[190,"Sinonasal cancer III: SCC, adenocarcinoma, ACC, ONB"],[191,"Sinonasal cancer IV: the aggressive and the odd"],[192,"Sinonasal cancer V: treatment by tumour type"]]},{"id":"c209","no":"209","t":"Nasopharyngeal carcinoma","sh":[[193,"NPC II: pathology and how it presents"],[194,"NPC III: diagnosis, markers, imaging, TNM"],[195,"NPC IV: primary treatment"],[196,"NPC V: salvage, metastases, outcomes"]]},{"id":"c210","no":"210","t":"Paragangliomas of the neck","sh":[[197,"Paragangliomas I: what they are, how to stage them"],[198,"Paragangliomas II: genes and family surveillance"],[199,"Paragangliomas III: watch, radiate or operate"]]},{"id":"c211","no":"211","t":"Parapharyngeal space tumours","sh":[[200,"PPS tumours I: the space and what grows in it"],[201,"PPS tumours II: presentation, imaging, tissue"]]},{"id":"c217","no":"217","t":"Anatomy of the mouth and teeth","sh":[[202,"Mouth anatomy III: teeth, notation, nerve supply"]]},{"id":"c219","no":"219","t":"Pathology","sh":[[203,"Pathology I: getting tissue and getting it to the lab"]]},{"id":"c220","no":"220","t":"Benign neck disease","sh":[[204,"Benign neck I: approach, branchial anomalies, lymphangioma"],[205,"Benign neck II: thyroglossal, dermoid and skin lumps"],[206,"Benign neck III: inflammatory lumps"],[207,"Benign neck IV: HIV and the rare lumps"]]},{"id":"c221","no":"221","t":"Neck trauma","sh":[[208,"Neck trauma I: first hour, epidemiology, zones"]]},{"id":"c222","no":"222","t":"Neck space infections","sh":[[209,"Neck space infection I: the spaces, causes, quinsy"],[210,"Neck space infection II: assessment, named infections, bugs"]]},{"id":"c224","no":"224","t":"Facial prosthetic rehabilitation","sh":[[211,"Facial prosthetics: making and holding a face"]]},{"id":"c225","no":"225","t":"Obstructive sleep apnoea and snoring","sh":[[212,"OSA and snoring I: definitions, mechanisms, clinic"],[213,"OSA and snoring II: DISE and non-surgical treatment"]]},{"id":"c226","no":"226","t":"Benign oral and dental disease","sh":[[214,"Oral and dental I: teeth and gums for the ENT surgeon"],[215,"Oral and dental II: jaws, benign mucosa, colour"],[216,"Oral and dental III: ulcers, aphthae, immunobullous disease"],[217,"Oral and dental IV: systemic disease, infections, facial pain"]]},{"id":"c227","no":"227","t":"Embryology, anatomy and physiology of thyroid and parathyroid","sh":[[218,"Thyroid II: physiology a surgeon uses"],[219,"Parathyroid II: calcium physiology and the surgeon"]]},{"id":"c228","no":"228","t":"Thyroid and parathyroid gland pathology","sh":[[220,"Thyroid pathology I: the gland, FNAC and its traps"],[221,"Thyroid pathology II: thyroiditis and non-neoplastic lumps"],[222,"Thyroid pathology III: follicular and oncocytic tumours"],[223,"Thyroid pathology IV: papillary carcinoma and NIFTP"],[224,"Thyroid pathology V: high-grade, anaplastic, medullary, staging"],[225,"Parathyroid pathology: adenoma, multigland disease, carcinoma"]]},{"id":"c229","no":"229","t":"The genetics of malignant thyroid disease and thyroid nodules","sh":[[226,"Thyroid genetics II: RET, MEN 2 and anaplastic cancer"]]},{"id":"c230","no":"230","t":"Assessment, investigation and imaging of the thyroid","sh":[[227,"Thyroid work-up I: clinic and blood tests"],[228,"Thyroid work-up II: thyroglobulin, ultrasound, imaging"]]},{"id":"c231","no":"231","t":"Medical management of hyper- and hypothyroidism","sh":[[229,"Medical thyroid I: antithyroid drugs"],[230,"Medical thyroid II: radioiodine, iodine, atrial fibrillation"],[231,"Medical thyroid III: subclinical states, thyroiditis, hypothyroidism"]]},{"id":"c234","no":"234","t":"Surgical management of hyperthyroidism","sh":[[232,"Hyperthyroidism surgery I: causes, storm, scans"]]},{"id":"c235","no":"235","t":"Radioactive iodine for thyroid disease","sh":[[233,"Radioiodine I: isotopes and benign disease"],[234,"Radioiodine II: thyroid cancer, preparation, side effects"]]},{"id":"c236","no":"236","t":"Management of differentiated thyroid cancer","sh":[[235,"Differentiated thyroid cancer I: who needs radioiodine"],[236,"Differentiated thyroid cancer II: TSH, dynamic risk, follow-up"]]},{"id":"c237","no":"237","t":"Rare thyroid abnormalities and cancers","sh":[[237,"Rare thyroid I: dysgenesis, thyroglossal cancer"],[238,"Rare thyroid II: struma ovarii and thyroid lymphoma"]]},{"id":"c238","no":"238","t":"Management of medullary thyroid cancer","sh":[[239,"Medullary carcinoma I: biology, syndromes, presentation"],[240,"Medullary carcinoma III: follow-up, recurrence, drugs, children"]]},{"id":"c239","no":"239","t":"Poorly differentiated, high-grade and anaplastic thyroid cancer","sh":[[241,"Aggressive thyroid cancer I: spotting it, typing it, BRAF"],[242,"Aggressive thyroid cancer II: treatment pathways and palliation"]]},{"id":"c240","no":"240","t":"Management of locoregionally advanced and recurrent thyroid cancer","sh":[[243,"Advanced thyroid cancer II: when it comes back"]]},{"id":"c241","no":"241","t":"Advanced, metastatic and RAI-refractory thyroid cancer","sh":[[244,"Advanced thyroid cancer III: definitions and response to therapy"],[245,"Advanced thyroid cancer IV: refractory disease, drugs, metastases"]]},{"id":"c242","no":"242","t":"Management of paediatric thyroid cancers (differentiated and medullary)","sh":[[246,"Children's thyroid cancer I: who, which syndromes, work-up"],[247,"Children's thyroid cancer III: differentiated cancer"],[248,"Children's thyroid cancer IV: medullary cancer and RET"]]},{"id":"c244","no":"244","t":"Ablative technologies in the thyroid and parathyroids","sh":[[249,"Thyroid ablation II: who, what to expect, new uses"]]},{"id":"c246","no":"246","t":"Physiology, assessment and investigation of parathyroid dysregulation","sh":[[250,"Parathyroid work-up I: is the calcium really high, and why?"],[251,"Parathyroid work-up II: PTH, urine calcium and the rest"]]},{"id":"c247","no":"247","t":"Imaging for parathyroid surgery","sh":[[252,"Parathyroid imaging I: why localise, ultrasound, sestamibi"],[253,"Parathyroid imaging II: 4D CT, choline PET and the rest"]]},{"id":"c248","no":"248","t":"Parathyroid dysfunction: Medical and surgical therapy","sh":[[254,"Parathyroid surgery I: who to operate on, and which operation"],[255,"Parathyroid surgery III: medical care, renal HPT and MEN 1"]]},{"id":"c250","no":"250","t":"Management of atypical adenomas and parathyroid cancer","sh":[[256,"Parathyroid cancer I: suspect it, prove it, stage it"]]},{"id":"c252","no":"252","t":"Medicolegal aspects of thyroid and parathyroid surgery","sh":[[257,"Medicolegal II: consent, volume, notes and candour"]]}]},{"id":"c-paediatric","name":"Paediatric","no":6,"chs":[{"id":"c122","no":"122","t":"Key approaches to the paediatric patient","sh":[[258,"Key approaches to the paediatric patient"]]},{"id":"c123","no":"123","t":"The syndromic child","sh":[[259,"The syndromic child I: terms and approach"],[260,"The syndromic child II: six to know"]]},{"id":"c124","no":"124","t":"Management of the immunodeficient child","sh":[[261,"Immunodeficient child I: antibody failure"],[262,"Immunodeficient child II: other defects, HIV"]]},{"id":"c125","no":"125","t":"Hearing screening and hearing tests in children","sh":[[263,"Hearing screening I: principles and terms"],[264,"Hearing screening II: NHSP and school entry"],[265,"Hearing tests I: objective electrophysiology"],[266,"Hearing tests II: behavioural testing"]]},{"id":"c126","no":"126","t":"Non-surgical care of the hearing-impaired child","sh":[[267,"Hearing-impaired child I: genetic loss"],[268,"Hearing-impaired child II: syndromic loss"],[269,"Hearing-impaired child III: acquired loss"],[270,"Hearing-impaired child IV: work-up and hearing aids"]]},{"id":"c127","no":"127","t":"Congenital middle ear abnormalities and microtia","sh":[[271,"Microtia and atresia I: grading and assessment"]]},{"id":"c128","no":"128","t":"Paediatric implantation otology","sh":[[272,"Paediatric implants I: bone conduction and middle ear"],[273,"Paediatric implants II: cochlear implant work-up and surgery"]]},{"id":"c129","no":"129","t":"Otitis media with effusion","sh":[[274,"Otitis media with effusion I: biology and diagnosis"],[275,"Otitis media with effusion II: management"]]},{"id":"c130","no":"130","t":"Acute otitis media","sh":[[276,"Acute otitis media I: burden and diagnosis"],[277,"Acute otitis media II: treatment and complications"]]},{"id":"c131","no":"131","t":"Balance disorders in children","sh":[[278,"Balance disorders in children I: development and testing"],[279,"Balance disorders in children II: causes and care"]]},{"id":"c132","no":"132","t":"Paediatric voice and disorders of communication","sh":[[280,"Paediatric voice I: the growing larynx and assessment"],[281,"Paediatric voice II: common pathologies"],[282,"Paediatric voice III: communication milestones"]]},{"id":"c133","no":"133","t":"Cleft lip and palate","sh":[[283,"Cleft lip and palate I: types, causes and anatomy"]]},{"id":"c134","no":"134","t":"Craniofacial surgery","sh":[[284,"Craniofacial surgery I: craniosynostosis basics"]]},{"id":"c135","no":"135","t":"Epistaxis and anterior skull base","sh":[[285,"Paediatric epistaxis I: assessment and treatment"],[286,"Paediatric epistaxis II: bleeding disorders and HHT"],[287,"Paediatric epistaxis III: JNA and malignant tumours"]]},{"id":"c136","no":"136","t":"Neonatal nasal obstruction and lacrimal disorders","sh":[[288,"Neonatal nose II: stenoses, masses and rhinitis"],[289,"Paediatric lacrimal outflow disorders"]]},{"id":"c137","no":"137","t":"Paediatric rhinosinusitis and its complications","sh":[[290,"Paediatric rhinosinusitis I: acute disease"],[291,"Paediatric rhinosinusitis II: complications"],[292,"Paediatric rhinosinusitis III: chronic disease"]]},{"id":"c138","no":"138","t":"Foreign bodies in the ear, nose and throat","sh":[[293,"Foreign bodies I: ear, nose and batteries"]]},{"id":"c139","no":"139","t":"Diseases of tonsils, tonsillectomy and tonsillotomy","sh":[[294,"Tonsil disease I: infection and other problems"]]},{"id":"c140","no":"140","t":"Paediatric obstructive sleep apnoea","sh":[[295,"Paediatric OSA I: mechanisms and clinical picture"],[296,"Paediatric OSA II: diagnosis and the BTS pathway"]]},{"id":"c141","no":"141","t":"Acute airway management","sh":[[297,"Acute paediatric airway I: recognising the sick child"],[298,"Acute paediatric airway II: infections"]]},{"id":"c142","no":"142","t":"Acute head and neck infections in the child","sh":[[299,"Acute neck infections I: nodes and glands"],[300,"Acute neck infections II: deep spaces and mycobacteria"]]},{"id":"c143","no":"143","t":"Congenital laryngotracheobronchial disorders","sh":[[301,"Congenital airway I: malacia, cysts, webs"],[302,"Congenital airway II: palsy, SGS, clefts"],[303,"Congenital airway III: trachea, bronchi"]]},{"id":"c144","no":"144","t":"Airway stenosis","sh":[[304,"Airway stenosis I: causes and assessment"]]},{"id":"c145","no":"145","t":"Paediatric tracheostomy","sh":[[305,"Tracheostomy II: care, tubes and valves"],[306,"Tracheostomy III: complications"],[307,"Tracheostomy IV: decannulation, fistula"]]},{"id":"c146","no":"146","t":"Perinatal airway management","sh":[[308,"Perinatal airway I: lesions and imaging"]]},{"id":"c147","no":"147","t":"Drooling and salivary pathology","sh":[[309,"Drooling: assessment and treatment"],[310,"Salivary disease in children"]]},{"id":"c148","no":"148","t":"Tumours of the head and neck in childhood","sh":[[311,"Neck masses I: approach and imaging"],[312,"Neck masses II: non-malignant causes"],[313,"Neck masses III: malignant tumours"]]},{"id":"c150","no":"150","t":"Haemangiomas and vascular malformations","sh":[[314,"Vascular anomalies I: ISSVA, haemangioma"],[315,"Vascular anomalies II: treating tumours"],[316,"Vascular anomalies III: capillary and venous"],[317,"Vascular anomalies IV: lymphatic and AVM"]]},{"id":"c151","no":"151","t":"Gastro-oesophageal disorders in children","sh":[[318,"Reflux I: terms, mechanisms, history"],[319,"Reflux II: tests and airway links"],[320,"Reflux III: treatment and EoE"]]},{"id":"c152","no":"152","t":"Dysphagia and aspiration","sh":[[321,"Dysphagia I: development and causes"],[322,"Dysphagia II: assessment"],[323,"Dysphagia III: treatment"]]}]},{"id":"c-facial-plastics","name":"Facial Plastics","no":5,"chs":[{"id":"c102","no":"102","t":"Assessment for functional and aesthetic septorhinoplasty","sh":[[324,"Rhinoplasty assessment I: the patient"],[325,"Rhinoplasty assessment II: face, nose"],[326,"Rhinoplasty assessment III: tests"]]},{"id":"c103","no":"103","t":"Endonasal surgery in the twenty-first century","sh":[[327,"Endonasal rhinoplasty I: planning"],[328,"Endonasal rhinoplasty II: analysis"]]},{"id":"c104","no":"104","t":"Revision rhinoplasty","sh":[[329,"Revision rhinoplasty I: selection"]]},{"id":"c105","no":"105","t":"Aesthetic dorsal reduction rhinoplasty","sh":[[330,"Dorsal reduction I: analysis"]]},{"id":"c108","no":"108","t":"An approach to pinnaplasty","sh":[[331,"Pinnaplasty I: assessment"]]},{"id":"c110","no":"110","t":"Blepharoplasty","sh":[[332,"Blepharoplasty I: upper lid planning"],[333,"Blepharoplasty III: lower assessment"]]},{"id":"c111","no":"111","t":"Surgical rejuvenation of the face","sh":[[334,"Facelift II: ageing and selection"]]},{"id":"c112","no":"112","t":"Non-surgical rejuvenation of the ageing face","sh":[[335,"Non-surgical I: skin care"],[336,"Non-surgical II: toxin, fillers"],[337,"Non-surgical III: filler practice"],[338,"Non-surgical IV: boosters, lasers"],[339,"Non-surgical V: vascular, energy"]]},{"id":"c113","no":"113","t":"Surgical management of facial paralysis","sh":[[340,"Facial palsy I: decisions and brow"]]},{"id":"c117","no":"117","t":"Nasal reconstruction in vasculitis","sh":[[341,"Vasculitis I: disease, timing"]]},{"id":"c118","no":"118","t":"Rhinoplasty in the ethnic patient","sh":[[342,"Ethnic rhinoplasty I: classification"]]},{"id":"c119","no":"119","t":"Paediatric septal surgery","sh":[[343,"Paediatric septum I: growth, evidence"]]},{"id":"c120","no":"120","t":"Nasal tip rhinoplasty","sh":[[344,"Nasal tip I: anatomy, assessment"]]},{"id":"c121","no":"121","t":"Nasal valve surgery","sh":[[345,"Nasal valve I: anatomy, physiology"]]}]},{"id":"c-lateral-skull-base","name":"Lateral Skull Base","no":2,"chs":[{"id":"c42","no":"42","t":"Clinical assessment and evaluation of a lateral skull base patient","sh":[[346,"LSB assessment I: who and why"],[347,"LSB assessment II: symptoms"],[348,"LSB assessment III: nerves, signs"],[349,"LSB assessment IV: tests"]]},{"id":"c43","no":"43","t":"Radiological evaluation of the lateral skull base","sh":[[350,"LSB imaging I: tools, schwannoma"],[351,"LSB imaging II: meningioma, PGL"],[352,"LSB imaging III: apex, cysts"],[353,"LSB imaging IV: leak, trauma, SBO"]]},{"id":"c45","no":"45","t":"Vestibular schwannoma presentation and natural history","sh":[[354,"VS I: presentation, natural history"]]},{"id":"c46","no":"46","t":"Vestibular schwannoma management: Watch, wait and re-scan, radiotherapy and surgery","sh":[[355,"VS management I: scan, stage"],[356,"VS management II: biology, hearing"],[357,"VS management III: watch, radiate"],[358,"VS management VI: drugs, rehab"]]},{"id":"c47","no":"47","t":"NF2-related schwannomatosis","sh":[[359,"NF2 II: features, criteria"],[360,"NF2 III: scans, care, screening"]]},{"id":"c48","no":"48","t":"Non-vestibular schwannoma tumours of the cerebellopontine angle","sh":[[361,"Non-VS CPA I: overview, imaging"],[362,"Non-VS CPA II: meningioma"],[363,"Non-VS CPA III: cysts, lipoma"],[364,"Non-VS CPA IV: other schwannomas"],[365,"Non-VS CPA V: malignant, intra-axial"]]},{"id":"c50","no":"50","t":"Jugular foramen lesions and their management","sh":[[366,"Jugular foramen I: anatomy, workup"],[367,"Jugular foramen II: pathology"],[368,"Jugular foramen III: watch, radiate"]]},{"id":"c51","no":"51","t":"Petrous apex lesions","sh":[[369,"Petrous apex I: anatomy, leave alone"],[370,"Petrous apex II: cysts, tumours"]]},{"id":"c52","no":"52","t":"Temporal bone neoplasms: Benign and malignant","sh":[[371,"TB tumours I: causes, clues"],[372,"TB tumours II: glands, sac, rare"],[373,"TB tumours III: bone, child, spread"],[374,"TBSCC I: spread, staging"],[375,"TBSCC III: adjuvants, outcome, BCC"]]},{"id":"c53","no":"53","t":"Necrotising otitis externa and skull base osteomyelitis","sh":[[376,"NOE I: who, how, what"],[377,"NOE II: investigations"],[378,"NOE III: treatment, outcome"]]},{"id":"c54","no":"54","t":"Non-neoplastic facial nerve disorders and temporal bone trauma","sh":[[379,"Facial nerve II: injury grades"],[380,"Facial nerve III: assessment"],[381,"Facial nerve IV: electrophysiology"],[382,"Facial nerve V: Bell's, zoster, Lyme"],[383,"Facial nerve VI: infection, systemic"],[384,"Temporal bone trauma"]]},{"id":"c55","no":"55","t":"Lateral temporal bone CSF leak","sh":[[385,"LSB CSF leak I: causes, clues"],[386,"LSB CSF leak II: tests, medical"]]}]},{"id":"c-anterior-skull-base","name":"Anterior Skull Base","no":4,"chs":[{"id":"c84","no":"84","t":"Imaging of the anterior skull base","sh":[[387,"ASB imaging I: protocols, anatomy"],[388,"ASB imaging II: tumours, bone"],[389,"ASB imaging III: from below"]]},{"id":"c87","no":"87","t":"Evaluation of the anterior skull base patient","sh":[[390,"ASB patient I: what they bring"],[391,"ASB patient II: examination, tests"],[392,"ASB patient III: MDT and planning"]]},{"id":"c89","no":"89","t":"CSF rhinorrhoea","sh":[[393,"CSF leak I: physiology, causes"],[394,"CSF leak II: story and fluid"],[395,"CSF leak III: finding the hole"],[396,"CSF leak IV: managing by cause"]]},{"id":"c90","no":"90","t":"Endoscopic management of malignant skull base neoplasms","sh":[[397,"Sinonasal cancer I: scale, signs"],[398,"Sinonasal cancer II: images, biopsy"],[399,"Sinonasal cancer III: SCC, glands"],[400,"Sinonasal cancer IV: rarer types"]]},{"id":"c91","no":"91","t":"Juvenile nasopharyngeal angiofibroma","sh":[[401,"JNA I: the bleeding boy"],[402,"JNA II: origin and imaging"]]},{"id":"c92","no":"92","t":"Pterygopalatine and infratemporal fossa","sh":[[403,"PPF and ITF II: lesions, work-up"]]},{"id":"c93","no":"93","t":"Pituitary and parasellar lesions","sh":[[404,"Pituitary II: what grows there"],[405,"Pituitary III: grading, work-up"]]},{"id":"c94","no":"94","t":"Endoscopic approach and management of the clivus and posterior fossa","sh":[[406,"Clivus II: what lives there"]]},{"id":"c95","no":"95","t":"Craniovertebral junction","sh":[[407,"CVJ I: how it forms and moves"],[408,"CVJ II: vessels, lines, Chiari"],[409,"CVJ III: fractures and tumours"]]},{"id":"c96","no":"96","t":"Orbit: endoscopic endonasal surgery","sh":[[410,"Orbit EES II: lesions and staging"]]},{"id":"c98","no":"98","t":"Nasopharyngeal endoscopic resection","sh":[[411,"NER II: work-up and planning"]]},{"id":"c99","no":"99","t":"Endoscopic management of petrous apex pathology","sh":[[412,"Petrous apex I: what sits there"]]}]}]},{"k":"B","id":"partT","name":"Operating room","lede":"Surgical anatomy, indications and consent, set-up, operative steps and landmarks, danger points, complications and postoperative orders.","secs":[{"id":"t-otology","name":"Otology","no":1,"chs":[{"id":"t18","no":"18","t":"External and middle ear: anatomy and embryology","sh":[[413,"External and middle ear anatomy I: pinna, canal and drum"],[414,"External and middle ear anatomy II: the tympanic walls"],[415,"External and middle ear anatomy III: ossicles, tube and mastoid"]]},{"id":"t21","no":"21","t":"Endoscopic ear surgery","sh":[[416,"Endoscopic ear surgery"]]},{"id":"t29","no":"29","t":"Squamous chronic otitis media","sh":[[417,"Squamous COM III: cholesteatoma surgery and follow-up"]]},{"id":"t30","no":"30","t":"Ossicular chain pathology and reconstruction","sh":[[418,"Ossicular chain I: defects, scoring and materials"],[419,"Ossicular chain II: reconstruction by defect"]]},{"id":"t31","no":"31","t":"Otosclerosis","sh":[[420,"Otosclerosis III: the operation and its hazards"],[421,"Otosclerosis IV: complications and outcomes"]]},{"id":"t37","no":"37","t":"Bone-conduction hearing devices","sh":[[422,"Bone-conduction devices II: the device families"]]},{"id":"t38","no":"38","t":"Cochlear implants","sh":[[423,"Cochlear implants III: surgery, complications and the future"]]},{"id":"t39","no":"39","t":"Middle-ear implants","sh":[[424,"Middle ear implants II: planning, surgery and results"]]},{"id":"t40","no":"40","t":"Auditory brainstem implantation","sh":[[425,"Auditory brainstem implant II: surgery, mapping and outcomes"]]}]},{"id":"t-rhinology","name":"Rhinology","no":3,"chs":[{"id":"t58","no":"58","t":"Anatomy of the nose and paranasal sinuses","sh":[[426,"Nasal anatomy I: development and the external nose"],[427,"Nasal anatomy II: cavity, septum and lateral wall"],[428,"Nasal anatomy III: the sinuses, box by box"]]},{"id":"t70","no":"70","t":"The frontal sinus","sh":[[429,"Frontal sinus I: the recess and its cells"],[430,"Frontal sinus II: imaging, disease and choosing the operation"],[431,"Frontal sinus III: endoscopic grades and the drill-out"],[432,"Frontal sinus IV: open routes and tumour access"]]},{"id":"t72","no":"72","t":"Mucocoeles of the paranasal sinuses","sh":[[433,"Mucocoeles of the paranasal sinuses"]]},{"id":"t74","no":"74","t":"Management of enlarged turbinates","sh":[[434,"Enlarged turbinates II: techniques, outcomes, middle turbinate"]]},{"id":"t75","no":"75","t":"Nasal septum and nasal valve","sh":[[435,"Septum and valve I: the septum"],[436,"Septum and valve II: the nasal valve"]]},{"id":"t77","no":"77","t":"Treatment of nasal and facial fractures","sh":[[437,"Nasal and facial fractures II: the face"]]},{"id":"t78","no":"78","t":"Epistaxis","sh":[[438,"Epistaxis II: surgery, embolisation and special cases"]]},{"id":"t80","no":"80","t":"Benign sinonasal tumours","sh":[[439,"Benign sinonasal tumours II: papillomas and angiofibroma"],[440,"Benign sinonasal tumours III: the other benign lesions"]]},{"id":"t81","no":"81","t":"Lacrimal dysfunction","sh":[[441,"Lacrimal dysfunction II: dacryocystorhinostomy"]]}]},{"id":"t-laryngology","name":"Laryngology","no":7,"chs":[{"id":"t153","no":"153","t":"Anatomy of the larynx and tracheobronchial tree","sh":[[442,"Larynx anatomy II: muscles, nerves, vessels and spaces"],[443,"Larynx anatomy III: the vocal fold and the tracheobronchial tree"]]},{"id":"t160","no":"160","t":"Recurrent respiratory papillomatosis","sh":[[444,"Recurrent respiratory papillomatosis I: biology and surgery"],[445,"Recurrent respiratory papillomatosis II: adjuvants and lower airway"]]},{"id":"t161","no":"161","t":"Paralysis of the larynx","sh":[[446,"Laryngeal paralysis II: treatment"]]},{"id":"t162","no":"162","t":"Phonomicrosurgery","sh":[[447,"Phonomicrosurgery I: lesions and preparation"],[448,"Phonomicrosurgery II: theatre, microflap and laser"]]},{"id":"t169","no":"169","t":"Anatomy of the pharynx and oesophagus","sh":[[449,"Pharynx I: subdivisions, tonsils and hypopharynx"],[450,"Pharynx II: wall, muscles, nerves and lymph"],[451,"Oesophagus: course, constrictions, wall and supply"]]},{"id":"t173","no":"173","t":"Cricopharyngeal muscle dysfunction","sh":[[452,"Cricopharyngeal dysfunction II: pouches and webs"]]},{"id":"t175","no":"175","t":"Chronic aspiration","sh":[[453,"Chronic aspiration II: the surgical ladder"]]},{"id":"t178","no":"178","t":"Laryngotracheal trauma","sh":[[454,"Laryngotracheal trauma II: theatre and repair"]]},{"id":"t179","no":"179","t":"Tracheostomy","sh":[[455,"Tracheostomy I: indications and technique"]]},{"id":"t180","no":"180","t":"Adult laryngotracheal stenosis","sh":[[456,"Laryngotracheal stenosis III: endoscopic and open treatment"]]}]},{"id":"t-head-neck","name":"Head & Neck","no":8,"chs":[{"id":"t187","no":"187","t":"Nutrition","sh":[[457,"Nutrition II: surgery, ERAS & chyle leak"]]},{"id":"t191","no":"191","t":"Oral cavity tumours","sh":[[458,"Oral cavity: access and margins"],[459,"Buccal mucosa and floor of mouth"],[460,"Oral tongue: the neck decides"],[461,"Retromolar trigone, maxilla, and the mandible"]]},{"id":"t192","no":"192","t":"Oropharyngeal tumours","sh":[[462,"OPSCC: transoral surgery and the trials"],[463,"OPSCC: adjuvant, open, neck, salvage, failure"]]},{"id":"t194","no":"194","t":"Rehabilitation after total laryngectomy","sh":[[464,"After laryngectomy I: build it for voice and swallow"]]},{"id":"t195","no":"195","t":"Open conservation surgery for laryngeal cancer","sh":[[465,"Open conservation surgery I: why and how it works"],[466,"Open conservation surgery II: the operations"],[467,"Open conservation surgery III: selection and results"]]},{"id":"t196","no":"196","t":"Management of hypopharyngeal cancer","sh":[[468,"Hypopharynx IV: advanced disease, surgery"]]},{"id":"t198","no":"198","t":"Surgical anatomy for transoral surgery","sh":[[469,"Transoral anatomy I: the lateral oropharynx, inside out"],[470,"Transoral anatomy II: tongue base, PPS, supraglottis, access"]]},{"id":"t199","no":"199","t":"Transoral surgery","sh":[[471,"Transoral surgery I: TORS for oropharyngeal cancer"],[472,"Transoral surgery II: TORS beyond the tonsil"],[473,"Transoral surgery III: transoral laser microsurgery"]]},{"id":"t200","no":"200","t":"Metastatic neck disease","sh":[[474,"The neck IV: the N0 neck"],[475,"The neck V: N+, after CRT, recurrence"]]},{"id":"t201","no":"201","t":"Anatomy and physiology of the salivary glands","sh":[[476,"Clinical anatomy: parotid, SMG, SLG"]]},{"id":"t202","no":"202","t":"Benign salivary gland tumours","sh":[[477,"Pleomorphic adenoma: biology and the operation debate"],[478,"Recurrent PSA, Warthin's and the rarer adenomas"],[479,"Parotidectomy: consent, technique, finding VII"],[480,"SMG excision, PPS approaches, fat grafts"]]},{"id":"t203","no":"203","t":"Malignant tumours of the salivary glands","sh":[[481,"Salivary cancer III: the parotid primary and the cN0 neck"],[482,"Salivary cancer IV: SMG, sublingual and minor glands"]]},{"id":"t204","no":"204","t":"Non-neoplastic salivary gland conditions","sh":[[483,"Non-neoplastic IV: stones and how to get them out"]]},{"id":"t206","no":"206","t":"Non-melanoma skin cancer","sh":[[484,"NMSC IV: treating cSCC and its nodes"]]},{"id":"t207","no":"207","t":"Cutaneous melanoma","sh":[[485,"Melanoma IV: margins, sentinel nodes, local recurrence"]]},{"id":"t208","no":"208","t":"Sinonasal, orbital and anterior skull base malignancies","sh":[[486,"Sinonasal cancer VI: operations, orbit, prognosis"]]},{"id":"t211","no":"211","t":"Parapharyngeal space tumours","sh":[[487,"PPS tumours III: choosing and doing the approach"],[488,"PPS tumours IV: after the operation"]]},{"id":"t212","no":"212","t":"Grafts, local and regional flaps","sh":[[489,"Reconstruction I: the ladder and skin grafts"],[490,"Reconstruction II: local flaps"],[491,"Reconstruction III: regional pedicled flaps"]]},{"id":"t213","no":"213","t":"Free-tissue transfer in head and neck surgery","sh":[[492,"Free flaps I: principles and the oral cavity algorithm"],[493,"Free flaps II: pharynx, other sites, recipient vessels"],[494,"Free flaps III: monitoring and the three workhorses"],[495,"Free flaps IV: raising the workhorses"],[496,"Free flaps V: the second-line flaps and pedicled backups"]]},{"id":"t217","no":"217","t":"Anatomy of the mouth and teeth","sh":[[497,"Mouth anatomy I: lips, cheeks, palate, floor"],[498,"Mouth anatomy II: the tongue"],[499,"Mouth anatomy IV: tissue spaces and the TMJ"]]},{"id":"t218","no":"218","t":"Anatomy of the neck","sh":[[500,"Neck anatomy I: triangles, skin, fascia"],[501,"Neck anatomy II: spaces and muscles"],[502,"Neck anatomy III: nodes and cranial nerves VII, IX, X"],[503,"Neck anatomy IV: XI, XII, plexuses, vessels"]]},{"id":"t221","no":"221","t":"Neck trauma","sh":[[504,"Neck trauma II: who goes to theatre"],[505,"Neck trauma III: specific injuries"]]},{"id":"t222","no":"222","t":"Neck space infections","sh":[[506,"Neck space infection III: drain, airway, complications"]]},{"id":"t223","no":"223","t":"Maxillofacial prosthodontics after oncological defects","sh":[[507,"Maxillofacial prosthodontics: planning the mid-face from day one"]]},{"id":"t225","no":"225","t":"Obstructive sleep apnoea and snoring","sh":[[508,"OSA and snoring III: surgery by level"]]},{"id":"t227","no":"227","t":"Embryology, anatomy and physiology of thyroid and parathyroid","sh":[[509,"Thyroid I: anatomy, histology, development"],[510,"Parathyroid I: where to find them"]]},{"id":"t232","no":"232","t":"Surgical approaches to the thyroid","sh":[[511,"Thyroid surgery I: history, terms, consent, set-up"],[512,"Thyroid surgery II: the open operation step by step"],[513,"Thyroid surgery III: monitoring, closure, haematoma, remote access"]]},{"id":"t233","no":"233","t":"Compressive goitre: intrathoracic and ectopic thyroid","sh":[[514,"Big goitres I: intrathoracic goitre, assessment, which approach"],[515,"Big goitres II: getting it out, after care, ectopic thyroid"]]},{"id":"t234","no":"234","t":"Surgical management of hyperthyroidism","sh":[[516,"Hyperthyroidism surgery II: preparing for and doing the operation"]]},{"id":"t238","no":"238","t":"Management of medullary thyroid cancer","sh":[[517,"Medullary carcinoma II: work-up and surgery"]]},{"id":"t240","no":"240","t":"Management of locoregionally advanced and recurrent thyroid cancer","sh":[[518,"Advanced thyroid cancer I: invading the neck"]]},{"id":"t242","no":"242","t":"Management of paediatric thyroid cancers (differentiated and medullary)","sh":[[519,"Children's thyroid cancer II: safe surgery and aftercare"]]},{"id":"t243","no":"243","t":"Nerve monitoring in thyroid and parathyroid surgery","sh":[[520,"Nerve monitoring I: does it help, and how the signal works"],[521,"Nerve monitoring II: anaesthesia, kit, continuous monitoring"],[522,"Nerve monitoring III: loss of signal, staging and the EBSLN"]]},{"id":"t244","no":"244","t":"Ablative technologies in the thyroid and parathyroids","sh":[[523,"Thyroid ablation I: the energies and how it is done"]]},{"id":"t245","no":"245","t":"Parathyroid preservation in thyroid surgery","sh":[[524,"Parathyroid preservation I: the size of the problem"],[525,"Parathyroid preservation II: in theatre and after"]]},{"id":"t248","no":"248","t":"Parathyroid dysfunction: Medical and surgical therapy","sh":[[526,"Parathyroid surgery II: proving you got it"]]},{"id":"t249","no":"249","t":"Redo parathyroid surgery: Management of surgical failure","sh":[[527,"Redo parathyroid surgery I: why first operations fail"],[528,"Redo parathyroid surgery II: five steps and the back door"]]},{"id":"t250","no":"250","t":"Management of atypical adenomas and parathyroid cancer","sh":[[529,"Parathyroid cancer II: en bloc surgery, calcium control, outcome"]]},{"id":"t251","no":"251","t":"Complications of thyroid and parathyroid surgery","sh":[[530,"Complications I: the numbers and the nerves"],[531,"Complications II: calcium and hormones"],[532,"Complications III: airway, bleeding, wound and remote access"]]}]},{"id":"t-paediatric","name":"Paediatric","no":6,"chs":[{"id":"t127","no":"127","t":"Congenital middle ear abnormalities and microtia","sh":[[533,"Microtia and atresia II: hearing rehabilitation"]]},{"id":"t128","no":"128","t":"Paediatric implantation otology","sh":[[534,"Paediatric implants III: risks and special cases"]]},{"id":"t133","no":"133","t":"Cleft lip and palate","sh":[[535,"Cleft lip and palate II: ENT care and surgery"]]},{"id":"t134","no":"134","t":"Craniofacial surgery","sh":[[536,"Craniofacial surgery II: single-suture synostosis"],[537,"Craniofacial surgery III: syndromic craniosynostosis"],[538,"Craniofacial surgery IV: complications, OAVS, Treacher Collins"]]},{"id":"t136","no":"136","t":"Neonatal nasal obstruction and lacrimal disorders","sh":[[539,"Neonatal nose I: obstruction and choanal atresia"]]},{"id":"t138","no":"138","t":"Foreign bodies in the ear, nose and throat","sh":[[540,"Foreign bodies II: airway, oesophagus and caustics"]]},{"id":"t139","no":"139","t":"Diseases of tonsils, tonsillectomy and tonsillotomy","sh":[[541,"Tonsil disease II: tonsillectomy and tonsillotomy"]]},{"id":"t140","no":"140","t":"Paediatric obstructive sleep apnoea","sh":[[542,"Paediatric OSA III: treatment"]]},{"id":"t141","no":"141","t":"Acute airway management","sh":[[543,"Acute paediatric airway III: securing the airway"]]},{"id":"t144","no":"144","t":"Airway stenosis","sh":[[544,"Airway stenosis II: preparation, tools"],[545,"Airway stenosis III: open reconstruction"]]},{"id":"t145","no":"145","t":"Paediatric tracheostomy","sh":[[546,"Tracheostomy I: indications, technique"]]},{"id":"t146","no":"146","t":"Perinatal airway management","sh":[[547,"Perinatal airway II: EXIT, fetal surgery"]]},{"id":"t149","no":"149","t":"Cysts and sinuses of the head and neck","sh":[[548,"Cysts and sinuses I: branchial anomalies"],[549,"Cysts and sinuses II: ear pits and thyroid"],[550,"Cysts and sinuses III: nasal dermoid, rarities"]]}]},{"id":"t-facial-plastics","name":"Facial Plastics","no":5,"chs":[{"id":"t103","no":"103","t":"Endonasal surgery in the twenty-first century","sh":[[551,"Endonasal rhinoplasty III: the tip"],[552,"Endonasal rhinoplasty IV: dorsum"]]},{"id":"t104","no":"104","t":"Revision rhinoplasty","sh":[[553,"Revision rhinoplasty II: deformities"]]},{"id":"t105","no":"105","t":"Aesthetic dorsal reduction rhinoplasty","sh":[[554,"Dorsal reduction II: the vaults"],[555,"Dorsal reduction III: osteotomies"]]},{"id":"t106","no":"106","t":"External rhinoplasty","sh":[[556,"External rhinoplasty I: approach"],[557,"External rhinoplasty II: technique"],[558,"External rhinoplasty III: the tip"],[559,"External rhinoplasty IV: special cases"]]},{"id":"t107","no":"107","t":"Nasal reconstruction","sh":[[560,"Nasal reconstruction I: principles"],[561,"Nasal reconstruction II: skin cover"],[562,"Nasal reconstruction III: lining, support"]]},{"id":"t108","no":"108","t":"An approach to pinnaplasty","sh":[[563,"Pinnaplasty II: operation"]]},{"id":"t109","no":"109","t":"Auricular reconstruction","sh":[[564,"Auricular reconstruction"]]},{"id":"t110","no":"110","t":"Blepharoplasty","sh":[[565,"Blepharoplasty II: upper surgery"],[566,"Blepharoplasty IV: lower lid surgery"]]},{"id":"t111","no":"111","t":"Surgical rejuvenation of the face","sh":[[567,"Facelift I: surgical anatomy"],[568,"Facelift III: brow and mid-face"],[569,"Facelift IV: SMAS, deep plane, neck"]]},{"id":"t113","no":"113","t":"Surgical management of facial paralysis","sh":[[570,"Facial palsy II: the eye"],[571,"Facial palsy III: repair, transfers"],[572,"Facial palsy IV: muscle, synkinesis"]]},{"id":"t114","no":"114","t":"Grafts and local flaps in head and neck cancer","sh":[[573,"Grafts & flaps I: principles"],[574,"Grafts & flaps II: skin grafts"],[575,"Grafts & flaps III: flap basics"],[576,"Grafts & flaps IV: pivot flaps, scalp"],[577,"Grafts & flaps V: forehead, eyelids"],[578,"Grafts & flaps VI: nose, cheek"],[579,"Grafts & flaps VII: lips, ear"]]},{"id":"t115","no":"115","t":"Rhinoplasty in the ageing patient","sh":[[580,"Ageing nose I: anatomy and grafts"],[581,"Ageing nose II: tip, valves, skin"]]},{"id":"t116","no":"116","t":"Preservation rhinoplasty","sh":[[582,"Preservation I: philosophy, anatomy"],[583,"Preservation II: the dorsum"],[584,"Preservation III: tip, deviation, pitfalls"]]},{"id":"t117","no":"117","t":"Nasal reconstruction in vasculitis","sh":[[585,"Vasculitis II: perforation, saddle"]]},{"id":"t118","no":"118","t":"Rhinoplasty in the ethnic patient","sh":[[586,"Ethnic rhinoplasty II: hybrid surgery"]]},{"id":"t119","no":"119","t":"Paediatric septal surgery","sh":[[587,"Paediatric septum II: when, how"]]},{"id":"t120","no":"120","t":"Nasal tip rhinoplasty","sh":[[588,"Nasal tip II: tools and sequence"]]},{"id":"t121","no":"121","t":"Nasal valve surgery","sh":[[589,"Nasal valve II: diagnosis, surgery"]]}]},{"id":"t-lateral-skull-base","name":"Lateral Skull Base","no":2,"chs":[{"id":"t41","no":"41","t":"Anatomy of the lateral skull base and infratemporal fossa","sh":[[590,"LSB anatomy I: sphenoid, petrous"],[591,"LSB anatomy II: the facial nerve"],[592,"LSB anatomy III: jugular foramen"],[593,"LSB anatomy IV: fossae and CPA"],[594,"LSB anatomy V: infratemporal fossa"]]},{"id":"t44","no":"44","t":"Surgical approaches to the lateral skull base and infratemporal fossa","sh":[[595,"Approaches I: petrosectomy, TL"],[596,"Approaches II: TL steps, RS"],[597,"Approaches III: transotic, apex"],[598,"Approaches IV: infratemporal fossa"]]},{"id":"t46","no":"46","t":"Vestibular schwannoma management: Watch, wait and re-scan, radiotherapy and surgery","sh":[[599,"VS management IV: surgery"],[600,"VS management V: complications"]]},{"id":"t49","no":"49","t":"Middle fossa surgery","sh":[[601,"Middle fossa I: landmarks, access"],[602,"Middle fossa II: IAC, VS, VII"],[603,"Middle fossa III: tegmen, SSCD, apex"]]},{"id":"t50","no":"50","t":"Jugular foramen lesions and their management","sh":[[604,"Jugular foramen IV: surgery"]]},{"id":"t51","no":"51","t":"Petrous apex lesions","sh":[[605,"Petrous apex III: approaches"]]},{"id":"t52","no":"52","t":"Temporal bone neoplasms: Benign and malignant","sh":[[606,"TBSCC II: surgery"]]},{"id":"t54","no":"54","t":"Non-neoplastic facial nerve disorders and temporal bone trauma","sh":[[607,"Facial nerve I: anatomy"],[608,"Facial nerve VII: iatrogenic injury"]]},{"id":"t55","no":"55","t":"Lateral temporal bone CSF leak","sh":[[609,"LSB CSF leak III: surgery"]]},{"id":"t56","no":"56","t":"Reconstruction of lateral skull base defects","sh":[[610,"Reconstruction I: goals, local flaps"],[611,"Reconstruction II: free flaps"]]},{"id":"t57","no":"57","t":"Complications of lateral skull base surgery","sh":[[612,"Complications I: bleeding, brain"],[613,"Complications II: cranial nerves"],[614,"Complications III: CSF, meningitis"]]}]},{"id":"t-anterior-skull-base","name":"Anterior Skull Base","no":4,"chs":[{"id":"t83","no":"83","t":"Anterior cranial fossa anatomy","sh":[[615,"ACF anatomy: two surfaces"]]},{"id":"t85","no":"85","t":"Endoscopic anterior skull base approaches","sh":[[616,"EES I: corridors and modules"],[617,"EES II: oncology and set-up"],[618,"EES III: frontal sinus to planum"],[619,"EES IV: suprasellar and flaps"],[620,"EES V: aftercare and results"]]},{"id":"t86","no":"86","t":"External approaches to the anterior cranial fossa","sh":[[621,"Open ACF I: why still open"],[622,"Open ACF II: scalp and pericranium"],[623,"Open ACF III: bifrontal route"],[624,"Open ACF IV: lateral and keyhole"],[625,"Open ACF V: transfacial, nasal swing"],[626,"Open ACF VI: transorbital, combined"]]},{"id":"t87","no":"87","t":"Evaluation of the anterior skull base patient","sh":[[627,"ASB patient IV: in theatre"],[628,"ASB patient V: after surgery"]]},{"id":"t88","no":"88","t":"Complications of anterior skull base surgery","sh":[[629,"ASB complications I: prevention"],[630,"ASB complications II: bleeding"],[631,"ASB complications III: orbit, nerves"],[632,"ASB complications IV: blood and CSF"],[633,"ASB complications V: air, sepsis"]]},{"id":"t89","no":"89","t":"CSF rhinorrhoea","sh":[[634,"CSF leak V: repair and aftercare"]]},{"id":"t90","no":"90","t":"Endoscopic management of malignant skull base neoplasms","sh":[[635,"Sinonasal cancer V: resection rules"],[636,"Sinonasal cancer VI: hard cases"]]},{"id":"t91","no":"91","t":"Juvenile nasopharyngeal angiofibroma","sh":[[637,"JNA III: staging and corridors"],[638,"JNA IV: operation and after"]]},{"id":"t92","no":"92","t":"Pterygopalatine and infratemporal fossa","sh":[[639,"PPF and ITF I: anatomy"],[640,"PPF and ITF III: the route in"]]},{"id":"t93","no":"93","t":"Pituitary and parasellar lesions","sh":[[641,"Pituitary I: history and anatomy"],[642,"Pituitary IV: the operation"],[643,"Pituitary V: after the sella"]]},{"id":"t94","no":"94","t":"Endoscopic approach and management of the clivus and posterior fossa","sh":[[644,"Clivus I: anatomy from in front"],[645,"Clivus III: plan and approach"],[646,"Clivus IV: closure, complications"]]},{"id":"t95","no":"95","t":"Craniovertebral junction","sh":[[647,"CVJ IV: the ways in"]]},{"id":"t96","no":"96","t":"Orbit: endoscopic endonasal surgery","sh":[[648,"Orbit EES I: the medial orbit"],[649,"Orbit EES III: the operation"],[650,"Orbit EES IV: results, safety"]]},{"id":"t97","no":"97","t":"Transorbital approaches","sh":[[651,"Transorbital I: four portals"],[652,"Transorbital II: anatomy, planning"],[653,"Transorbital III: technique, after"]]},{"id":"t98","no":"98","t":"Nasopharyngeal endoscopic resection","sh":[[654,"NER I: indications and anatomy"],[655,"NER III: types 1 to 4"],[656,"NER IV: resurfacing and after"]]},{"id":"t99","no":"99","t":"Endoscopic management of petrous apex pathology","sh":[[657,"Petrous apex II: choosing the route"]]},{"id":"t100","no":"100","t":"Anterior skull base reconstruction","sh":[[658,"ASB repair I: history, principles"],[659,"ASB repair II: the materials"],[660,"ASB repair III: the flaps"],[661,"ASB repair IV: techniques, after"]]}]}]}],"stats":{"chapters":324,"sheets":661,"index":7724,"tables":988,"figures":256,"sheetsA":412,"sheetsB":249}};
+const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.8l2.5 5.2 5.6.7-4.1 3.9 1 5.6L12 16.5l-5 2.7 1-5.6-4.1-3.9 5.6-.7z"/></svg>';
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = n => n.toLocaleString('en-GB');
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('sbnb.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('sbnb.' + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* ---------- maps over the table of contents ---------- */
+const CH = {}, SEC = {}, SHEET = {}, ORDER = [];
+TOC.parts.forEach(p => {
+  p.label = p.k === 'A' ? 'Clinic' : 'Theatre';
+  p.hash = p.k === 'A' ? 'part-a' : 'part-b';
+  p.secs.forEach(s => {
+    s.part = p; SEC[s.id] = s;
+    s.nSheets = 0;
+    s.chs.forEach(c => {
+      c.sec = s; c.part = p; CH[c.id] = c; ORDER.push(c); s.nSheets += c.sh.length;
+      c.sh.forEach(([n, t], i) => { SHEET[n] = { n, t, ch: c, i }; });
+    });
+  });
+});
+const twin = s => TOC.parts.flatMap(p => p.secs).find(x => x !== s && x.name === s.name);
+const chLabel = c => `${c.part.label} · Ch ${c.no}`;
+
+/* ---------- content, index and search data, loaded after first paint ---------- */
+let CONTENT = null, IDX = null, SRCH = null, loadErr = false;
+const ready = [];
+function whenContent(fn) { CONTENT ? fn() : ready.push(fn); }
+setTimeout(() => {
+  fetch('content.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(j => { CONTENT = j; ready.splice(0).forEach(f => f()); markLoaded(); })
+    .catch(() => { loadErr = true; markLoaded(); });
+  fetch('index.json').then(r => r.json()).then(j => { IDX = j; if (route().v === 'index') render(); }).catch(() => {});
+}, 30);
+function markLoaded() {
+  const el = $('#loadline'); if (!el) return;
+  el.className = 'loadline' + (CONTENT ? ' ok' : '');
+  el.lastElementChild.textContent = CONTENT ? `All ${fmt(TOC.stats.sheets)} sheets are loaded and searchable.` : 'The sheets could not load. Check your connection and reopen the app.';
+}
+
+const NORM = {};
+function norm(s) {           // same length as s, so match positions line up with the original text
+  let o = '';
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    let m = NORM[c];
+    if (m === undefined) { m = c.normalize('NFD')[0].toLowerCase(); if (m.length !== 1) m = c; NORM[c] = m; }
+    o += m;
+  }
+  return o;
+}
+function buildSearch() {
+  if (SRCH || !CONTENT) return;
+  SRCH = Object.keys(CONTENT).map(k => {
+    const n = +k, sh = SHEET[n];
+    const text = CONTENT[k].replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+    return { n, sh, text, nt: norm(text), ntitle: norm(sh.t), nch: norm(sh.ch.t) };
+  });
+}
+
+/* ---------- saved, recent, reading size ---------- */
+let saved = store.get('saved', { sheets: [], chapters: [] });
+let recent = store.get('recent', []);
+function toggle(kind, id) {
+  const a = saved[kind], i = a.indexOf(id);
+  i >= 0 ? a.splice(i, 1) : a.unshift(id);
+  store.set('saved', saved);
+  return i < 0;
+}
+function setFs(v) {
+  document.documentElement.style.setProperty('--fs', v + 'px');
+  document.querySelectorAll('#sizes button').forEach(b => b.classList.toggle('on', +b.dataset.fs === +v));
+  store.set('fs', v);
+}
+setFs(store.get('fs', 16.5));
+
+/* ---------- routing ---------- */
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  let m;
+  if (!h || h === 'home') return { v: 'home' };
+  if (h === 'contents') return { v: 'contents', part: 'A' };
+  if (h === 'part-a' || h === 'part-b') return { v: 'contents', part: h === 'part-a' ? 'A' : 'B' };
+  if ((m = h.match(/^sec-([ct]-[a-z-]+)$/))) return { v: 'section', id: m[1] };
+  if ((m = h.match(/^ch-([ct]\d+)$/))) return { v: 'chapter', id: m[1] };
+  if ((m = h.match(/^sheet-(\d+)$/))) return { v: 'sheet', n: +m[1] };
+  if (['search', 'index', 'saved', 'about'].includes(h)) return { v: h };
+  return { v: 'home' };
+}
+let depth = 0, current = null;
+addEventListener('hashchange', () => { depth++; render(); });
+$('#back').addEventListener('click', () => {
+  if (depth > 0) { depth -= 2; history.back(); return; }
+  const r = route();
+  let to = '#home';
+  if (r.v === 'chapter' && CH[r.id]) to = '#sec-' + CH[r.id].sec.id;
+  else if (r.v === 'sheet' && SHEET[r.n]) to = '#sec-' + SHEET[r.n].ch.sec.id;
+  else if (r.v === 'section' && SEC[r.id]) to = '#' + SEC[r.id].part.hash;
+  location.hash = to;
+});
+
+function setBar(eb, title, back) {
+  $('#barEb').textContent = eb; $('#barTitle').textContent = title; $('#back').hidden = !back;
+  document.title = title === 'ORL-HNS SB Notebook' ? title : title + ' · SB Notebook';
+}
+function setTab(t) { document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === t)); }
+
+function render() {
+  const r = route(), view = $('#view');
+  $('#opts').hidden = true; $('#aa').setAttribute('aria-expanded', 'false');
+  if (r.v === 'sheet') {
+    const sh = SHEET[r.n];
+    if (!sh) { location.replace('#home'); return; }
+    if (current && current.v === 'chapter' && current.id === sh.ch.id) { scrollToSheet(r.n); return; }
+    renderChapter(view, sh.ch.id); current = { v: 'chapter', id: sh.ch.id };
+    whenContent(() => requestAnimationFrame(() => scrollToSheet(r.n)));
+    if (!CONTENT) scrollToSheet(r.n);
+    return;
+  }
+  current = r;
+  ({ home: renderHome, contents: renderContents, section: renderSection, chapter: renderChapter,
+     search: renderSearch, index: renderIndex, saved: renderSaved, about: renderAbout })[r.v](view, r.id, r);
+  window.scrollTo(0, 0);
+}
+function scrollToSheet(n) {
+  const el = document.getElementById('s' + n);
+  if (el) el.scrollIntoView({ block: 'start' });
+}
+
+/* ---------- emblem: a cochlea of 2.75 turns, drawn as one stroke ---------- */
+function cochlea() {
+  const turns = 2.75, rOut = 40, rIn = 4, cx = 50, cy = 53, n = 260;
+  let d = '', len = 0, px, py;
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, th = t * turns * 2 * Math.PI + Math.PI * .95, r = rOut * Math.pow(rIn / rOut, t);
+    const x = cx + r * Math.cos(th), y = cy + r * Math.sin(th);
+    d += (i ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2);
+    if (i) len += Math.hypot(x - px, y - py);
+    px = x; py = y;
+  }
+  return `<svg class="emb" viewBox="0 0 100 100" aria-hidden="true"><path d="${d}" stroke-width="3.4" style="--len:${Math.ceil(len)}"/></svg>`;
+}
+
+/* ---------- views ---------- */
+function partCard(p) {
+  return `<section class="part" aria-labelledby="h-${p.k}">
+    <div class="ph"><p class="eyebrow">Part ${p.k}</p><h3 id="h-${p.k}">${esc(p.name)}</h3>
+      <p>${p.k === 'A' ? fmt(TOC.stats.sheetsA) : fmt(TOC.stats.sheetsB)} sheets · ${fmt(p.secs.reduce((a, s) => a + s.chs.length, 0))} chapters</p></div>
+    ${p.secs.map(s => `<a href="#sec-${s.id}"><span class="sn">Sec ${s.no}</span><span class="nm">${esc(s.name)}</span><span class="ct">${s.chs.length} ch · ${s.nSheets} sheets</span></a>`).join('')}
+  </section>`;
+}
+function renderHome(v) {
+  setBar('Scott-Brown 9th edition', 'ORL-HNS SB Notebook', false); setTab('home');
+  const st = TOC.stats;
+  const rec = recent.map(id => CH[id]).filter(Boolean).slice(0, 4);
+  v.innerHTML = `
+  <article class="tp" aria-label="Title page"><div class="in">
+    <p class="series">A clinical companion to</p>
+    <p class="work">Scott-Brown's Otorhinolaryngology and Head &amp; Neck Surgery, Ninth Edition</p>
+    ${cochlea()}
+    <h2 class="t1">ORL-HNS</h2>
+    <p class="t2">SB Notebook</p>
+    <p class="sub">The outpatient clinic and the operating room, across all eight subspecialties</p>
+    <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
+    <p class="by">Created by</p>
+    <p class="au">Ahmed Amin Nassar</p>
+    <p class="aff">Otorhinolaryngology–Head and Neck Surgery<br>Kasr Al-Ainy, Cairo University</p>
+    <div class="imp"><span>First edition</span><span>Cairo · 2026</span></div>
+  </div></article>
+  <div class="facts" role="list">
+    <div role="listitem"><b>${fmt(st.chapters)}</b><span>chapters</span></div>
+    <div role="listitem"><b>${fmt(st.sheets)}</b><span>sheets</span></div>
+    <div role="listitem"><b>${fmt(st.tables)}</b><span>tables</span></div>
+    <div role="listitem"><b>${fmt(st.index)}</b><span>index terms</span></div>
+  </div>
+  <form class="field" id="hs" role="search"><label for="hq" class="sc" style="position:absolute;left:-9999px">Search the notebook</label>
+    <input id="hq" type="search" placeholder="Search sheets, chapters, index terms" autocomplete="off" enterkeyhint="search"><button type="submit">Search</button></form>
+  <p class="loadline" id="loadline"><i></i><span>${CONTENT ? `All ${fmt(st.sheets)} sheets are loaded and searchable.` : 'Loading the sheets…'}</span></p>
+  ${rec.length ? `<div class="sect"><h3>Continue reading</h3></div><div class="list">${rec.map(c => `<a href="#ch-${c.id}"><span class="no">Ch ${c.no}</span><span class="tt">${esc(c.t)}<small>${c.part.label} · ${esc(c.sec.name)}</small></span></a>`).join('')}</div>` : ''}
+  <div class="sect"><h3>Contents</h3><span class="cnt">Two parts, eight sections each</span></div>
+  <div class="parts">${TOC.parts.map(partCard).join('')}</div>
+  <div class="sect"><h3>Front matter</h3></div>
+  <div class="list">
+    <a href="#about"><span class="tt">Preface, colour key and conventions<small>Scope, how to read a sheet, what the flags mean</small></span></a>
+    <a href="#about"><span class="tt">How to cite this notebook</span></a>
+    <a href="#index"><span class="tt">Clinical A–Z index<small>${fmt(st.index)} terms linked to their sheets</small></span></a>
+  </div>
+  <div class="colophon">
+    <p>Source: <i>Scott-Brown's Otorhinolaryngology and Head and Neck Surgery</i>, 9th edition (Donne &amp; Nixon, CRC Press 2026). Basic science, embryology, physiology, tumour biology and genetics, epidemiology, history, MDT process and non-surgical oncology chapters are left out.</p>
+    <p>Personal study and clinic notes. The textbook, current guidelines and local protocols remain the reference.</p>
+  </div>`;
+  $('#hs').addEventListener('submit', e => { e.preventDefault(); searchState.q = $('#hq').value.trim(); location.hash = '#search'; });
+}
+
+function renderContents(v, id, r) {
+  setBar('Contents', r.part === 'B' ? 'Part B · Operating room' : 'Part A · Outpatient clinic', false); setTab('contents');
+  const p = TOC.parts.find(x => x.k === r.part);
+  v.innerHTML = `
+  <div class="seg" role="tablist">${TOC.parts.map(x => `<button role="tab" aria-selected="${x === p}" class="${x === p ? 'on' : ''}" data-go="#${x.hash}">Part ${x.k} · ${x.label}</button>`).join('')}</div>
+  <p class="eyebrow" style="margin-top:14px">Part ${p.k}</p><h2 class="v">${esc(p.name)}</h2>
+  <p class="lead">${esc(p.lede)}</p>
+  ${p.secs.map(s => `<div class="sect"><h3><a href="#sec-${s.id}" style="color:inherit;text-decoration:none">${esc(s.name)}</a></h3><span class="cnt">Section ${s.no} · ${s.chs.length} chapters</span></div>
+    <div class="list">${s.chs.map(c => `<a href="#ch-${c.id}"><span class="no">Ch ${c.no}</span><span class="tt">${esc(c.t)}</span><span class="rt">${c.sh.length}</span></a>`).join('')}</div>`).join('')}`;
+}
+
+function renderSection(v, id) {
+  const s = SEC[id]; if (!s) { location.replace('#contents'); return; }
+  setBar(`Part ${s.part.k} · ${s.part.label}`, s.name, true); setTab('contents');
+  const tw = twin(s);
+  v.innerHTML = `
+  <p class="eyebrow">Part ${s.part.k} · ${esc(s.part.name)} · Section ${s.no}</p>
+  <h2 class="v">${esc(s.name)}</h2>
+  <p class="lead">${s.chs.length} chapters and ${s.nSheets} sheets for ${s.part.k === 'A' ? 'the outpatient clinic' : 'the operating room'}.</p>
+  <div class="list">${s.chs.map(c => `<a href="#ch-${c.id}"><span class="no">Ch ${c.no}</span><span class="tt">${esc(c.t)}<small>${c.sh.map(x => esc(x[1])).slice(0, 2).join(' · ')}${c.sh.length > 2 ? ' …' : ''}</small></span><span class="rt">${c.sh.length}</span></a>`).join('')}</div>
+  ${tw ? `<div class="sect"><h3>Same subspecialty, Part ${tw.part.k}</h3></div><div class="list"><a href="#sec-${tw.id}"><span class="tt">${esc(tw.name)} · ${tw.part.label}<small>${tw.chs.length} chapters, ${tw.nSheets} sheets</small></span></a></div>` : ''}`;
+}
+
+function renderChapter(v, id) {
+  const c = CH[id]; if (!c) { location.replace('#contents'); return; }
+  setBar(`${c.part.label} · ${c.sec.name}`, `Ch ${c.no} · ${c.t}`, true); setTab('contents');
+  recent = [id, ...recent.filter(x => x !== id)].slice(0, 12); store.set('recent', recent);
+  const i = ORDER.indexOf(c), prev = ORDER[i - 1], next = ORDER[i + 1];
+  const on = saved.chapters.includes(id);
+  v.innerHTML = `
+  <header class="chead">
+    <p class="eyebrow">Part ${c.part.k} · ${esc(c.part.name)} · ${esc(c.sec.name)}</p>
+    <p class="chno">Chapter ${c.no}</p>
+    <h2>${esc(c.t)}</h2>
+    <div class="meta"><span>${c.sh.length} sheet${c.sh.length > 1 ? 's' : ''} · Section ${c.sec.no}</span>
+      <button class="save" data-chstar="${id}" aria-pressed="${on}">${STAR}<span>${on ? 'Saved' : 'Save chapter'}</span></button></div>
+  </header>
+  ${c.sh.length > 1 ? `<nav class="intoc" aria-label="In this chapter"><h3>In this chapter</h3><ol>${c.sh.map(([n, t]) => `<li><a href="#sheet-${n}">${esc(t)}</a></li>`).join('')}</ol></nav>` : ''}
+  ${c.sh.map(([n, t], k) => `<article class="sheet" id="s${n}">
+    <header><span class="k">${c.no}.${k + 1}</span><h2>${esc(t)}</h2>
+      <button class="star" data-star="${n}" aria-pressed="${saved.sheets.includes(n)}" aria-label="Save this sheet">${STAR}</button></header>
+    <div class="doc" data-n="${n}">${CONTENT ? CONTENT[n] : `<p class="loading">${loadErr ? 'This sheet could not load.' : 'Loading…'}</p>`}</div>
+  </article>`).join('')}
+  <nav class="pn" aria-label="Chapters">
+    ${prev ? `<a href="#ch-${prev.id}"><small>Previous</small><span>Ch ${prev.no} · ${esc(prev.t)}</span></a>` : ''}
+    ${next ? `<a class="nx" href="#ch-${next.id}"><small>Next</small><span>Ch ${next.no} · ${esc(next.t)}</span></a>` : ''}
+  </nav>`;
+  if (!CONTENT) whenContent(() => { if (current && current.id === id) v.querySelectorAll('.doc').forEach(d => { d.innerHTML = CONTENT[d.dataset.n]; }); });
+}
+
+const searchState = { q: '' };
+function renderSearch(v) {
+  setBar('Search', 'Search the notebook', false); setTab('search');
+  v.innerHTML = `
+  <form class="field" id="sf" role="search"><label for="q" style="position:absolute;left:-9999px">Search</label>
+    <input id="q" type="search" placeholder="e.g. facial nerve, ENoG, cholesteatoma" autocomplete="off" enterkeyhint="search" value="${esc(searchState.q)}"></form>
+  <div id="res"></div>`;
+  const q = $('#q');
+  let tm;
+  q.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { searchState.q = q.value; runSearch(); }, 160); });
+  $('#sf').addEventListener('submit', e => { e.preventDefault(); searchState.q = q.value; runSearch(); q.blur(); });
+  runSearch();
+}
+function hiSnip(text, nt, toks) {
+  let at = -1;
+  for (const t of toks) { const p = nt.indexOf(t); if (p >= 0 && (at < 0 || p < at)) at = p; }
+  if (at < 0) return '';
+  const s = Math.max(0, at - 70), e = Math.min(text.length, at + 150);
+  const seg = text.slice(s, e), nseg = nt.slice(s, e);
+  const marks = [];
+  toks.forEach(t => { let p = 0; while ((p = nseg.indexOf(t, p)) >= 0) { marks.push([p, p + t.length]); p += t.length; } });
+  marks.sort((a, b) => a[0] - b[0]);
+  let out = '', last = 0;
+  marks.forEach(([a, b]) => { if (a < last) return; out += esc(seg.slice(last, a)) + '<mark>' + esc(seg.slice(a, b)) + '</mark>'; last = b; });
+  out += esc(seg.slice(last));
+  return (s > 0 ? '… ' : '') + out + (e < text.length ? ' …' : '');
+}
+function runSearch() {
+  const res = $('#res'); if (!res) return;
+  const raw = searchState.q.trim();
+  if (raw.length < 2) {
+    res.innerHTML = `<p class="empty">Type at least two letters. All words must appear on the sheet; titles rank first. Try <a href="#" data-q="ENoG">ENoG</a>, <a href="#" data-q="cholesteatoma">cholesteatoma</a> or <a href="#" data-q="tracheostomy">tracheostomy</a>.</p>`;
+    return;
+  }
+  const toks = norm(raw).split(/\s+/).filter(Boolean);
+  const chs = ORDER.filter(c => { const t = norm(c.t + ' ' + c.no); return toks.every(k => t.includes(k)); }).slice(0, 8);
+  let ix = [];
+  if (IDX) for (const g of IDX) for (const e of g.e) { const t = norm(e[0]); if (toks.every(k => t.includes(k))) ix.push(e); }
+  const nIx = ix.length; ix = ix.slice(0, 10);
+  if (!CONTENT) {
+    res.innerHTML = section('Chapters', chs.length, chList(chs)) + `<p class="empty">${loadErr ? 'The sheets could not load, so only chapter titles were searched.' : 'Loading the sheets, results will appear in a moment…'}</p>`;
+    whenContent(runSearch); return;
+  }
+  buildSearch();
+  const hits = [];
+  for (const d of SRCH) {
+    let score = 0, ok = true;
+    for (const t of toks) {
+      const inT = d.ntitle.includes(t), inC = d.nch.includes(t);
+      let cnt = 0, p = 0; while (cnt < 20 && (p = d.nt.indexOf(t, p)) >= 0) { cnt++; p += t.length; }
+      if (!inT && !inC && !cnt) { ok = false; break; }
+      score += (inT ? 40 : 0) + (inC ? 15 : 0) + cnt;
+    }
+    if (ok) hits.push([score, d]);
+  }
+  hits.sort((a, b) => b[0] - a[0]);
+  const top = hits.slice(0, 60);
+  res.innerHTML =
+    (chs.length ? section('Chapters', chs.length, chList(chs)) : '') +
+    (ix.length ? section('Index terms', nIx, `<div class="list ix">${ix.map(ixRow).join('')}</div>`) : '') +
+    section('Sheets', hits.length, top.length ? `<div class="list">${top.map(([, d]) => `<a href="#sheet-${d.n}"><span class="tt"><b>${esc(d.sh.t)}</b><small>${chLabel(d.sh.ch)} · ${esc(d.sh.ch.t)}</small><span class="hit">${hiSnip(d.text, d.nt, toks)}</span></span></a>`).join('')}</div>${hits.length > 60 ? `<p class="note">Showing the best 60 of ${fmt(hits.length)} sheets. Add a word to narrow the search.</p>` : ''}` : `<p class="empty">No sheet contains all of: ${esc(raw)}. Check the spelling or try fewer words.</p>`);
+}
+function section(t, n, body) { return `<div class="sect"><h3>${t}</h3><span class="cnt">${fmt(n)}</span></div>${body}`; }
+function chList(chs) { return `<div class="list">${chs.map(c => `<a href="#ch-${c.id}"><span class="no">Ch ${c.no}</span><span class="tt">${esc(c.t)}<small>${c.part.label} · ${esc(c.sec.name)}</small></span></a>`).join('')}</div>`; }
+function ixRow(e) {
+  return `<div class="row"><span class="term">${esc(e[0])}</span><span class="chips">${e[1].map(n => SHEET[n] ? `<a class="chip ${SHEET[n].ch.part.k === 'B' ? 't' : ''}" href="#sheet-${n}" title="${esc(SHEET[n].t)}">${chLabel(SHEET[n].ch)}</a>` : '').join('')}</span></div>`;
+}
+
+const ixState = { L: 'A', f: '' };
+function renderIndex(v) {
+  setBar('Clinical A–Z index', `${fmt(TOC.stats.index)} terms`, false); setTab('index');
+  if (!IDX) { v.innerHTML = `<p class="empty">Loading the index…</p>`; return; }
+  v.innerHTML = `
+  <form class="field" id="xf" role="search"><label for="xq" style="position:absolute;left:-9999px">Filter the index</label>
+    <input id="xq" type="search" placeholder="Filter terms, e.g. stridor" autocomplete="off" value="${esc(ixState.f)}"></form>
+  <div class="letters" role="tablist" aria-label="Letters">${IDX.map(g => `<button role="tab" data-letter="${esc(g.L)}" class="${g.L === ixState.L && !ixState.f ? 'on' : ''}">${esc(g.L)}</button>`).join('')}</div>
+  <p class="note" style="margin:2px 0 10px">Blue chips open clinic sheets, gold chips open theatre sheets.</p>
+  <div id="ixl"></div>`;
+  const draw = () => {
+    const box = $('#ixl'); const f = norm(ixState.f.trim());
+    let rows;
+    if (f.length >= 2) {
+      rows = []; for (const g of IDX) for (const e of g.e) if (norm(e[0]).includes(f)) rows.push(e);
+      box.innerHTML = rows.length ? `<div class="sect" style="margin-top:6px"><h3>Matching terms</h3><span class="cnt">${fmt(rows.length)}</span></div><div class="list ix">${rows.slice(0, 300).map(ixRow).join('')}</div>` : `<p class="empty">No index term contains "${esc(ixState.f)}". Try Search for full-text results.</p>`;
+    } else {
+      const g = IDX.find(x => x.L === ixState.L) || IDX[0];
+      box.innerHTML = `<div class="sect" style="margin-top:6px"><h3>${esc(g.L)}</h3><span class="cnt">${fmt(g.e.length)} terms</span></div><div class="list ix">${g.e.map(ixRow).join('')}</div>`;
+    }
+    v.querySelectorAll('.letters button').forEach(b => b.classList.toggle('on', !ixState.f && b.dataset.letter === ixState.L));
+  };
+  $('#xq').addEventListener('input', e => { ixState.f = e.target.value; draw(); });
+  $('#xf').addEventListener('submit', e => { e.preventDefault(); $('#xq').blur(); });
+  v.querySelector('.letters').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    ixState.L = b.dataset.letter; ixState.f = ''; $('#xq').value = ''; draw(); window.scrollTo(0, 0);
+  });
+  draw();
+}
+
+function renderSaved(v) {
+  setBar('Saved', 'Saved and recent', false); setTab('saved');
+  const sh = saved.sheets.map(n => SHEET[n]).filter(Boolean), chs = saved.chapters.map(id => CH[id]).filter(Boolean);
+  const rec = recent.map(id => CH[id]).filter(Boolean);
+  v.innerHTML = `
+  <div class="sect" style="margin-top:4px"><h3>Saved sheets</h3><span class="cnt">${sh.length}</span></div>
+  ${sh.length ? `<div class="list">${sh.map(s => `<a href="#sheet-${s.n}"><span class="tt"><b>${esc(s.t)}</b><small>${chLabel(s.ch)} · ${esc(s.ch.t)}</small></span></a>`).join('')}</div>` : `<p class="empty">Tap the star beside any sheet title to keep it here.</p>`}
+  <div class="sect"><h3>Saved chapters</h3><span class="cnt">${chs.length}</span></div>
+  ${chs.length ? chList(chs) : `<p class="empty">Use Save chapter at the top of a chapter.</p>`}
+  <div class="sect"><h3>Recently read</h3><span class="cnt">${rec.length}</span></div>
+  ${rec.length ? chList(rec) : `<p class="empty">Chapters you open appear here.</p>`}
+  <p class="note">Saved items stay in this browser on this phone only.</p>`;
+}
+
+function renderAbout(v) {
+  setBar('Front matter', 'Preface and conventions', true); setTab('home');
+  const st = TOC.stats;
+  const key = [['--c-blue', 'Definitions and core facts'], ['--c-red', 'Red flags, pitfalls and complications'], ['--c-green', 'Management: what to do'],
+    ['--c-purple', 'Anatomy and pathology'], ['--c-orange', 'Numbers, staging and criteria'], ['--c-teal', 'Prescriptions and Egyptian trade names (EG)'], ['--gold', 'Notes: pearls, exam and viva, new in the 9th edition, clinical tips']];
+  v.innerHTML = `<div class="fm">
+  <p class="eyebrow">Front matter</p><h2 class="v">Preface</h2>
+  <p>This notebook re-sorts the eight subspecialty notebooks built from <i>Scott-Brown's Otorhinolaryngology and Head and Neck Surgery</i>, 9th edition (Donne &amp; Nixon, CRC Press 2026), by where you use them. Part A holds the outpatient clinic: history, examination, office tests, imaging and blood work, medical treatment, prescribing, counselling and follow-up (${fmt(st.sheetsA)} sheets). Part B holds the operating room (${fmt(st.sheetsB)} sheets).</p>
+  <p>Basic science, embryology, physiology, tumour biology and genetics, epidemiology, history, MDT process and non-surgical oncology chapters are left out, and "horizon" notes are removed. Red check flags are kept.</p>
+  <h3>Colour key</h3>
+  <div class="key">${key.map(([c, t]) => `<div><i style="background:var(${c})"></i><span>${t}</span></div>`).join('')}</div>
+  <h3>Conventions</h3>
+  <ul>
+    <li>Each chapter opens on a new sheet. Numbers and cut-offs are as the 9th edition states them; where the chapter says the evidence is thin or contested, the sheet says so.</li>
+    <li>A <span class="doc"><span class="chk">check</span></span> tag marks a point to verify locally: a trade name whose Egyptian availability could not be confirmed, or a figure the chapter gives without consensus.</li>
+    <li><span class="doc"><span class="eg">EG</span></span> callouts give the generic name first, then trade names sold in Egypt. Doses are adult unless stated. Always confirm against the current EDA listing and the patient in front of you.</li>
+    <li>Small red notes flag where a chapter contradicts itself, another chapter or current guidance; the note says what differs and which reading the sheet follows.</li>
+    <li>Personal study and clinic notes; the textbook remains the reference.</li>
+  </ul>
+  <h3>How to cite</h3>
+  <p class="cite" id="cite">Nassar AA. <i>ORL-HNS SB Notebook: a clinic and theatre companion to Scott-Brown's Otorhinolaryngology and Head and Neck Surgery, 9th edition</i> [web application]. 1st ed. Cairo; 2026.</p>
+  <button class="btn" id="copyCite" type="button">Copy citation</button> <span class="note" id="copied" role="status"></span>
+  <h3>Reading</h3>
+  <p>Use <b>Aa</b> in the top bar to change the text size. Tap the star beside a sheet to save it. Search looks through every sheet, chapter title and index term.</p>
+  <h3>Disclaimer</h3>
+  <p>For education and clinical reference by qualified practitioners. It does not replace the textbook, current guidelines, local protocols or clinical judgement.</p>
+  <p class="colophon">Created by Ahmed Amin Nassar.</p></div>`;
+  $('#copyCite').addEventListener('click', () => {
+    const t = $('#cite').textContent;
+    const done = m => { $('#copied').textContent = m; };
+    try { navigator.clipboard.writeText(t).then(() => done('Copied.'), () => done('Copy is blocked here: select the citation and copy it.')); }
+    catch (e) { done('Copy is blocked here: select the citation and copy it.'); }
+  });
+}
+
+/* ---------- delegated actions ---------- */
+document.addEventListener('click', e => {
+  const st = e.target.closest('[data-star]');
+  if (st) { const on = toggle('sheets', +st.dataset.star); st.setAttribute('aria-pressed', on); return; }
+  const cs = e.target.closest('[data-chstar]');
+  if (cs) { const on = toggle('chapters', cs.dataset.chstar); cs.setAttribute('aria-pressed', on); cs.lastElementChild.textContent = on ? 'Saved' : 'Save chapter'; return; }
+  const go = e.target.closest('[data-go]');
+  if (go) { location.hash = go.dataset.go; return; }
+  const dq = e.target.closest('[data-q]');
+  if (dq) { e.preventDefault(); searchState.q = dq.dataset.q; const q = $('#q'); if (q) q.value = dq.dataset.q; runSearch(); return; }
+  const aa = e.target.closest('#aa');
+  if (aa) { const p = $('#opts'); p.hidden = !p.hidden; aa.setAttribute('aria-expanded', String(!p.hidden)); return; }
+  const fs = e.target.closest('#sizes button');
+  if (fs) { setFs(+fs.dataset.fs); return; }
+  if (!e.target.closest('#opts')) { $('#opts').hidden = true; $('#aa').setAttribute('aria-expanded', 'false'); }
+});
+render();
+</script>
+<script>
+/* Visual recall: how this book is read (chapter = topic; each sheet a part) */
+window.RECALL_ADAPTER = {
+  book: "sb", name: "ORL-HNS SB Notebook", accent: "#1f3e6e", display: "var(--display)", wrap: "doc",
+  main: () => document.getElementById("view"),
+  current() {
+    const r = route();
+    if (r.v === "chapter" && CH[r.id]) return r.id;
+    if (r.v === "sheet" && SHEET[r.n]) return SHEET[r.n].ch.id;
+    return null;
+  },
+  ready(id) {
+    const a = document.querySelector("#view article.sheet"), sh = a && SHEET[+a.id.slice(1)];
+    return !!CONTENT && !!sh && sh.ch.id === id && !document.querySelector("#view .doc .loading");
+  },
+  nav: id => "#ch-" + id,
+  info() { const c = CH[this.current()]; return c ? { title: c.t, eyebrow: `${c.part.label} · ${c.sec.name} · Chapter ${c.no}` } : {}; },
+  parts() {
+    return [...document.querySelectorAll("#view article.sheet")].map(a => {
+      const k = a.querySelector("header .k"), h = a.querySelector("header h2");
+      return { title: `${k ? k.textContent + "  " : ""}${h ? h.textContent : ""}`, els: [a.querySelector(".doc")], anchor: a };
+    });
+  },
+  list: () => ORDER.map(c => ({ id: c.id, t: c.t, n: c.no, sec: c.part.k + ":" + c.sec.id, secT: `${c.part.label} · ${c.sec.name}` })),
+  mount() { const h = document.querySelector("#view header.chead"); return h ? { top: h.querySelector(".meta") || h, bottom: document.querySelector("#view nav.pn") } : null; },
+  home: () => document.querySelector("#view .facts"),
+  cfg: {
+    head: ".lab, h3, h4", key: "b, strong, .hl", label: ".lab", skip: ".tiny.r, .rq-btn, .rq-end",
+    must: [[".box.flag", "flag"], [".box.nums", "nums"], [".box.def", "def"], [".box.rx", "rx"], [".pearl.exam", "exam"], [".pearl.hz", null], [".pearl", "pearl"], [".flow", "flow"], [".box", "label"]],
+    figBox: ".fig"
+  }
+};
+</script>
+<script src="../lib.js" data-book="sb"></script>
+</body>
+</html>

@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NA ORL-HNS Visual Atlas</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ORL-HNS Library">
+<meta name="theme-color" content="#13294b">
+<meta name="author" content="Ahmed Amin Nassar">
+<meta name="description" content="ORL-HNS Visual Atlas: 401 ENT and head and neck topics, algorithms, surgical atlas, viva trainer and clinic tools. Created by Ahmed Amin Nassar.">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAOXklEQVR42u1aeXhW1Zl/33PO3b4lXxKyQchCJIEQwmpA2UUEEbQYFMetKtPHsRYdq44+VmqnHWbUsTOOOmqn1nHp1F3r1opVLFgUJGwCYQuQACEkZPv2u593/vgAre0zEzDw1Kfcv77n3nPOPb/v/N7f+b3vuTigeh58ky8G3/DrDIAzAP7aAYj+HQ4RGUMEJCApiYgIgCEyRMQvbv4lAuCcAYFlO6Zl+1IKzjVNURWFITiOazuu63mcMV3XdE1FBN+XfykAOGdSUjSWRMQhpQPPHj1s/KjhlRWDC/JyssIBAEgkzc6u3j0thzZs2dWweee+/Yd8X2aFg5yzrw9DfH3CRGNJXVMXzJ169cLZ0yaOyo6E/48u8UTqk4atL7zx4W8+XBNPJHIi4WNEO9k5nPROzDlzHC+VNi+ePfnuJVdPGFv95afptNUTS6TTFgEFDD0nEg4FjS832NzY9NDjL7727kpD1zRNOemlOEkAQvBEIh2JhP516U3XXDbn+P2tO/a+v3LdmvWNe5oP9UTjlu0AgKYqOdnhs8qLzxlXM2fGhLG1lcfbv/7uqjt+/J8dnT2RrJDn+acJgBA8GkvWDB/yq8d/OHxoWebmR6s3Pvb0a6vWbI4n04qiqIrgDBEAAAjAl+S4nuu6oYAxeULtksUL586cmOnYcvDwNUuWrdu4PTcn6yQwnDAAwXk0nhw/athbz92flxsBgI7O3ruXPfnyWx8BQDgUIN9zbBsRhaoJVQUAz3U8xyYpFVVjQkmkTOn7C+ZOfei+75UWFwBAPJleuHjpqrWbcyNhz/dPIQDOWCptDq0o+fCVhzOzX7uh8bpb/2Vvy6G8vBzXMl3XzRtcXlYzZmBFVdaAAtUIIKJtphM9ne3NTfsbN3UeaOaca0agqztaPDDvvx++Z+aUcVJSKm1eeOUdm7Y2hcOBE4qHEwCAiL4vhWAr33hsRFU5APz+k02XfWep43rhYCARixZVVNVdtLCsZqweCAIiHmVQhkZERI6ZPrBza8N7rx/a1RjKiqQtm6R88Wc/mjdrEgDsb22fcsn3kqm0EKLvusQD+VV9J09vPPHosttmT68DgA1bdl387bulJF1TTTM9cf6iOYtvzS8ZwjlHxux0KtrZ3nO4Nd51xLHSyLlQVGQsd2Bx9bnnKZrW3LhJUwQy/vLbH02pG1VWUpSdFSobXPTirz8MGFrfAfR1BThj8WRqxqSx773wUyllNJ6ctmBJy8H2oKG7rjv7hltqpsyyUglF07taW3asWXlg++fx7k7PsQBAqFooJ69keG31pBmFZUNd29KDod0Nn7z31L8zBNv18nIiq99+ojA/lzFcdON9by1fnR0J9ZFIfV0BRLRs9+cP3VVWUoSId/3kyd+uWDsgN2KmUnMW3zpy6gVWMo6Mf/rmrz58/omD2ze7ZoIIJDACBtK3E9HW3Y071qw0E/HS4bWe5xaUDc0ZWLxj7ceBgNHW0d3R2VM/bzoRVQ4Z/Nwry4Xg/Ukhzlk8kfzWnCl33nyllLR5256/v+/R7Eg4FYudPbd+4vzLrWTC9713nnhg66r3dV0jYSRsJjjmBNFQ0XQhbnNNNzSBzY2bDjXtGDr2HCAqKh9KUu7d3JCdk7Nhy65p54wpHVw4qDBv34G2dRu3BwJ6X4jUNztNgMiChrG3pY0xfOzp12zb9V17QHHpxPmL7HSKCfHez/9t3+frIzm5MRPygvLHC/Tlt4dW/EN4xV3h5XeE7r9MHxSRvWkZyclt3bXt3SceBAArlTx7bn1RRZVjpQHw0adeZYjNBw+rQnDOgfo1BhhiyrRCwcCkupEbPt+VMi3PMud9965hE6dJ31/37isfv/psJCe3O+FeMlZ55KrAoBxGEpADAJAPyKAzIe98yXzpMyc3rMR7eybOXzTt8uuRseYt69985J+4qmmqMmFM9bpN26OxZChoyL7FcV9jgAA0VfF9f/vulkxICFUbUjs+t6g4Hetd/otHVFX0pujCWuXlm0MaBwTsTMiGZr/5iK8JDKjIEC6foO48LBv2udlhvW1fU9XZk7VAsLO15cD2LeT7vpTbd7cgMl3XZL+r0LFQBoZM0tHxXdsqKK3Qg+FDTY3ElPwQrLonHDGQM3xhrf3gb62mDkkEFfns+3P070xTXQ88CdMfSLR0kQCnsGK459gdLXuEqmU2Dc7YiZrTE7PTRODTF+qm6kZnawsR6bqesGRFvkjaMDAPX1rtLH46rQqYWiUEg0+avCXPphQON87S9rXJiny2u93VDbWtaQcgqLpxfMa+lKfPTh+XV0AkKRHB8UDhMKtG2dbqN7X7yxYat8/REeG/Vtp3vJgenMvGlYuPtruWC5oCRIDIMlv015pAP1bmEEFKSDuECFWF/A8/CAOAJDAUmPFgctN+DwACKjIG/ZgV92dSTwQMIRJA2wXTJdujiIFSguND2iFFQEBF34d+zelPxAv18ZIEgkNnnLqTUDdEOD4se8d6f5sbULGf8vhTRqGv0ClpUVGEMYS2qAxpSADfgLrQl+mUZWA0TQSQZZyS//7UAgAAX0LGkp262Z9aAJl1OFMbPQPgDIAzAE6dCnHOicjzPEQUggN9YSfxaFmFSBIgMoYAX5TUjz4lkl9bp8RJm1Ai6umNc87yB2S7rtfdG+OCZ4WCUkoicl3P9TxEVBXF9TzbcREgkhUiIknkOa7n+4wxRRGcsdMNABF93/d9+d3rFyycN72rJxYwNM+Xv/ifdz74eD1jOP2cMTd++5LsrCARtLV3FebnmJbz1vLVr777e8fxrq6fdelF0wxdl1Ju27lv2X88L6X8oyrYaTBzni+fffTe2/9u0ctvrbh72ZMfrGq4qn7W3Uuu7o0l1m7c3t7ZoyjilsUL83Kzb7jt/obNO++8+W+u+NbMI129DZt3NDW3jqgaclX9rGTKXPKDh33fP61BnCnuXnvZ7EvnTt3b0nb/o79ExEPtXUsfeEoSPXDvTaOGnxXtiXV1x3xf9kYT8WRq1Yo1L725wvX8uTPPRcRYItXZHfWl7InGO7ujp1uFiEhwNv+CSVLKpuaDjuMpiggHjcNHeqKxpBD8/KnjwXZUVXDOOGfReFKNhMePGqYI/un6rUQgOBeCc8Y454rCT3cQSyJNVXOzsxhj6bR1rBqOtu2YpkWRUGFBLhBkOB0OBR7759tqq88qHVRw69JHfvnq+5FwsLMn+qdmiTGUkk7HCiCi63lp05ZEqqowxoAAgIQQiqIAQCKROlaIActynn35vVTaDIUC5YOL0pbNxVffmAneVNo6ueT4hAEwRNtx16zfyhAHDypQBEeGrufnRsKRrCAifrp+G2iKlCSJXN9bs37bknseRoTbb7piyoTaWDzFOc+spCSSUvpSSknjaqtUVTkJDOzEXb7MCgV/9vzbTc2tY2qGXjTr3Pa2I6lk+m+vmqepyvOvLF/92RbF0H1fMkRFiMK8nM2NTS+8/gEA/PD71zHGPNdDRIZoaKqha7quBQL6A/felBMJe55/onp6MjIqBEskUu/87tP8AdnXLbqwprri+ivmTj1n9OPPvPGjnz7jON7MyeOWLK5XhLBsZ9jQsnUbd2zYsuuCGXVFBQPKS4pKBxVcOncaIiqCzzlvYv28aZfNnyEU8eKvP3Bcj53gvnaSOTFjzLYdy3ZKigvOKiu2HWfnngPdPbFIVogIDF01dDVl2oxhQNdjiaTjuJqqcsF0TctsW7btMMY0VSGgjAZkjjRPVVKPiABIJDNlHUSGDIHIth3H84FI11VNVX0pSUrf96UkxhgylJIYImMopQRASQRAAMiOVcQkSUTGWMYuHQ/svha8RB9n7zkOAQlFtdMpoSiOZSGiahhCcN8x9UCIiBLRXiKpaLqiapwTEbi2CQBcM4iIMeY6NkkpVM13HeLctS1EpgUCrm3brsuFggjIufQ8RFS0Pp0P/P8xgIiubRUPq8ktGpzs6ao+d4bveeNmXTyosjp65DAydu6CK4/sb1Z0ve6iheUjx1mpZKK3i3MBgCMmnVc2clzH/j0kpefYQ0bXFZYPtZKJ8pHjuFDHzppfWD60o2VfceWICfPquVAieQWqESgqr8wrKe882MKF6AcVQkTXcYqGVI4+76Ly2vE1k2fml5RXT5qBCI5lDqkdP/b8+aUjRgUjuZXjJ/W2t82+4ZZwbp5rW3owOLn+mvbm3apuKJruOvbgqhHnX3NT6YjR5bXjiiurK8dPss1UXknZ1EXXN2/d2N12sKS6dvYNt1SMqTtyYC8XgvpLRhHRMdPhnNzykWMdy/R9z04lU/EYEAybOG3Pps+qzp6s6Hq0o23db15jXETyi6xUsnrSea27t1XVTZlcf21GHF3H2fv5upop5zum6fuelU4me7qzcvNdy9y68neHmhqtVGpgRWW043BHy14uBPTXERMRCVVt3rrhD68+J6VPUiJjRiirYnQdY2zf5w1MiPzB5YFIzpVLHzq8Z2f7vt2KbniOLT2/oLTCCIUdM42Iiqrtb9zc3XbACGd5joOM5ZdWtLc0pWK9C+/8x7Hnz1c0bdVLzwwYVDKl/lrbTPdlT+iTChGRqhuMc9e2VcNwLTOUM0CompmIu7YZ6zwSyS/kQiiqzjjvOdzKBGeMu45dWHaWmYwTkWOarmMbwZDv+77nakbQdaxwbp5Q1K7WA0SyaMjQZG+PY1vS9zzbzi4cGOvs6E8ZJSkJgDEmfR8Zk55HJBnniIwriu+6RJlkixT16DE1Irq2ffQTNMYx0xcRAaSUyJjvuUAkVC1z2MOFQGSZdNNzXaEo/elGkbFMFsuEAKLMVxwZhkrfR87xmC07rn1EpGja8d9AxDjP0DoziKJqx9urunG8HwAoqtqf+8AfeV+iL8/yy4/oz3Hvz5ca/2SQr7Tsu6s7Uxc6A+CvHcD/ArhPTzUPQUWVAAAAAElFTkSuQmCC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: academic title page (title, edition, author, frontispiece, contents by Part) then a phone-first clinical reader. Fixed top bar + bottom tab bar, one scrolling column of colour-coded cards (blue = anatomy/investigation, green = treatment, amber = pearls, red = emergencies, violet = classification). */
+:root{
+  --ink:#16213a; --muted:#596277; --bg:#f6f7f9; --gold:#a9822f; --gold-t:#f4ecdb; --card:#ffffff; --line:#dde2ec;
+  --navy:#13294b; --blue:#1f6fb2; --green:#1b7a43; --amber:#b8650f; --red:#c62828; --violet:#6a3fa0;
+  --blue-t:#e7f0f9; --green-t:#e6f3ec; --amber-t:#fbf0e2; --red-t:#fbe9e9; --violet-t:#f0eaf8; --navy-t:#e8ecf3;
+  --display:"EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  --body:"Atkinson Hyperlegible", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --r:14px; --sat:env(safe-area-inset-top); --sab:env(safe-area-inset-bottom);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e8ecf4; --muted:#a3abbd; --bg:#0e1420; --gold:#d8b46a; --gold-t:#2a2316; --card:#171f2e; --line:#2a3446;
+    --navy:#8fb0e6; --blue:#7ab8ec; --green:#6cc795; --amber:#f0b25e; --red:#f08484; --violet:#b99be6;
+    --blue-t:#16283d; --green-t:#13291f; --amber-t:#2e2213; --red-t:#341819; --violet-t:#241c35; --navy-t:#1b2538;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e8ecf4; --muted:#a3abbd; --bg:#0e1420; --gold:#d8b46a; --gold-t:#2a2316; --card:#171f2e; --line:#2a3446;
+  --navy:#8fb0e6; --blue:#7ab8ec; --green:#6cc795; --amber:#f0b25e; --red:#f08484; --violet:#b99be6;
+  --blue-t:#16283d; --green-t:#13291f; --amber-t:#2e2213; --red-t:#341819; --violet-t:#241c35; --navy-t:#1b2538;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 var(--body);-webkit-text-size-adjust:100%}
+a{color:var(--blue)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:#13294b;color:#fff;padding:calc(var(--sat) + 10px) 16px 10px;display:flex;align-items:center;gap:10px}
+.top{border-bottom:2px solid var(--gold)}
+.top h1{font:600 20px/1.2 var(--display);letter-spacing:.01em;margin:0;flex:1;text-wrap:balance;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top .back{background:rgba(255,255,255,.14);border:0;border-radius:10px;padding:6px 11px;cursor:pointer;color:#fff;font-weight:700}
+.top .star{background:none;border:0;font-size:24px;cursor:pointer;color:#f2b45a;padding:2px 4px}
+main{max-width:760px;margin:0 auto;padding:14px 16px calc(var(--sab) + 92px)}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(var(--sab) + 6px)}
+.tabs a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;padding:4px 0;border-radius:10px}
+.tabs a span{display:block;font-size:21px;line-height:1.2}
+.tabs a.on{color:var(--navy);background:var(--navy-t)}
+h2{font:600 26px/1.2 var(--display);margin:6px 0 10px;text-wrap:balance}
+h3{font:700 17px/1.3 var(--display);margin:0 0 6px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.search{display:flex;gap:8px;margin:2px 0 14px}
+.search input{flex:1;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+.tile{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;min-height:84px}
+.tile b{font:700 16px/1.25 var(--display)}
+.tile small{color:var(--muted);font-size:13px}
+.tile .ic{font-size:22px;line-height:1}
+.region{margin:18px 0 8px;display:flex;align-items:center;gap:8px;font:700 13px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.region i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.list{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.list a{display:flex;gap:10px;align-items:baseline;padding:12px 14px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.list a:last-child{border-bottom:0}
+.list a .no{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;min-width:44px;font-weight:700}
+.list a .tt{flex:1}
+.list a .chev{color:var(--muted)}
+.list .hit{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.seg{display:flex;background:var(--navy-t);border-radius:12px;padding:3px;gap:3px;margin:0 0 12px;position:sticky;top:calc(var(--sat) + 52px);z-index:10}
+.seg button{flex:1;border:0;background:none;border-radius:10px;padding:9px 4px;font-weight:700;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--card);color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--navy-t);color:var(--navy)}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c,var(--blue));border-radius:var(--r);padding:12px 14px;margin:0 0 12px}
+.card h3{color:var(--c,var(--blue));font:700 13px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;margin:0 0 7px}
+.card ul{margin:0;padding-left:20px}
+.card li{margin:0 0 5px}
+.card li:last-child{margin-bottom:0}
+.card p{margin:0}
+.c-blue{--c:var(--blue)} .c-green{--c:var(--green)} .c-amber{--c:var(--amber)} .c-red{--c:var(--red)} .c-violet{--c:var(--violet)} .c-navy{--c:var(--navy)}
+.box{border-radius:var(--r);padding:12px 14px;margin:0 0 12px;background:var(--t);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.box .lab{display:inline-block;font:700 12px/1 var(--body);letter-spacing:.07em;background:var(--c);color:var(--card);padding:5px 8px;border-radius:6px;margin-bottom:8px}
+.box ul{margin:0;padding-left:20px}.box li{margin:0 0 5px}
+.b-must{--c:var(--navy);--t:var(--navy-t)} .b-red{--c:var(--red);--t:var(--red-t)} .b-pearl{--c:var(--amber);--t:var(--amber-t)} .b-upd{--c:var(--green);--t:var(--green-t)} .b-pit{--c:var(--violet);--t:var(--violet-t)} .b-viva{--c:var(--blue);--t:var(--blue-t)}
+.tw{overflow-x:auto;margin:0 -2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--c,var(--blue));border-bottom:2px solid var(--line);padding:6px 8px}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700}
+.tree{display:flex;flex-direction:column;gap:6px}
+.nd{border-radius:11px;padding:9px 11px;border:1.5px solid var(--k);background:var(--kt);font-size:15.5px}
+.nd.k-start{--k:var(--navy);--kt:var(--navy-t);font-weight:700}
+.nd.k-q{--k:var(--blue);--kt:var(--blue-t)}
+.nd.k-i{--k:var(--violet);--kt:var(--violet-t)}
+.nd.k-a{--k:var(--green);--kt:var(--green-t)}
+.nd.k-e{--k:var(--red);--kt:var(--red-t);font-weight:700}
+.nd.k-n{--k:var(--line);--kt:transparent;font-style:italic;color:var(--muted)}
+.arrow{text-align:center;color:var(--muted);font-size:14px;line-height:1}
+.br{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.br .yn{font:700 11.5px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px}
+.br .nd{font-size:14.5px}
+.ladder{display:grid;gap:8px}
+.step{display:flex;gap:10px;align-items:flex-start}
+.step .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:var(--card);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.step b{display:block}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.nums div{background:var(--blue-t);border-radius:10px;padding:8px 10px}
+.nums b{display:block;font:700 18px var(--display);color:var(--blue);font-variant-numeric:tabular-nums}
+.nums span{font-size:13.5px}
+.qa{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;background:var(--card);overflow:hidden}
+.qa button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 13px;cursor:pointer;font-weight:700}
+.qa .ans{display:none;padding:0 13px 12px;color:var(--ink)}
+.qa.open .ans{display:block}
+.qa .hint{float:right;font-size:12px;color:var(--muted);font-weight:400}
+.refs li{margin-bottom:8px;font-size:14.5px}
+.see a{display:inline-block;margin:0 6px 6px 0;padding:6px 10px;border-radius:999px;background:var(--blue-t);text-decoration:none;font-size:14px;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;background:var(--navy);color:var(--card)}
+.btn.alt{background:var(--navy-t);color:var(--navy)}
+.btn.good{background:var(--green);color:var(--card)}
+.btn.bad{background:var(--red);color:var(--card)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.flash{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px;min-height:220px;display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.flash .q{font:700 20px/1.35 var(--display)}
+.flash .a{border-top:1px dashed var(--line);padding-top:12px;font-size:18px}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px}
+.fld{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}
+.fld label{font-weight:700;font-size:15px}
+.fld input[type=number],.fld select{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--navy)}
+.result{border-radius:var(--r);padding:14px;background:var(--navy-t);margin:12px 0}
+.result b.big{display:block;font:700 26px var(--display);color:var(--navy)}
+.sev-ok{--c:var(--green);--t:var(--green-t)} .sev-mid{--c:var(--amber);--t:var(--amber-t)} .sev-hi{--c:var(--red);--t:var(--red-t)}
+.result.sev-ok,.result.sev-mid,.result.sev-hi{background:var(--t);border-left:5px solid var(--c)}
+.result.sev-ok b.big,.result.sev-mid b.big,.result.sev-hi b.big{color:var(--c)}
+.note{font-size:13.5px;color:var(--muted);margin-top:14px}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+.load{padding:40px 0;text-align:center;color:var(--muted)}
+/* ---------- sketches ---------- */
+svg.sk{width:100%;height:auto;display:block}
+.sk .lb{font:9.5px 'Atkinson Hyperlegible',Arial,sans-serif;fill:#5d6470}
+.sk .lb2{font:8.5px 'Atkinson Hyperlegible',Arial,sans-serif;fill:#7a8191}
+.sk .lbn{font:bold 9px 'Atkinson Hyperlegible',Arial,sans-serif;fill:#1f2b5c}
+.sk .ax{font:8.5px 'Atkinson Hyperlegible',Arial,sans-serif;fill:#5d6470}
+.sk .ln{fill:none}
+.sk .bone{fill:#f3ead9;stroke:#cfb98f;stroke-width:1}
+.sk .bonefill{fill:#e5d3ae;stroke:#a88b57;stroke-width:1.4}
+.sk .dura{fill:#f1ecf7;stroke:none}
+.sk .brain{fill:#e7dcf1;stroke:#9c86c0;stroke-width:1.2}
+.sk .skin{fill:#f8e2d4;stroke:none}
+.sk .skin2{fill:#f4cfb8;stroke:#b9866a;stroke-width:1.3}
+.sk .thin{stroke:#c79a7d;stroke-width:1.2}
+.sk .air{fill:#fff;stroke:#9aa3b5;stroke-width:1.1}
+.sk .wall{stroke:#a7896a;stroke-width:1.4}
+.sk .hair{stroke:#7b5e48;stroke-width:1}
+.sk .cells{fill:#fffaf0;stroke:#cfb98f;stroke-width:1.1}
+.sk .cell{fill:#fff;stroke:#d6c49e;stroke-width:1}
+.sk .teg{stroke:#8d6e63;stroke-width:2.4}
+.sk .tm{stroke:#8d6e63;stroke-width:3}
+.sk .oss{fill:none;stroke:#7b5e48;stroke-width:4;stroke-linecap:round}
+.sk .oss2{fill:none;stroke:#7b5e48;stroke-width:2.4;stroke-linecap:round}
+.sk .ossf{fill:#d9c3a3;stroke:#7b5e48;stroke-width:1.4}
+.sk .lab{fill:#e1eefb;stroke:#4f86b8;stroke-width:1.4}
+.sk .can{stroke:#4f86b8;stroke-width:5;stroke-linecap:round}
+.sk .canb{stroke:#4f86b8;stroke-width:9;stroke-linecap:round}
+.sk .coch{stroke:#4f86b8;stroke-width:3.4}
+.sk .cochb{stroke:#4f86b8;stroke-width:6;stroke-linecap:round}
+.sk .ampf{fill:#cfe2f6;stroke:#4f86b8;stroke-width:1.4}
+.sk .mac{fill:#fff6c9;stroke:#c9a227;stroke-width:1.2}
+.sk .ed{stroke:#4f86b8;stroke-width:4}
+.sk .sac{fill:#d7e7f8;stroke:#4f86b8;stroke-width:1.4}
+.sk .tono{fill:#fff;stroke:#1f2b5c;stroke-width:1.5}
+.sk .win{fill:#fff;stroke:#4f86b8;stroke-width:1.6}
+.sk .iacr{fill:#fdf7ea;stroke:#a7896a;stroke-width:1.2}
+.sk .n7{stroke:#e0a800;stroke-width:3}
+.sk .n8{stroke:#8e7cc3;stroke-width:3}
+.sk .fn{stroke:#e0a800;stroke-width:6;stroke-linecap:round;opacity:.9}
+.sk .fnb{stroke:#e0a800;stroke-width:8;stroke-linecap:round}
+.sk .fnn{stroke:#e0a800;stroke-width:4.5;stroke-linecap:round}
+.sk .fnd{fill:#e0a800;stroke:#a77d00}
+.sk .br{stroke:#e0a800;stroke-width:3;stroke-linecap:round}
+.sk .gg{fill:#ffd54f;stroke:#a77d00;stroke-width:1.4}
+.sk .paro{fill:#fbe3c2;stroke:#c99a5b;stroke-width:1.2}
+.sk .vein{fill:#cfe0f7;stroke:#3e6fa8;stroke-width:1.4}
+.sk .veinp{fill:#cfe0f7;stroke:#3e6fa8;stroke-width:1.2}
+.sk .art{fill:#f7d0cc;stroke:#b0413e;stroke-width:1.4}
+.sk .artp{fill:#f7d0cc;stroke:#b0413e;stroke-width:1.2}
+.sk .artl{stroke:#b0413e;stroke-width:3}
+.sk .atticz{fill:#fbfaf6;stroke:none}
+.sk .prom{fill:#f6efe2;stroke:#cfb98f;stroke-width:1.2}
+.sk .jac{stroke:#c9a7d8;stroke-width:1.4;stroke-dasharray:3 2}
+.sk .sinus{fill:#efe7d6;stroke:#b39c72;stroke-width:1.1}
+.sk .recess{fill:#f3ecdf;stroke:#b39c72;stroke-width:1;stroke-dasharray:3 2}
+.sk .lscb{fill:#e1eefb;stroke:#4f86b8;stroke-width:1.2}
+.sk .ttt{stroke:#7b5e48;stroke-width:2}
+.sk .chorda{stroke:#e0a800;stroke-width:2.2;stroke-dasharray:5 3}
+.sk .foc{fill:#fff;stroke:#7b5e48;stroke-width:1.4}
+.sk .apexr{fill:#efe2c6;stroke:#b39c72;stroke-width:1}
+.sk .mec{fill:#fde7c2;stroke:#c99a5b;stroke-width:1.2}
+.sk .cpaz{fill:#eef6fb;stroke:#9ab9d1;stroke-width:1}
+.sk .clivr{fill:#e8dcc0;stroke:#b39c72;stroke-width:1}
+.sk .nucf{fill:#d8c9ec;stroke:#7d64a8;stroke-width:1.3}
+.sk .mlf{stroke:#7d64a8;stroke-width:3}
+.sk .eye{fill:#fff;stroke:#1f2b5c;stroke-width:1.4}
+.sk .pupil{fill:#1f2b5c}
+.sk .nys{stroke:#c0392b;stroke-width:2}
+.sk .cbf{fill:#efe6d0;stroke:#b8a27a;stroke-width:1.2}
+.sk .vst{stroke:#7d64a8;stroke-width:3;stroke-dasharray:6 3}
+.sk .limb{fill:#fdeae4;stroke:#d4877a;stroke-width:1.2}
+.sk .path{stroke:#1f2b5c;stroke-width:2.4;marker-end:none}
+.sk .dash{stroke:#d4877a;stroke-width:1.6;stroke-dasharray:4 3}
+.sk .tmbg{fill:#ece6df;stroke:none}
+.sk .q{fill:transparent;stroke:none}
+.sk .ann{stroke:#8d6e63;stroke-width:5}
+.sk .pf{fill:#f3d9d0;stroke:#b9866a;stroke-width:1}
+.sk .fold{stroke:#b9a596;stroke-width:1.2}
+.sk .mall{stroke:#c7a77f;stroke-width:6;stroke-linecap:round}
+.sk .light{fill:#fffbe6;stroke:#e8dca6;stroke-width:.8}
+.sk .lp{stroke:#d7c3ad;stroke-width:4;stroke-linecap:round}
+.sk .lpf{fill:#d7c3ad}
+.sk .rwn{fill:#d9d0c6;stroke:none}
+.sk .quad{stroke:#a59a8f;stroke-width:1;stroke-dasharray:4 4}
+/* overlays */
+.sk .fluid{fill:rgba(79,150,220,.38);stroke:#3e7cc0;stroke-width:1}
+.sk .fluidl{fill:rgba(230,170,60,.28);stroke:none}
+.sk .meniscus{stroke:#c08a2a;stroke-width:1.6}
+.sk .bub{fill:rgba(255,255,255,.7);stroke:#c08a2a;stroke-width:1}
+.sk .wax{fill:#b9772e;stroke:#7a4a14;stroke-width:1.2}
+.sk .fb{fill:#6d8c4e;stroke:#3d5a26;stroke-width:1.4}
+.sk .chol{fill:#fffdf7;stroke:#c0392b;stroke-width:2;stroke-dasharray:5 3}
+.sk .oed{fill:rgba(220,90,80,.35);stroke:none}
+.sk .hole{fill:#3b2f2a;stroke:#2a1f1a;stroke-width:1}
+.sk .ret{fill:rgba(120,90,70,.45);stroke:#5a4030;stroke-width:1.2}
+.sk .grom{fill:#3a8fd6;stroke:#1d5d94;stroke-width:1.2}
+.sk .gromh{fill:#1b2b3c}
+.sk .mass{fill:rgba(192,57,43,.30);stroke:#c0392b;stroke-width:2}
+.sk .pearl{fill:#fff;stroke:#c0392b;stroke-width:1.6}
+.sk .bulge{fill:rgba(220,80,60,.25);stroke:#c0392b;stroke-width:2}
+.sk .pros{fill:none;stroke:#1d7a4c;stroke-width:3}
+.sk .prosf{fill:#9ad3b0;stroke:#1d7a4c;stroke-width:1.4}
+.sk .oto{fill:rgba(192,57,43,.35);stroke:#c0392b;stroke-width:1.6}
+.sk .gran{fill:rgba(214,80,90,.4);stroke:#b03a48;stroke-width:1.4}
+.sk .dh{stroke:#c0392b;stroke-width:3;stroke-dasharray:3 3}
+.sk .otoc circle{fill:#c0392b}
+.sk .gap{fill:#fff;stroke:#c0392b;stroke-width:2}
+.sk .hyd{fill:rgba(79,150,220,.35);stroke:#1d5d94;stroke-width:2;stroke-dasharray:4 2}
+.sk .hydl{stroke:#1d5d94;stroke-width:3;stroke-dasharray:4 3}
+.sk .ossi{stroke:#7b5e48;stroke-width:6}
+.sk .ost{fill:rgba(192,57,43,.14);stroke:#c0392b;stroke-width:1.6;stroke-dasharray:6 4}
+.sk .oedl{stroke:#c0392b;stroke-width:9;opacity:.5}
+.sk .x{fill:none;stroke:#c0392b;stroke-width:4}
+.sk .gainl{stroke:#c0392b;stroke-width:3;stroke-dasharray:6 4}
+.sk .tyb{fill:#fff;stroke:#d9dde5;stroke-width:1.2}
+.sk .axis{stroke:#9aa3b5;stroke-width:1}
+.sk .tyc{stroke:#1f2b5c;stroke-width:2.4}
+.sk g.on .tyb{fill:#fdeceb;stroke:#c0392b;stroke-width:2}
+.sk g.on .tyc{stroke:#c0392b}
+/* highlight */
+.sk g.on > *:not(text):not(.ln){fill:rgba(214,48,49,.32)!important;stroke:#c0392b!important;stroke-width:2.2!important}
+.sk g.on > .ln{stroke:#d63031!important}
+.sk g.on text{fill:#c0392b!important;font-weight:bold}
+.sk .pin circle{fill:#c0392b;stroke:#fff;stroke-width:1.6}
+.sk .pin text{font:bold 10px 'Atkinson Hyperlegible',Arial,sans-serif;fill:#fff}
+/* audiogram */
+.aud .grid{stroke:#e2e5ec;stroke-width:1}
+.aud .gridd{stroke:#eceef3;stroke-width:1;stroke-dasharray:3 3}
+.aud .normz{fill:#eaf7ef}
+.aud .banana{fill:rgba(255,213,79,.35);stroke:#e0b100;stroke-width:1}
+.aud .lr{stroke:#c0392b;stroke-width:2}
+.aud .ll{stroke:#1e63b8;stroke-width:2;stroke-dasharray:6 3}
+.aud .lr2{stroke:#c0392b;stroke-width:1.2;stroke-dasharray:2 3}
+.aud .ll2{stroke:#1e63b8;stroke-width:1.2;stroke-dasharray:2 3}
+.aud .symR{fill:#fff;stroke:#c0392b;stroke-width:2}
+.aud .symL{stroke:#1e63b8;stroke-width:2.2}
+.aud .symR2{stroke:#c0392b;stroke-width:2}
+.aud .symL2{stroke:#1e63b8;stroke-width:2}
+.aud .abg{fill:rgba(192,57,43,.13)}
+.aud .pinc{fill:#1f2b5c}
+
+.sk .sinusf{fill:#fff7e0;stroke:#c9a86a;stroke-width:1.3}
+.sk .sinusl{fill:rgba(255,247,224,.6);stroke:#b8954f;stroke-width:1.2;stroke-dasharray:4 2}
+.sk .recl{stroke:#c9a86a;stroke-width:4}
+.sk .crib{stroke:#8d6e63;stroke-width:3;stroke-dasharray:3 2}
+.sk .fov{stroke:#8d6e63;stroke-width:2}
+.sk .olfz{fill:#fff3c4;stroke:#c9a227;stroke-width:1}
+.sk .pitf{fill:#f7d6e6;stroke:#b0598a;stroke-width:1.2}
+.sk .airw{fill:#fff;stroke:#9aa3b5;stroke-width:1}
+.sk .turb{fill:#f6c9c3;stroke:#c07a70;stroke-width:1.3}
+.sk .omcz{fill:#ffe9c2;stroke:#d39b3a;stroke-width:1.1}
+.sk .artd{fill:#c0392b;stroke:#7d1f16}
+.sk .valvez{fill:#eaf4ff;stroke:#7aa3cf;stroke-width:1;stroke-dasharray:3 2}
+.sk .npz{fill:#f3f0fa;stroke:#a596c8;stroke-width:1}
+.sk .etz{fill:#fff;stroke:#7d64a8;stroke-width:1.6}
+.sk .aden{fill:#f4b6b0;stroke:#c07a70;stroke-width:1.2}
+.sk .palate{fill:#efe2c6;stroke:#b39c72;stroke-width:1}
+.sk .skinl{stroke:#b9866a;stroke-width:2}
+.sk .cart{fill:#e3f0f7;stroke:#6f9fbf;stroke-width:1.4}
+.sk .bonep{fill:#f1e4c6;stroke:#b39c72;stroke-width:1.3}
+.sk .crestz{fill:#e5d3ae;stroke:#a88b57;stroke-width:1}
+.sk .lstr{stroke:#1d7a4c;stroke-width:6;opacity:.65}
+.sk .plex{fill:rgba(220,60,60,.18);stroke:#c0392b;stroke-width:1.2;stroke-dasharray:3 2}
+.sk .floor{stroke:#a88b57;stroke-width:1.4}
+.sk .orbit{fill:#f5efe4;stroke:#a88b57;stroke-width:1.3}
+.sk .globe{fill:#fff;stroke:#7a8191;stroke-width:1}
+.sk .cellw{stroke:#c9a86a;stroke-width:1}
+.sk .lam{stroke:#8d6e63;stroke-width:2.4}
+.sk .unc{stroke:#c07a70;stroke-width:3}
+.sk .tooth{fill:#fff;stroke:#9aa3b5;stroke-width:1.2}
+.sk .septf{fill:#e3f0f7;stroke:#6f9fbf;stroke-width:1}
+.sk .recz{fill:#fff3d6;stroke:#c9a86a;stroke-width:1;stroke-dasharray:3 2}
+.sk .ptb{stroke:#8d6e63;stroke-width:3}
+.sk .bulbf{fill:#fff3c4;stroke:#c9a227;stroke-width:1.4}
+.sk .tractl{stroke:#c9a227;stroke-width:5}
+.sk .fil{stroke:#c9a227;stroke-width:1.4}
+.sk .arrowo{stroke:#1d7a4c;stroke-width:2.6}
+.sk .arrowr{stroke:#c75a10;stroke-width:2.6}
+.sk .airwf{fill:#eef4fb;stroke:#7aa3cf;stroke-width:1.3}
+.sk .larf{fill:#fde7ec;stroke:#c07a90;stroke-width:1.3}
+.sk .cords{stroke:#c0392b;stroke-width:2}
+.sk .lungf{fill:#fbe7e2;stroke:#d4877a;stroke-width:1.2}
+.sk .bron{stroke:#d4877a;stroke-width:2}
+.sk .oesf{fill:#f6ecd6;stroke:#c9a86a;stroke-width:1.2}
+.sk .vagl{stroke:#7d64a8;stroke-width:2;stroke-dasharray:5 3}
+.sk .skinf{fill:#fbe3d4;stroke:#b9866a;stroke-width:1.6}
+.sk .dermv1{fill:rgba(130,180,230,.25);stroke:#5b8fb9;stroke-width:1}
+.sk .dermv2{fill:rgba(130,210,160,.25);stroke:#2e8b57;stroke-width:1}
+.sk .dermv3{fill:rgba(240,190,110,.28);stroke:#c78a2a;stroke-width:1}
+.sk .eyef{fill:#fff;stroke:#1f2b5c;stroke-width:1.2}
+.sk .tmjz{fill:#fff;stroke:#7b5e48;stroke-width:2}
+.sk .polyp ellipse{fill:#d8e6c3;stroke:#7a9a4a;stroke-width:1.3}
+.sk .leakl{stroke:#3e7cc0;stroke-width:3;stroke-dasharray:4 2}
+.sk .drop{fill:#7fb2e5;stroke:#3e7cc0}
+.sk .hypit{fill:rgba(200,80,70,.25);stroke:#c0392b;stroke-width:1.6;stroke-dasharray:4 2}
+.sk .haem{fill:rgba(120,20,30,.35);stroke:#7d1f16;stroke-width:1.6}
+.sk .devl{stroke:#c0392b;stroke-width:3;stroke-dasharray:6 3}
+.sk .sadl{stroke:#c0392b;stroke-width:3}
+.sk .opac{fill:rgba(150,150,150,.45);stroke:none}
+.sk .cb{fill:#fff;stroke:#c0392b;stroke-width:2}
+.sk .fung{fill:rgba(110,110,90,.4);stroke:#5d5d40;stroke-width:1.6}
+.sk .calc{fill:#fff;stroke:#333}
+.sk .rootl{stroke:#c0392b;stroke-width:2}
+.sk .flapl{stroke:#1d7a4c;stroke-width:5;opacity:.7}
+.sk .refl{stroke:#c75a10;stroke-width:3}
+.sk .tyc2{stroke:#1e63b8;stroke-width:2.4}
+
+.sk .osn{fill:#fff;stroke:#1f2b5c;stroke-width:1.4}
+
+.sk .phx{fill:#7a2f36}
+.sk .tongue{fill:#e8a3a0;stroke:#b86b68;stroke-width:1.2}
+.sk .vallz{fill:#5b1f25}
+.sk .pyrz{fill:#4a171c;stroke:#2e0e12;stroke-width:1}
+.sk .lumen{fill:#2a0c10}
+.sk .ringl{stroke:#c98a90;stroke-width:1.4;opacity:.8}
+.sk .sgz{fill:rgba(255,255,255,.04)}
+.sk .vfold{fill:#f8f3ee;stroke:#c9b8a8;stroke-width:1.2}
+.sk .vent{fill:#e98a8a;stroke:#b8585a;stroke-width:1.1}
+.sk .aryf{fill:#e48c8c;stroke:#b05a5c;stroke-width:1.2}
+.sk .corn{fill:#f0a4a2;stroke:#b05a5c;stroke-width:1}
+.sk .aefl{stroke:#f0a4a2;stroke-width:9;fill:none;stroke-linecap:round}
+.sk .acz{fill:#f4d3cf;stroke:#b05a5c}
+.sk .pcz{fill:#d97a7a;stroke:#a24e50}
+.sk .epif{fill:#f6c2b8;stroke:#b86b68;stroke-width:1.4}
+.sk .epil{stroke:#b86b68;stroke-width:2}
+.sk .nod{fill:#fff;stroke:#c0392b;stroke-width:1.6}
+.sk .polypv{fill:#e06a6a;stroke:#7d1f16;stroke-width:1.4}
+.sk .cystv{fill:#fff3c4;stroke:#c9a227;stroke-width:1.4}
+.sk .granv{fill:#d9897a;stroke:#7d1f16;stroke-width:1.4}
+.sk .reinke{fill:rgba(255,248,210,.85);stroke:#c9a227;stroke-width:1.2}
+.sk .leuk{fill:#fff;stroke:#7a8191;stroke-width:1.2}
+.sk .papv circle{fill:#f4b6b0;stroke:#7d1f16;stroke-width:1}
+.sk .cav{fill:#c0392b;stroke:#7d1f16;stroke-width:1.2;opacity:.85}
+.sk .haemv{fill:rgba(160,20,30,.7);stroke:none}
+.sk .sulc{stroke:#c0392b;stroke-width:2;stroke-dasharray:4 2}
+.sk .webv{fill:#e98a8a;stroke:#7d1f16;stroke-width:1.2}
+.sk .gapv{fill:#000}
+.sk .bowl{stroke:#c0392b;stroke-width:2;stroke-dasharray:4 3}
+.sk .palsy{stroke:#c0392b;stroke-width:3;stroke-dasharray:6 3}
+.sk .sgsv{fill:none;stroke:#e06a6a;stroke-width:6}
+.sk .hmanv{fill:#c04a7a;stroke:#7d1f46;stroke-width:1.2}
+.sk .lml{stroke:#c0392b;stroke-width:3}
+.sk .epil2{fill:#f4c9c5;stroke:#b05a5c;stroke-width:1}
+.sk .slpf{fill:#fff6dc;stroke:#d9c08a;stroke-width:1}
+.sk .ilpf{fill:#f2e6ff;stroke:#b39ddb;stroke-width:1}
+.sk .dlpf{fill:#e3ecf7;stroke:#7aa3cf;stroke-width:1}
+.sk .taf{fill:#e7a39b;stroke:#b05a5c;stroke-width:1}
+.sk .fib{stroke:#c47a70;stroke-width:1}
+.sk .brace{stroke:#1f2b5c;stroke-width:2}
+.sk .nodf{fill:#f8f8f8;stroke:#c0392b;stroke-width:1.6}
+.sk .polypf{fill:#e06a6a;stroke:#7d1f16;stroke-width:1.4}
+.sk .cystf{fill:#fff3c4;stroke:#c9a227;stroke-width:1.6}
+.sk .sulcf{fill:#2a0c10}
+.sk .scarf{fill:rgba(120,120,140,.55);stroke:#555;stroke-width:1}
+.sk .reinkef{fill:rgba(255,236,170,.85);stroke:#c9a227;stroke-width:1.4}
+.sk .caf{fill:rgba(192,57,43,.75);stroke:#7d1f16;stroke-width:1.4}
+.sk .injf{fill:rgba(120,170,230,.6);stroke:#3e7cc0;stroke-width:1.4}
+.sk .sbl{stroke:#8d6e63;stroke-width:3}
+.sk .ctm{stroke:#b05a5c;stroke-width:5}
+.sk .trf{fill:#eef4fb;stroke:#7aa3cf;stroke-width:1.2}
+.sk .thyf{fill:#e8b4a0;stroke:#a86a52;stroke-width:1.2}
+.sk .nerv{stroke:#d4a017;stroke-width:3.4}
+.sk .rln{stroke:#e0a800;stroke-width:3.4}
+.sk .artf{fill:#e06a6a;stroke:#9e2b22;stroke-width:1.2}
+.sk .softp{fill:#f0a4a2;stroke:#b05a5c;stroke-width:1}
+.sk .cricf{fill:#9ec5e0;stroke:#4f86ae;stroke-width:1.2}
+.sk .cpm{fill:#c97a70;stroke:#8d4038}
+.sk .sgsv2{fill:#c0392b;stroke:#7d1f16}
+.sk .trachv{fill:#cfd8dc;stroke:#455a64;stroke-width:1.4}
+.sk .ringsv{fill:rgba(192,57,43,.35);stroke:#c0392b;stroke-width:2}
+.sk .fbv{fill:#6d4c41;stroke:#3e2723}
+.sk .batt{fill:#9e9e9e;stroke:#212121;stroke-width:2}
+.sk .lbw{font:600 9px 'Atkinson Hyperlegible',Arial,sans-serif;fill:#fbe9e7}
+
+.sk .mandl{stroke:#8d6e63;stroke-width:3}
+.sk .lvl{fill:rgba(255,255,255,.55);stroke:#7a8191;stroke-width:1;stroke-dasharray:4 2}
+.sk .lvn{font:bold 12px 'Atkinson Hyperlegible',Arial,sans-serif;fill:#1f2b5c}
+.sk .lbz{font:bold 13px 'Atkinson Hyperlegible',Arial,sans-serif;fill:#c0392b}
+.sk .scmf{fill:rgba(200,110,100,.25);stroke:#b05a5c;stroke-width:1}
+.sk .parf{fill:#f7e3b5;stroke:#c9a86a;stroke-width:1.3}
+.sk .smgf{fill:#f3d9a4;stroke:#b8954f;stroke-width:1.2}
+.sk .n11{stroke:#d4a017;stroke-width:2.2}
+.sk .clav{stroke:#8d6e63;stroke-width:5}
+.sk .trapl{stroke:#b05a5c;stroke-width:2;stroke-dasharray:6 3}
+.sk .node{fill:#c0392b;stroke:#7d1f16;stroke-width:1.2;opacity:.85}
+.sk .cystn{fill:rgba(127,178,229,.75);stroke:#3e7cc0;stroke-width:1.6}
+.sk .massn{fill:rgba(192,57,43,.7);stroke:#7d1f16;stroke-width:1.4}
+.sk .zone{stroke:#c0392b;stroke-width:1.6;stroke-dasharray:8 4}
+.sk .absc{fill:rgba(230,160,40,.6);stroke:#b26a00;stroke-width:1.6}
+.sk .spinef rect{fill:#efe2c6;stroke:#b39c72;stroke-width:1}
+.sk .tonz{fill:rgba(244,182,176,.6);stroke:#c07a70;stroke-width:1.2;stroke-dasharray:3 2}
+.sk .lipf{fill:#e89a9a;stroke:#b05a5c;stroke-width:1.2}
+.sk .botf{fill:#e48c8c;stroke:#b05a5c;stroke-width:1.2}
+.sk .fomf{fill:#f4c9c5;stroke:#b05a5c;stroke-width:1}
+.sk .pesf{fill:#fff3c4;stroke:#c9a227;stroke-width:1}
+.sk .hpf{fill:#f3e3ea;stroke:#b07090;stroke-width:1.2}
+.sk .pyrd{fill:none;stroke:#b07090;stroke-width:1.4;stroke-dasharray:4 2}
+.sk .pcf{fill:#ead0dc;stroke:#b07090;stroke-width:1}
+.sk .tepv{fill:#9e9e9e;stroke:#212121}
+.sk .stoma{stroke:#455a64;stroke-width:3}
+.sk .massf{fill:#e7b0a6;stroke:#b05a5c;stroke-width:1}
+.sk .pbdf{fill:#d99c8f;stroke:#a5584c;stroke-width:1}
+.sk .deepf{fill:rgba(247,227,181,.4);stroke:#b8954f;stroke-width:1.4;stroke-dasharray:4 2}
+.sk .veinl{stroke:#3e6fb0;stroke-width:4;opacity:.7}
+.sk .ductl{stroke:#c9a227;stroke-width:3}
+.sk .n7{stroke:#d4a017;stroke-width:3}
+.sk .earf{fill:#f4c7b4;stroke:#b9866a;stroke-width:1.4}
+.sk .tragl{stroke:#1f2b5c;stroke-width:3}
+.sk .gann{stroke:#d4a017;stroke-width:2;stroke-dasharray:4 2}
+.sk .mastl{stroke:#8d6e63;stroke-width:2}
+.sk .stone{fill:#fff;stroke:#333;stroke-width:2}
+.sk .frey circle{fill:#3e7cc0}
+.sk .notch{stroke:#4f86ae;stroke-width:1.4}
+.sk .dash{stroke-dasharray:6 3}
+.sk .berryz{fill:rgba(160,120,200,.35);stroke:#7d64a8;stroke-width:1}
+.sk .zuckz{fill:#e8b4a0;stroke:#a86a52;stroke-width:1.2}
+.sk .ptf{fill:#f5c518;stroke:#a07c00;stroke-width:1.2}
+.sk .thymf{fill:#f4dbe4;stroke:#b07090;stroke-width:1}
+.sk .notchl{stroke:#8d6e63;stroke-width:3}
+.sk .nodth{fill:rgba(255,255,255,.7);stroke:#c0392b;stroke-width:2}
+.sk .adnm{fill:#e8a400;stroke:#7a5200;stroke-width:1.6}
+.sk .nodesm circle{fill:#c0392b;stroke:#7d1f16}
+.sk .bodyf path,.sk .bodyf circle{fill:#f6e6dc;stroke:#b9866a;stroke-width:1.2}
+.sk .donor{fill:rgba(46,125,50,.35);stroke:#2e7d32;stroke-width:1.4}
+.sk .dashed{stroke-dasharray:4 2}
+.sk .teethf rect{fill:#fff;stroke:#9aa3b5;stroke-width:1}
+.sk .ianl{stroke:#d4a017;stroke-width:2.4;stroke-dasharray:6 3}
+.sk .defect{fill:url(#none);fill:rgba(192,57,43,.25);stroke:#c0392b;stroke-width:2;stroke-dasharray:6 3}
+.sk .fibs path{fill:#d7ccc8;stroke:#5d4037;stroke-width:1.6}
+.sk .platel{stroke:#607d8b;stroke-width:4}
+.sk .cystj{fill:rgba(255,255,255,.75);stroke:#5d4037;stroke-width:2;stroke-dasharray:3 2}
+.sk .fxl{stroke:#c0392b;stroke-width:3;stroke-dasharray:7 3}
+.sk .oralc{fill:#9b4048}
+.sk .buccf{fill:#e7a1a1;stroke:#b05a5c;stroke-width:1}
+.sk .teethu{fill:#fff;stroke:#9aa3b5;stroke-width:1.2}
+.sk .hpal{fill:#f2b8b0;stroke:#b05a5c;stroke-width:1}
+.sk .ppwf{fill:#7a2f36;stroke:#5b1f25}
+.sk .pillf{fill:#ea9e9e;stroke:#b05a5c;stroke-width:1}
+.sk .tonf{fill:#e46b6b;stroke:#9e2b22;stroke-width:1.2}
+.sk .rmtf{fill:#f0b3a8;stroke:#b05a5c;stroke-width:1}
+.sk .tonbig{fill:#e46b6b;stroke:#9e2b22;stroke-width:1.6}
+.sk .cleftv{fill:#2a0c10}
+.sk .ulcv{fill:#fff7d6;stroke:#c0392b;stroke-width:2}
+.sk .clotv{fill:#5b0f14;stroke:#2a0507}
+.sk .tiev{fill:#f4b6b0;stroke:#9e2b22;stroke-width:1.6}
+.sk .spz{stroke-width:1.2}
+.sk .sls{fill:#e3f2fd;stroke:#64b5f6}.sk .mas{fill:#fde0dc;stroke:#e57373}.sk .pms{fill:#f8bbd0;stroke:#ec407a}
+.sk .pps{fill:#fff59d;stroke:#fbc02d}.sk .par{fill:#ffe0b2;stroke:#fb8c00}.sk .csz{fill:#e1bee7;stroke:#8e24aa}
+.sk .rps{fill:#c8e6c9;stroke:#43a047}.sk .dsz{fill:#b2dfdb;stroke:#00897b}.sk .pvs{fill:#d7ccc8;stroke:#6d4c41}.sk .pcsz{fill:#e0f7fa;stroke:#00acc1}
+.sk .airwd{fill:#2a0c10}
+.sk .icaz{fill:#e53935;stroke:#8e0000}.sk .ijvz{fill:#3e6fb0;stroke:#1a3e7a}
+.sk .vertf{fill:#efe2c6;stroke:#8d6e63;stroke-width:1.4}.sk .cordz{fill:#fff3c4;stroke:#c9a227}
+.sk .styl{stroke:#8d6e63;stroke-width:2.4}
+.sk .noez{fill:rgba(160,120,200,.25);stroke:#7d64a8;stroke-width:1;stroke-dasharray:3 2}
+.sk .orbfl{stroke:#8d6e63;stroke-width:3}
+.sk .lbh{font:600 8.5px 'Atkinson Hyperlegible',Arial,sans-serif;fill:#1f2b5c;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round}
+
+.skw{background:#fff;border-radius:12px;padding:6px;border:1px solid var(--line)}
+.skw svg{max-width:100%;height:auto}
+.legend{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.legend li{display:flex;gap:8px;align-items:flex-start;font-size:15px}
+.legend b.pn{flex:none;width:22px;height:22px;border-radius:50%;background:#c0392b;color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.cap{font-size:14px;color:var(--muted);margin-top:8px}
+.credit{margin:26px 0 6px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
+.credit b{color:var(--ink);font-family:var(--display)}
+
+.tp{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:26px 20px 22px;margin:4px 0 16px;text-align:center;position:relative}
+.tp::before,.tp::after{content:"";position:absolute;left:12px;right:12px;height:0;border-top:1px solid var(--gold)}
+.tp::before{top:8px}.tp::after{bottom:8px}
+.tp .over{font:600 12.5px/1.5 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.tp h2.title{font:600 40px/1.02 var(--display);color:var(--navy);margin:0 0 8px;letter-spacing:-.005em}
+.tp .sub{font:italic 500 18px/1.4 var(--display);color:var(--ink);max-width:30em;margin:0 auto 14px}
+.tp .orn{color:var(--gold);letter-spacing:.5em;margin:6px 0 12px;font-size:13px}
+.tp .ed{font:600 13px/1.5 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tp .by{font:500 15px var(--body);color:var(--muted);margin:16px 0 2px}
+.tp .author{font:600 24px/1.2 var(--display);color:var(--ink);font-variant:small-caps;letter-spacing:.03em}
+.fig{margin:16px auto 0;max-width:420px}
+.fig .skw{border-radius:3px}
+.fig figcaption,.figcap{font:italic 500 15px/1.4 var(--display);color:var(--muted);margin-top:6px;text-align:left}
+.fig figcaption b,.figcap b{font-style:normal;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:4px;background:var(--card);margin:0 0 16px}
+.stats div{padding:10px 6px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div:nth-child(3n){border-right:0}.stats div:nth-last-child(-n+3){border-bottom:0}
+.stats b{display:block;font:600 24px/1.1 var(--display);color:var(--navy);font-variant-numeric:lining-nums tabular-nums}
+.stats span{font-size:12.5px;color:var(--muted)}
+.hd{font:600 13px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin:22px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--gold);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hd small{letter-spacing:0;text-transform:none;font-weight:400;color:var(--muted)}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:4px}
+.toc a{display:grid;grid-template-columns:48px 1fr auto;gap:8px;align-items:baseline;padding:11px 14px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.toc a:last-child{border-bottom:0}
+.toc .pn2{font:600 19px var(--display);color:var(--gold)}
+.toc .pt{font:600 18px/1.25 var(--display)}
+.toc .pt small{display:block;font:400 13.5px/1.4 var(--body);color:var(--muted);margin-top:2px}
+.toc .pc{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.res{display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:4px}
+.res a{display:flex;gap:12px;align-items:center;padding:11px 14px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.res a:last-child{border-bottom:0}
+.res svg{flex:none;width:26px;height:26px;stroke:var(--navy);fill:none;stroke-width:1.6}
+.res b{font:600 17.5px/1.2 var(--display);display:block}
+.res span.d{font-size:13.5px;color:var(--muted)}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.ev{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:14.5px}
+.ev th{font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--navy-t);border-bottom:1px solid var(--line)}
+.ev td{border-bottom:1px solid var(--line)}
+.ev td:first-child{font-weight:400}
+.ev td.y{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.cite{background:var(--gold-t);border-left:3px solid var(--gold);padding:12px 14px;font-size:14.5px;border-radius:2px}
+.cite .label{font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:4px}
+.disc{font-size:13.5px;color:var(--muted);margin-top:14px;line-height:1.5}
+.crumb{font:600 12.5px/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2px 0 4px}
+.crumb a{color:var(--gold);text-decoration:none}
+.tabs a svg{display:block;margin:0 auto 1px;width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7}
+.card h3{font-variant:small-caps}
+@media (prefers-reduced-motion:no-preference){.flash,.card{animation:in .18s ease-out}}
+@keyframes in{from{transform:translateY(4px)}to{transform:none}}
+</style>
+<link rel="stylesheet" href="../lib.css">
+</head>
+<body>
+<header class="top" id="top"><button class="back" id="back" hidden>‹ Back</button><h1 id="ttl">ORL-HNS Visual Atlas</h1><button class="star" id="star" hidden aria-label="Save topic">☆</button></header>
+<main id="app"></main>
+<nav class="tabs" id="tabs" aria-label="Main">
+  <a href="#home" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H5z"/><path d="M10 20v-5h4v5"/></svg>Title page</a>
+  <a href="#sections" data-t="sections"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Contents</a>
+  <a href="#viva" data-t="viva"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .8-1 1.5v.7"/><circle cx="12" cy="16.8" r=".6"/></svg>Review</a>
+  <a href="#tools" data-t="tools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8 7.5h8M8 11.5h2M12 11.5h0M15 11.5h1M8 15.5h2M12 15.5h0M15 15.5h1"/></svg>Tools</a>
+  <a href="#saved" data-t="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.6L7 20z"/></svg>Saved</a>
+</nav>
+<script id="mini" type="application/json">{"secs":[{"n":1,"t":"Ear: Anatomy, Physiology & Audiology","g":"ear","k":["s1-p3-c1","s1-p3-c2"]},{"n":2,"t":"External Ear Diseases","g":"ear","k":["s1-p1-c1","s1-p1-c2","s1-p1-c3","s1-p1-c4","s1-p1-c5","s1-p1-c6","s1-p1-c7","s1-p1-c8","s1-p1-c9","s1-p1-c10","s1-p1-c11","s6-p1-c1","s6-p1-c2","s6-p4-c7"]},{"n":3,"t":"Middle Ear: Otitis Media & the Eustachian Tube","g":"ear","k":["s1-p2-c1","s5-p2-c1","s5-p2-c2","s6-p1-c3","s6-p1-c4","s1-p2-c14","s1-p2-c15"]},{"n":4,"t":"Cholesteatoma & Chronic Ear Surgery","g":"ear","k":["s1-p2-c2","s1-p2-c3","s1-p2-c4","s1-p2-c5","s1-p2-c6","s1-p2-c7","s1-p2-c8","s1-p2-c9","s1-p2-c10","s1-p2-c11","s1-p2-c12","s1-p2-c13","s1-p2-c16","s1-p2-c17","s1-p2-c18","s5-p2-c3","s5-p2-c4"]},{"n":5,"t":"Otosclerosis, Ossicular Reconstruction & Conductive Loss","g":"ear","k":["s1-p3-c3","s1-p3-c4","s1-p3-c5","s1-p3-c6","s1-p3-c7","s1-p3-c8","s1-p3-c9","s1-p4-c1","s1-p4-c2","s1-p4-c3","s1-p4-c4","s1-p4-c5","s1-p4-c6","s1-p4-c7","s1-p4-c8","s1-p4-c9","s1-p4-c10","s1-p4-c11"]},{"n":6,"t":"Sensorineural Hearing Loss & Hearing Rehabilitation","g":"ear","k":["s6-p1-c9","s6-p1-c10","s6-p1-c11","s5-p2-c5","s5-p2-c6"]},{"n":7,"t":"Tinnitus","g":"ear","k":["s1-p6-c1","s1-p6-c2","s1-p6-c3","s1-p6-c4","s1-p6-c5","s1-p6-c6","s6-p1-c8"]},{"n":8,"t":"Vestibular Disorders & the Dizzy Patient","g":"ear","k":["s1-p7-c1","s1-p7-c2","s1-p7-c3","s1-p7-c4","s1-p7-c5","s1-p7-c6","s1-p7-c7","s1-p7-c8","s1-p7-c9","s1-p7-c10","s1-p7-c11","s1-p7-c12","s1-p7-c13","s6-p1-c6"]},{"n":9,"t":"Ménière's Disease","g":"ear","k":["s1-p8-c1","s1-p8-c2","s1-p8-c3","s1-p8-c4","s1-p8-c5","s1-p8-c6","s1-p8-c7","s6-p1-c7"]},{"n":10,"t":"Facial Nerve Disorders","g":"ear","k":["s1-p5-c1","s1-p5-c2","s1-p5-c3","s1-p5-c4","s1-p5-c5","s1-p5-c6","s1-p5-c7","s1-p5-c8","s1-p5-c9","s1-p5-c10","s1-p5-c11","s6-p1-c5","s6-p4-c12","s4-p7-c11"]},{"n":11,"t":"Lateral Skull Base & Neurotology","g":"ear","k":["s1-p9-c2","s1-p9-c3","s1-p9-c4","s1-p9-c5","s1-p9-c6","s1-p9-c7","s1-p9-c8","s1-p9-c9","s1-p9-c10","s1-p9-c11","s1-p9-c12","s1-p9-c13","s1-p9-c14","s1-p9-c15","s1-p9-c16","s1-p9-c17","s2-p7-c7"]},{"n":12,"t":"Nasal Airway: Septum, Turbinates & Valve","g":"nose","k":["s2-p1-c1","s2-p1-c2","s2-p1-c3","s2-p1-c4","s2-p1-c5","s2-p2-c1","s2-p2-c2","s2-p2-c3","s2-p2-c4","s2-p2-c5","s2-p2-c7","s2-p2-c8","s2-p2-c9","s2-p2-c10","s2-p2-c11"]},{"n":13,"t":"Rhinosinusitis & Endoscopic Sinus Surgery","g":"nose","k":["s2-p4-c1","s2-p4-c2","s2-p4-c3","s2-p4-c4","s2-p4-c5","s2-p4-c6","s2-p4-c7","s2-p4-c8","s2-p5-c1","s2-p5-c2","s2-p5-c3","s2-p5-c4","s2-p5-c5","s6-p2-c1","s6-p2-c2","s5-p3-c1","s6-p4-c5","s6-p4-c10"]},{"n":14,"t":"Allergy, Asthma & the Unified Airway","g":"nose","k":["s2-p3-c1","s2-p3-c2","s2-p3-c3","s2-p3-c4","s2-p3-c5","s2-p3-c6","s2-p3-c7","s2-p3-c8","s6-p2-c3","s6-p2-c4"]},{"n":15,"t":"Smell","g":"nose","k":["s2-p6-c1","s2-p6-c2","s2-p6-c3","s2-p6-c4"]},{"n":16,"t":"Epistaxis & Hereditary Haemorrhagic Telangiectasia","g":"nose","k":["s6-p2-c5","s6-p4-c6","s6-p7-c6","s6-p7-c7"]},{"n":17,"t":"Anterior Skull Base, CSF Leaks & Sinonasal Tumours","g":"nose","k":["s2-p7-c1","s2-p7-c2","s2-p7-c3","s2-p7-c4","s2-p7-c5","s2-p7-c6","s2-p8-c1","s2-p8-c2","s2-p8-c3","s2-p8-c4","s2-p8-c5","s2-p8-c6","s6-p2-c7","s4-p3-c4","s5-p3-c6"]},{"n":18,"t":"Headache & Facial Pain","g":"nose","k":["s2-p10-c1","s2-p10-c2","s2-p10-c3"]},{"n":19,"t":"Tonsils, Adenoids, Sleep & the Oral Cavity","g":"throat","k":["s5-p1-c1","s5-p1-c2","s5-p1-c3","s6-p3-c1","s6-p3-c2","s5-p3-c2","s5-p3-c3"]},{"n":20,"t":"Larynx: Anatomy, Assessment & the Professional Voice","g":"throat","k":["s3-p1-c1","s3-p1-c2","s3-p1-c3","s3-p1-c4","s3-p2-c1","s3-p2-c2","s3-p2-c3","s3-p2-c4","s3-p2-c5"]},{"n":21,"t":"Benign Laryngeal Disease & Phonosurgery","g":"throat","k":["s6-p3-c3","s3-p3-c1","s3-p3-c2","s3-p3-c3","s3-p3-c4","s3-p3-c5","s3-p3-c6","s3-p6-c1","s3-p6-c2","s3-p6-c3","s3-p6-c4","s3-p6-c5","s3-p6-c6","s3-p7-c1","s3-p7-c2","s3-p7-c3"]},{"n":22,"t":"Neurolaryngology: Paralysis & Dystonia","g":"throat","k":["s3-p5-c1","s3-p5-c2","s3-p5-c3","s3-p5-c4","s6-p3-c4","s6-p3-c5"]},{"n":23,"t":"Laryngopharyngeal Reflux & Chronic Cough","g":"throat","k":["s3-p4-c1","s3-p4-c2","s3-p4-c3","s3-p4-c4","s3-p4-c5","s2-p9-c1","s2-p9-c2","s2-p9-c3","s2-p9-c4","s2-p9-c5","s2-p9-c6"]},{"n":24,"t":"Airway Stenosis, Airway Emergencies & Tracheostomy","g":"throat","k":["s3-p8-c1","s3-p8-c2","s3-p8-c3","s3-p8-c4","s3-p8-c5","s3-p8-c6","s4-p9-c9","s6-p4-c8","s6-p4-c9","s6-p7-c9"]},{"n":25,"t":"Head & Neck Oncology: Principles","g":"hn","k":["s4-p1-c1","s4-p1-c2","s4-p1-c3","s4-p1-c4","s4-p1-c5","s4-p1-c6","s4-p1-c7","s4-p1-c8","s4-p1-c9","s4-p2-c1","s4-p2-c2","s4-p2-c3","s4-p2-c4","s4-p2-c5","s4-p2-c6","s4-p6-c1","s4-p6-c2","s4-p6-c3","s4-p6-c4","s4-p6-c5","s4-p9-c11","s6-p3-c8"]},{"n":26,"t":"Larynx & Hypopharynx Cancer","g":"hn","k":["s3-p7-c4","s3-p7-c5","s6-p3-c7","s4-p4-c1","s4-p4-c2","s4-p4-c3","s4-p4-c4","s4-p4-c5","s4-p4-c6","s4-p4-c7","s4-p4-c8","s4-p5-c1","s4-p5-c2","s4-p5-c3","s4-p5-c4","s4-p5-c5","s4-p5-c6"]},{"n":27,"t":"Oropharyngeal Cancer & Transoral Surgery","g":"hn","k":["s4-p3-c1","s4-p3-c2","s4-p3-c3","s6-p7-c10"]},{"n":28,"t":"Neck Masses, Lymph Nodes, Deep Neck Spaces & Infection","g":"hn","k":["s6-p3-c6","s6-p6-c1","s6-p6-c2","s6-p6-c3","s6-p6-c4","s6-p6-c5","s6-p6-c6","s6-p6-c7","s6-p6-c8","s6-p6-c9","s6-p4-c1","s6-p4-c2","s6-p4-c3"]},{"n":29,"t":"Thyroid & Parathyroid","g":"hn","k":["s4-p8-c1","s4-p8-c2","s4-p8-c3","s4-p8-c4","s4-p8-c5","s4-p8-c6","s4-p8-c7","s4-p8-c8","s4-p8-c9","s4-p8-c10","s6-p7-c11","s5-p7-c3","s5-p7-c4"]},{"n":30,"t":"Salivary Glands","g":"hn","k":["s4-p7-c1","s4-p7-c2","s4-p7-c3","s4-p7-c4","s4-p7-c5","s4-p7-c6","s4-p7-c7","s4-p7-c8","s4-p7-c9","s4-p7-c10","s5-p6-c3","s5-p6-c4"]},{"n":31,"t":"Reconstructive & Facial Plastic Surgery","g":"hn","k":["s4-p9-c1","s4-p9-c2","s4-p9-c3","s4-p9-c4","s4-p9-c5","s4-p9-c6","s4-p9-c7","s4-p9-c8","s6-p2-c6","s6-p7-c5"]},{"n":32,"t":"Paediatric ENT: Airway, Congenital Lesions & the Whole Child","g":"ped","k":["s2-p2-c6","s3-p9-c1","s3-p9-c2","s3-p9-c3","s3-p9-c4","s3-p9-c5","s3-p9-c6","s3-p9-c7","s5-p4-c1","s5-p4-c2","s5-p4-c3","s5-p4-c4","s5-p4-c5","s5-p4-c6","s5-p5-c1","s5-p5-c2","s5-p5-c3","s5-p5-c4","s5-p5-c5","s5-p5-c6","s5-p6-c1","s5-p6-c2","s5-p7-c1","s5-p7-c2","s5-p3-c4","s6-p8-c7","s6-p8-c8","s2-p9-c7"]},{"n":33,"t":"ENT Emergencies & Trauma","g":"gen","k":["s6-p4-c4","s6-p4-c11","s6-p8-c1","s6-p8-c3","s6-p8-c4","s6-p8-c5","s6-p8-c6","s5-p3-c5","s4-p9-c12","s6-p8-c2","s6-p7-c12","s6-p7-c14","s6-p7-c15"]},{"n":34,"t":"ENT Imaging & Radiology","g":"gen","k":["s1-p9-c1","s6-p5-c1","s6-p5-c2","s6-p5-c3","s6-p5-c4","s6-p5-c5","s6-p5-c6","s6-p5-c7","s6-p5-c8"]},{"n":35,"t":"Perioperative Care, Haemostasis & Pharmacology","g":"gen","k":["s6-p7-c1","s6-p7-c2","s6-p7-c3","s6-p7-c4","s6-p7-c8","s6-p7-c13","s6-p7-c16","s6-p3-c9","s4-p9-c10"]}],"tt":{"s1-p3-c1":["1.1","Middle ear mechanics: what we are trying to rebuild"],"s1-p3-c2":["1.2","Audiometry before and after ossicular reconstruction"],"s1-p1-c1":["2.1","Examining the canal, wax and do-it-yourself ear care"],"s1-p1-c2":["2.2","Foreign bodies in the ear canal"],"s1-p1-c3":["2.3","Acute otitis externa"],"s1-p1-c4":["2.4","Otomycosis, fungal necrotising otitis externa and Candida auris"],"s1-p1-c5":["2.5","Keratosis obturans vs canal cholesteatoma"],"s1-p1-c6":["2.6","Acquired stenosis of the ear canal"],"s1-p1-c7":["2.7","Congenital anomalies of the canal: atresia, stenosis, first cleft"],"s1-p1-c8":["2.8","Skin disease of the external ear"],"s1-p1-c9":["2.9","Neoplasms of the ear canal"],"s1-p1-c10":["2.10","Radiotherapy and the external ear"],"s1-p1-c11":["2.11","Skull base osteomyelitis (necrotising otitis externa)"],"s6-p1-c1":["2.12","Earwax (cerumen impaction) · AAO-HNS CPG 2017"],"s6-p1-c2":["2.13","Acute otitis externa · AAO-HNS CPG 2014"],"s6-p4-c7":["2.14","Malignant (necrotising) otitis externa · classic review"],"s1-p2-c1":["3.1","Eustachian tube, retraction and the atelectatic ear"],"s5-p2-c1":["3.2","Acute otitis media: diagnosis and antibiotics"],"s5-p2-c2":["3.3","OME, recurrent AOM and ventilation tubes"],"s6-p1-c3":["3.4","Otitis media with effusion · AAO-HNS CPG 2016"],"s6-p1-c4":["3.5","Tympanostomy tubes in children · AAO-HNS CPG 2022"],"s1-p2-c14":["3.6","Intratemporal complications of COM and cholesteatoma"],"s1-p2-c15":["3.7","Intracranial complications of chronic ear disease"],"s1-p2-c2":["4.1","How cholesteatoma forms and why it destroys bone"],"s1-p2-c3":["4.2","Evaluating cholesteatoma: microscope, audiogram, CT and MRI"],"s1-p2-c4":["4.3","Principles and staging: EAONO/JOS, STAM, ChOLE"],"s1-p2-c5":["4.4","Congenital cholesteatoma"],"s1-p2-c6":["4.5","Cholesteatoma in children"],"s1-p2-c7":["4.6","Choosing the operation: up, down or rebuild"],"s1-p2-c8":["4.7","Mastoidectomy: complete, Bondy and retrograde"],"s1-p2-c9":["4.8","Canal wall down and radical mastoidectomy; the wet cavity"],"s1-p2-c10":["4.9","Obliteration, canal wall reconstruction and subtotal petrosectomy"],"s1-p2-c11":["4.10","Endoscopic ear surgery for cholesteatoma"],"s1-p2-c12":["4.11","Cartilage tympanoplasty"],"s1-p2-c13":["4.12","Petrous bone (medially invasive) cholesteatoma"],"s1-p2-c16":["4.13","Complications of cholesteatoma surgery"],"s1-p2-c17":["4.14","Recidivism, surveillance and outcomes"],"s1-p2-c18":["4.15","Hearing rehabilitation after cholesteatoma surgery"],"s5-p2-c3":["4.16","Paediatric cholesteatoma: less invasive, same control"],"s5-p2-c4":["4.17","Endoscopic ear surgery in children"],"s1-p3-c3":["5.1","Imaging for ossiculoplasty and conductive hearing loss"],"s1-p3-c4":["5.2","Planning the operation: approach, staging and risk indices"],"s1-p3-c5":["5.3","Materials: autograft, cartilage, hydroxyapatite and titanium"],"s1-p3-c6":["5.4","Glass ionomer cement: cement-only and cement-assisted reconstruction"],"s1-p3-c7":["5.5","Ossiculoplasty in erosive middle ear disease"],"s1-p3-c8":["5.6","Traumatic ossicular disruption"],"s1-p3-c9":["5.7","Complications of ossiculoplasty"],"s1-p4-c1":["5.8","Otosclerosis: pathology, genetics and history"],"s1-p4-c2":["5.9","Clinical and audiological diagnosis"],"s1-p4-c3":["5.10","Imaging in otosclerosis"],"s1-p4-c4":["5.11","Surgical anatomy for stapes surgery"],"s1-p4-c5":["5.12","Stapedectomy versus stapedotomy"],"s1-p4-c6":["5.13","The stapes prosthesis and the laser"],"s1-p4-c7":["5.14","Endoscopic and robot-assisted stapes surgery"],"s1-p4-c8":["5.15","Far-advanced otosclerosis: stapes surgery or cochlear implant?"],"s1-p4-c9":["5.16","Medical management and controversies"],"s1-p4-c10":["5.17","Complications of stapes surgery"],"s1-p4-c11":["5.18","Revision stapes surgery"],"s6-p1-c9":["6.1","Sudden sensorineural hearing loss · AAO-HNS CPG 2019"],"s6-p1-c10":["6.2","Age-related and adult hearing loss · AAO-HNS CPG 2024"],"s6-p1-c11":["6.3","Cochlear implants: clinical and societal outcomes"],"s5-p2-c5":["6.4","Infant and childhood SNHL: work-up"],"s5-p2-c6":["6.5","Hearing rehabilitation in children: implants and bone conduction"],"s1-p6-c1":["7.1","Tinnitus: how common, who, and is it inherited?"],"s1-p6-c2":["7.2","Classifying tinnitus and the clinical work-up"],"s1-p6-c3":["7.3","Noise, hidden hearing loss and tinnitus"],"s1-p6-c4":["7.4","Distress, depression and the tinnitus brain"],"s1-p6-c5":["7.5","Treatments that work: CBT and sound-based devices"],"s1-p6-c6":["7.6","Drugs, supplements, neuromodulation and the pipeline"],"s6-p1-c8":["7.7","Tinnitus · AAO-HNS CPG 2014 (updated 2026)"],"s1-p7-c1":["8.1","The dizzy patient in clinic: scale, burden and the team"],"s1-p7-c2":["8.2","The efficient dizziness history and bedside examination"],"s1-p7-c3":["8.3","Vestibular testing: ask a question, choose a test"],"s1-p7-c4":["8.4","Imaging the dizzy patient"],"s1-p7-c5":["8.5","Positional vertigo: BPPV and its mimics"],"s1-p7-c6":["8.6","The acute vestibular syndrome: neuritis or stroke?"],"s1-p7-c7":["8.7","Vestibular migraine"],"s1-p7-c8":["8.8","Chronic central vestibulopathies, PPPD and mal de débarquement"],"s1-p7-c9":["8.9","Progressive and degenerative peripheral vestibular disorders"],"s1-p7-c10":["8.10","The dizzy child"],"s1-p7-c11":["8.11","Non-vestibular dizziness"],"s1-p7-c12":["8.12","Vestibular rehabilitation and falls"],"s1-p7-c13":["8.13","Drugs for dizziness, allergy and alternative treatments"],"s6-p1-c6":["8.14","BPPV · AAO-HNS CPG 2017"],"s1-p8-c1":["9.1","Ménière’s disease: who gets it, how to define it"],"s1-p8-c2":["9.2","Endolymphatic hydrops and the mechanism of attacks"],"s1-p8-c3":["9.3","Audiovestibular testing in Ménière’s disease"],"s1-p8-c4":["9.4","Seeing hydrops: MRI of the inner ear"],"s1-p8-c5":["9.5","Triggers and special groups: migraine, allergy, menstruation, the elderly"],"s1-p8-c6":["9.6","Medical and intratympanic treatment"],"s1-p8-c7":["9.7","Surgery and rehabilitation for Ménière’s disease"],"s6-p1-c7":["9.8","Ménière's disease · AAO-HNS CPG 2020"],"s1-p5-c1":["10.1","Why the face matters: grading and tracking outcomes"],"s1-p5-c2":["10.2","A general approach to facial palsy"],"s1-p5-c3":["10.3","Acute facial paralysis: causes and medical treatment"],"s1-p5-c4":["10.4","Surgical decompression for Bell’s palsy and trauma"],"s1-p5-c5":["10.5","Flaccid palsy under two years: repair, grafts and nerve transfers"],"s1-p5-c6":["10.6","The eye in facial palsy"],"s1-p5-c7":["10.7","Smile reanimation: muscle transfers"],"s1-p5-c8":["10.8","Static procedures and treating the other side"],"s1-p5-c9":["10.9","Synkinesis: rehabilitation, toxin and selective neurectomy"],"s1-p5-c10":["10.10","Facial nerve schwannoma and the nerve in vestibular schwannoma surgery"],"s1-p5-c11":["10.11","Bilateral facial palsy"],"s6-p1-c5":["10.12","Bell's palsy · AAO-HNS CPG 2013"],"s6-p4-c12":["10.13","Iatrogenic and traumatic acute facial paralysis"],"s4-p7-c11":["10.14","Facial paralysis after parotid / H&N surgery: repair, reanimation, eye"],"s1-p9-c2":["11.1","How lateral skull base surgery evolved: from cure to function"],"s1-p9-c3":["11.2","Squamous cell carcinoma of the temporal bone"],"s1-p9-c4":["11.3","Glomus tympanicum"],"s1-p9-c5":["11.4","Jugular paragangliomas"],"s1-p9-c6":["11.5","Non-paraganglioma jugular foramen tumours"],"s1-p9-c7":["11.6","Adenomatous tumours of the middle ear"],"s1-p9-c8":["11.7","Endolymphatic sac tumours"],"s1-p9-c9":["11.8","Cholesterol granuloma and other petrous apex lesions"],"s1-p9-c10":["11.9","Rhabdomyosarcoma and other paediatric temporal bone malignancies"],"s1-p9-c11":["11.10","Sporadic vestibular schwannoma"],"s1-p9-c12":["11.11","Intralabyrinthine schwannoma"],"s1-p9-c13":["11.12","Neurofibromatosis type 2 (NF2-related schwannomatosis)"],"s1-p9-c14":["11.13","Non-schwannoma tumours of the cerebellopontine angle"],"s1-p9-c15":["11.14","Petroclival meningiomas"],"s1-p9-c16":["11.15","Primary tumours of the facial nerve"],"s1-p9-c17":["11.16","Chordoma and chondrosarcoma of the skull base"],"s2-p7-c7":["11.17","Lateral skull base leaks: middle fossa, posterior fossa, pseudomeningocele, Eustachian tube"],"s2-p1-c1":["12.1","Nasal, septal and turbinate anatomy and embryology"],"s2-p1-c2":["12.2","Diagnosing nasal airway obstruction"],"s2-p1-c3":["12.3","The rhinology toolkit I: history, endoscopy, scores, imaging and blood tests"],"s2-p1-c4":["12.4","The rhinology toolkit II: airflow, smell, cilia and mucus"],"s2-p1-c5":["12.5","Medical treatment of the blocked nose"],"s2-p2-c1":["12.6","Septoplasty: principles, techniques and pearls"],"s2-p2-c2":["12.7","Endoscopic septoplasty, caudal and dorsal deviation"],"s2-p2-c3":["12.8","Revision septoplasty and nasal packing"],"s2-p2-c4":["12.9","Septoplasty complications: avoidance and management"],"s2-p2-c5":["12.10","Septal perforation and the nasal valve"],"s2-p2-c7":["12.11","Turbinate surgery"],"s2-p2-c8":["12.12","Surgery for non-allergic rhinitis"],"s2-p2-c9":["12.13","Empty nose syndrome"],"s2-p2-c10":["12.14","The saddle nose"],"s2-p2-c11":["12.15","Post-traumatic and post-rhinoplasty obstruction; case lessons"],"s2-p4-c1":["13.1","Acute rhinosinusitis: EPOS 2020 and AAO-HNS 2025"],"s2-p4-c2":["13.2","Complications of acute bacterial rhinosinusitis"],"s2-p4-c3":["13.3","Chronic rhinosinusitis: definition, classification and diagnosis"],"s2-p4-c4":["13.4","Medical treatment of CRS"],"s2-p4-c5":["13.5","Biologics in CRSwNP: who qualifies and how to judge response"],"s2-p4-c6":["13.6","Surgery for CRS and nasal polyps"],"s2-p4-c7":["13.7","Paediatric chronic rhinosinusitis"],"s2-p4-c8":["13.8","Secondary CRS: immunity, cilia, fungi and vasculitis"],"s2-p5-c1":["13.9","Odontogenic sinusitis: what it is, how common, and why it happens"],"s2-p5-c2":["13.10","Dental sources: endodontic, periodontal and oral-surgical"],"s2-p5-c3":["13.11","Diagnosing ODS and the unilateral sinus"],"s2-p5-c4":["13.12","Managing ODS: tooth, sinus, or both"],"s2-p5-c5":["13.13","Complicated ODS and the road ahead"],"s6-p2-c1":["13.14","Adult sinusitis · AAO-HNS CPG 2015 (updated 2025)"],"s6-p2-c2":["13.15","After sinus surgery, and balloon dilation"],"s5-p3-c1":["13.16","Rhinosinusitis in children"],"s6-p4-c5":["13.17","Invasive fungal sinusitis and complications of rhinosinusitis"],"s6-p4-c10":["13.18","Sinus surgery emergencies: CSF leak and orbital haematoma"],"s2-p3-c1":["14.1","The unified airway: one mucosa, two ends"],"s2-p3-c2":["14.2","Recognising asthma in the ENT clinic: history, spirometry, FeNO, challenge"],"s2-p3-c3":["14.3","Asthma management for the otolaryngologist"],"s2-p3-c4":["14.4","Biologics for asthma and nasal polyps"],"s2-p3-c5":["14.5","Aspirin-exacerbated respiratory disease (AERD) and polyp subtypes"],"s2-p3-c6":["14.6","Allergy testing: extracts, components and what’s new"],"s2-p3-c7":["14.7","Fungus, air pollution and climate in the airway"],"s2-p3-c8":["14.8","Allergic rhinitis and sleep; eosinophilic oesophagitis"],"s6-p2-c3":["14.9","Allergic rhinitis · AAO-HNS CPG 2015"],"s6-p2-c4":["14.10","Allergen immunotherapy · AAO-HNS CPG 2024"],"s2-p6-c1":["15.1","Smell: terms, numbers and why it matters"],"s2-p6-c2":["15.2","Causes of olfactory dysfunction"],"s2-p6-c3":["15.3","Assessing smell in clinic"],"s2-p6-c4":["15.4","Treating smell loss"],"s6-p2-c5":["16.1","Nosebleed · AAO-HNS CPG 2020"],"s6-p4-c6":["16.2","Epistaxis in the emergency room"],"s6-p7-c6":["16.3","Severe epistaxis: surgery and embolisation"],"s6-p7-c7":["16.4","Hereditary haemorrhagic telangiectasia (HHT)"],"s2-p7-c1":["17.1","CSF leaks: physiology, causes and natural history"],"s2-p7-c2":["17.2","Spontaneous leaks and idiopathic intracranial hypertension"],"s2-p7-c3":["17.3","Confirming and localising a CSF leak"],"s2-p7-c4":["17.4","Conservative care and perioperative management"],"s2-p7-c5":["17.5","Endoscopic repair of anterior skull base defects"],"s2-p7-c6":["17.6","Open and combined repair; recurrent leaks"],"s2-p8-c1":["17.7","Benign sinonasal masses: approach and the bony tumours"],"s2-p8-c2":["17.8","Inverted papilloma"],"s2-p8-c3":["17.9","Juvenile angiofibroma"],"s2-p8-c4":["17.10","Sinonasal malignancy: what, where, who"],"s2-p8-c5":["17.11","Treating sinonasal cancer: endoscopic, open and adjuvant"],"s2-p8-c6":["17.12","Endoscopic skull base surgery: pituitary, meningioma, craniopharyngioma"],"s6-p2-c7":["17.13","Endoscopic skull base resection for malignancy (2012 review)"],"s4-p3-c4":["17.14","Endoscopic surgery for sinonasal and skull base cancer (2024)"],"s5-p3-c6":["17.15","Paediatric endoscopic endonasal surgery"],"s2-p10-c1":["18.1","Headache in the ENT clinic: a working approach"],"s2-p10-c2":["18.2","“Sinus headache”: what it usually is"],"s2-p10-c3":["18.3","Treating primary headache and GCA"],"s5-p1-c1":["19.1","Who needs a tonsillectomy?"],"s5-p1-c2":["19.2","Around the operation: nausea, pain and discharge"],"s5-p1-c3":["19.3","Haemostasis and post-tonsillectomy haemorrhage"],"s6-p3-c1":["19.4","Tonsillectomy in children · AAO-HNSF CPG 2019"],"s6-p3-c2":["19.5","Paediatric obstructive sleep apnoea"],"s5-p3-c2":["19.6","Tongue-tie and oral ties"],"s5-p3-c3":["19.7","Tongue and intraoral lesions in children"],"s3-p1-c1":["20.1","Anatomy and physiology of the larynx and voice"],"s3-p1-c2":["20.2","History and examination of the voice patient"],"s3-p1-c3":["20.3","The neurolaryngological examination"],"s3-p1-c4":["20.4","Stroboscopy and the voice laboratory"],"s3-p2-c1":["20.5","Common problems in professional voice users"],"s3-p2-c2":["20.6","Caring for the professional singer"],"s3-p2-c3":["20.7","Vocal emergencies in the performer"],"s3-p2-c4":["20.8","Medicines that affect the voice"],"s3-p2-c5":["20.9","Voice therapy, alone or around surgery"],"s6-p3-c3":["21.1","Hoarseness (dysphonia) · AAO-HNSF CPG 2018"],"s3-p3-c1":["21.2","Nodules, polyps and cysts"],"s3-p3-c2":["21.3","Granulomas, varices and haemorrhage"],"s3-p3-c3":["21.4","Reinke's oedema"],"s3-p3-c4":["21.5","Sulcus vocalis and vocal fold scar"],"s3-p3-c5":["21.6","Chronic laryngitis: infections, inflammation, autoimmunity"],"s3-p3-c6":["21.7","The ageing voice: presbyphonia"],"s3-p6-c1":["21.8","Phonomicrosurgery: preparation and principles"],"s3-p6-c2":["21.9","Injection laryngoplasty"],"s3-p6-c3":["21.10","Laryngeal framework surgery"],"s3-p6-c4":["21.11","Changing pitch: feminisation and masculinisation"],"s3-p6-c5":["21.12","Lasers and haemostasis in laryngeal surgery"],"s3-p6-c6":["21.13","Office-based laryngeal procedures"],"s3-p7-c1":["21.14","Recurrent respiratory papillomatosis: biology"],"s3-p7-c2":["21.15","Treating papillomatosis"],"s3-p7-c3":["21.16","The white lesion: leukoplakia and dysplasia"],"s3-p5-c1":["22.1","Unilateral vocal fold paralysis and paresis"],"s3-p5-c2":["22.2","Bilateral paralysis, SLN palsy and arytenoid dislocation"],"s3-p5-c3":["22.3","Laryngeal dystonia (spasmodic dysphonia)"],"s3-p5-c4":["22.4","Surgery for SD; voice tremor; Parkinson's"],"s6-p3-c4":["22.5","Unilateral vocal fold paralysis · evidence review"],"s6-p3-c5":["22.6","Voice after thyroid surgery · AAO-HNSF CPG 2013"],"s3-p4-c1":["23.1","LPR: definition and mechanisms"],"s3-p4-c2":["23.2","Diagnosing LPR"],"s3-p4-c3":["23.3","What reflux can do: voice, cough, globus"],"s3-p4-c4":["23.4","Treating LPR"],"s3-p4-c5":["23.5","Reflux in children; future directions"],"s2-p9-c1":["23.6","Cough: mechanism and approach"],"s2-p9-c2":["23.7","Upper airway cough syndrome"],"s2-p9-c3":["23.8","Reflux and cough"],"s2-p9-c4":["23.9","VCD, paradoxical vocal fold motion and voice therapy"],"s2-p9-c5":["23.10","Refractory cough: neurogenic, occupational, rare"],"s2-p9-c6":["23.11","Drugs for cough and measuring response"],"s3-p8-c1":["24.1","Paediatric subglottic stenosis: evaluation"],"s3-p8-c2":["24.2","Paediatric SGS: endoscopic and open repair"],"s3-p8-c3":["24.3","Adult airway stenosis: office airway surgery"],"s3-p8-c4":["24.4","Congenital tracheal stenosis: complete rings"],"s3-p8-c5":["24.5","Exercise-induced laryngeal obstruction"],"s3-p8-c6":["24.6","Imaging airway dynamics"],"s4-p9-c9":["24.7","Laryngotracheal stenosis in adults"],"s6-p4-c8":["24.8","Epiglottitis and croup"],"s6-p4-c9":["24.9","The difficult airway"],"s6-p7-c9":["24.10","Airway and laryngeal surgery essentials"],"s4-p1-c1":["25.1","Epidemiology: who gets head and neck cancer now"],"s4-p1-c2":["25.2","Social determinants of health and disparities"],"s4-p1-c3":["25.3","Screening for oral and oropharyngeal cancer"],"s4-p1-c4":["25.4","Screening for nasopharyngeal cancer"],"s4-p1-c5":["25.5","Faster diagnosis, new tools and AI"],"s4-p1-c6":["25.6","Imaging head and neck cancer"],"s4-p1-c7":["25.7","TNM 9 (2025): oral cavity and pharynx"],"s4-p1-c8":["25.8","TNM 9: salivary, unknown primary, thyroid, parathyroid"],"s4-p1-c9":["25.9","Surgical margins"],"s4-p2-c1":["25.10","Adjuvant therapy after surgery"],"s4-p2-c2":["25.11","Systemic therapy with surgery and radiotherapy"],"s4-p2-c3":["25.12","Immunotherapy: licensed uses and response"],"s4-p2-c4":["25.13","Particle therapy (protons and carbon ions)"],"s4-p2-c5":["25.14","The older patient"],"s4-p2-c6":["25.15","Ethics, palliation and shared decisions"],"s4-p6-c1":["25.16","Follow-up after treatment"],"s4-p6-c2":["25.17","Salvage surgery for recurrent disease"],"s4-p6-c3":["25.18","Re-irradiation"],"s4-p6-c4":["25.19","Systemic therapy for recurrent / metastatic disease"],"s4-p6-c5":["25.20","Function and survivorship"],"s4-p9-c11":["25.21","Function, appearance, quality and value"],"s6-p3-c8":["25.22","Thyroid cancer and the N0 neck in oral cancer (2012 evidence)"],"s3-p7-c4":["26.1","Endoscopic treatment of early glottic cancer"],"s3-p7-c5":["26.2","Voice after cordectomy"],"s6-p3-c7":["26.3","Glottic cancer: evidence by stage"],"s4-p4-c1":["26.4","Laryngeal cancer: anatomy, spread, risk"],"s4-p4-c2":["26.5","Diagnosis, imaging and staging"],"s4-p4-c3":["26.6","Laryngeal dysplasia"],"s4-p4-c4":["26.7","Early glottic cancer: RT or surgery"],"s4-p4-c5":["26.8","Supraglottic cancer"],"s4-p4-c6":["26.9","Subglottic cancer"],"s4-p4-c7":["26.10","Advanced glottic cancer (T3–T4): partial or total laryngectomy"],"s4-p4-c8":["26.11","Organ preservation and hypopharyngeal cancer"],"s4-p5-c1":["26.12","Salvage laryngectomy"],"s4-p5-c2":["26.13","Reconstruction after laryngeal surgery"],"s4-p5-c3":["26.14","Non-squamous laryngeal cancer"],"s4-p5-c4":["26.15","Prehabilitation and swallowing"],"s4-p5-c5":["26.16","Voice after laryngectomy"],"s4-p5-c6":["26.17","Prognosis and end of life"],"s4-p3-c1":["27.1","HPV-associated OPC: why and how to de-escalate"],"s4-p3-c2":["27.2","TORS and surgical de-intensification"],"s4-p3-c3":["27.3","Precision radiotherapy for HPV OPC"],"s6-p7-c10":["27.4","TORS bleeding and inside-out anatomy"],"s6-p3-c6":["28.1","The neck mass in adults · AAO-HNSF CPG 2017"],"s6-p6-c1":["28.2","The deep neck spaces: a map"],"s6-p6-c2":["28.3","The parapharyngeal space"],"s6-p6-c3":["28.4","The masticator space"],"s6-p6-c4":["28.5","The parotid space"],"s6-p6-c5":["28.6","The carotid space"],"s6-p6-c6":["28.7","Retropharyngeal and prevertebral spaces"],"s6-p6-c7":["28.8","Submandibular and sublingual spaces"],"s6-p6-c8":["28.9","Cervical lymph nodes on imaging"],"s6-p6-c9":["28.10","The neck after surgery and radiotherapy"],"s6-p4-c1":["28.11","Deep neck infection"],"s6-p4-c2":["28.12","Odontogenic and maxillofacial infections"],"s6-p4-c3":["28.13","Deep neck infection in children"],"s4-p8-c1":["29.1","Thyroid and parathyroid: the surgical overview"],"s4-p8-c2":["29.2","WHO 5th edition (2022) thyroid classification"],"s4-p8-c3":["29.3","ATA 2025 vs ATA 2015 for the surgeon"],"s4-p8-c4":["29.4","Thyroidectomy step by step"],"s4-p8-c5":["29.5","Protecting the laryngeal nerves"],"s4-p8-c6":["29.6","Saving the parathyroids"],"s4-p8-c7":["29.7","Substernal goitre"],"s4-p8-c8":["29.8","Radiofrequency and thermal ablation"],"s4-p8-c9":["29.9","Primary hyperparathyroidism and parathyroidectomy"],"s4-p8-c10":["29.10","Secondary and tertiary hyperparathyroidism"],"s6-p7-c11":["29.11","Haemostasis and neck haematoma after thyroidectomy"],"s5-p7-c3":["29.12","Thyroid nodules and cancer in children"],"s5-p7-c4":["29.13","Graves disease and paediatric thyroid surgery"],"s4-p7-c1":["30.1","Parotid gland and facial nerve anatomy"],"s4-p7-c2":["30.2","Working up a parotid lump"],"s4-p7-c3":["30.3","Benign parotid tumours"],"s4-p7-c4":["30.4","Parotidectomy for benign tumours"],"s4-p7-c5":["30.5","Salivary gland carcinoma: types and treatment"],"s4-p7-c6":["30.6","Parotidectomy for cancer and the facial nerve"],"s4-p7-c7":["30.7","Parotitis, stones and sialendoscopy"],"s4-p7-c8":["30.8","Rare parotid diseases"],"s4-p7-c9":["30.9","Frey syndrome"],"s4-p7-c10":["30.10","Reconstructing the parotidectomy defect"],"s5-p6-c3":["30.11","Sialadenitis in children"],"s5-p6-c4":["30.12","Salivary tumours in children"],"s4-p9-c1":["31.1","Microvascular reconstruction: flap care and salvage"],"s4-p9-c2":["31.2","Free and regional flap donor sites"],"s4-p9-c3":["31.3","Mandibular reconstruction and VSP"],"s4-p9-c4":["31.4","Oral cavity reconstruction"],"s4-p9-c5":["31.5","Pharyngo-oesophageal reconstruction"],"s4-p9-c6":["31.6","Midface and anterior skull base reconstruction"],"s4-p9-c7":["31.7","Lateral skull base, ear and scalp"],"s4-p9-c8":["31.8","Facial defects after skin cancer excision"],"s6-p2-c6":["31.9","Rhinoplasty · AAO-HNSF CPG 2017"],"s6-p7-c5":["31.10","Fibrin sealants in facial plastic surgery"],"s2-p2-c6":["32.1","The child's nose: septoplasty, choanal atresia, pyriform stenosis"],"s3-p9-c1":["32.2","Congenital laryngomalacia"],"s3-p9-c2":["32.3","Dysphonia and benign fold lesions in children"],"s3-p9-c3":["32.4","Vocal fold paralysis in children"],"s3-p9-c4":["32.5","Subglottic haemangioma and recurrent croup"],"s3-p9-c5":["32.6","Airway foreign bodies"],"s3-p9-c6":["32.7","Button battery injuries"],"s3-p9-c7":["32.8","Nasal obstruction in children"],"s5-p4-c1":["32.9","The child with stridor"],"s5-p4-c2":["32.10","Airway surgery: dilation, stents, splints"],"s5-p4-c3":["32.11","Prenatal airway obstruction and EXIT"],"s5-p4-c4":["32.12","Paediatric voice: beyond nodules"],"s5-p4-c5":["32.13","Oropharyngeal dysphagia and aspiration"],"s5-p4-c6":["32.14","The whole child: psychosocial issues"],"s5-p5-c1":["32.15","Imaging a child's neck mass"],"s5-p5-c2":["32.16","Branchial cleft anomalies and thymic cysts"],"s5-p5-c3":["32.17","Thyroglossal duct cyst and ectopic thyroid"],"s5-p5-c4":["32.18","Congenital epithelial lesions: cleft, pilomatrixoma, dermoid"],"s5-p5-c5":["32.19","Teratomas and dermoid cysts"],"s5-p5-c6":["32.20","Vascular tumours and malformations (ISSVA)"],"s5-p6-c1":["32.21","Cervical lymphadenopathy: when to worry"],"s5-p6-c2":["32.22","Inflammatory and infective adenopathy"],"s5-p7-c1":["32.23","Malignant neck masses in children"],"s5-p7-c2":["32.24","Tumours of the jaws in children"],"s5-p3-c4":["32.25","Cleft lip and palate: the team pathway"],"s6-p8-c7":["32.26","Cleft lip and palate: repair (2007 review)"],"s6-p8-c8":["32.27","Velopharyngeal dysfunction"],"s2-p9-c7":["32.28","Cough in children"],"s6-p4-c4":["33.1","Foreign bodies of the airway and oesophagus"],"s6-p4-c11":["33.2","Temporal bone fracture"],"s6-p8-c1":["33.3","Penetrating neck trauma: the no-zone approach"],"s6-p8-c3":["33.4","Laryngeal trauma"],"s6-p8-c4":["33.5","Temporal bone trauma (2023 update)"],"s6-p8-c5":["33.6","Nasal fractures"],"s6-p8-c6":["33.7","Paediatric head and neck trauma"],"s5-p3-c5":["33.8","Facial fractures in children"],"s4-p9-c12":["33.9","Head and neck trauma: current trends"],"s6-p8-c2":["33.10","Parotid gland and duct injury"],"s6-p7-c12":["33.11","Haemostasis in orbital surgery"],"s6-p7-c14":["33.12","Major vascular injury and the endonasal carotid"],"s6-p7-c15":["33.13","Carotid blowout and endovascular care"],"s1-p9-c1":["34.1","Imaging the temporal bone and lateral skull base"],"s6-p5-c1":["34.2","CT versus MRI, and when to add PET-CT"],"s6-p5-c2":["34.3","Imaging the larynx"],"s6-p5-c3":["34.4","Imaging hearing loss and tinnitus"],"s6-p5-c4":["34.5","Petrous apex, cavernous sinus and skull base lesions"],"s6-p5-c5":["34.6","Imaging for endoscopic skull base surgery"],"s6-p5-c6":["34.7","Non-oncologic imaging of the mouth and jaws"],"s6-p5-c7":["34.8","Facial fractures beyond Le Fort"],"s6-p5-c8":["34.9","Image-guided and endovascular procedures"],"s6-p7-c1":["35.1","Bleeding risk and herbal supplements"],"s6-p7-c2":["35.2","Anticoagulants and transfusion"],"s6-p7-c3":["35.3","Anaesthesia and a dry field in sinus and skull base surgery"],"s6-p7-c4":["35.4","Blood-sparing techniques"],"s6-p7-c8":["35.5","Haemostasis: skull base, ear and lateral skull base"],"s6-p7-c13":["35.6","Vascular tumours: open and endoscopic"],"s6-p7-c16":["35.7","Training for haemorrhage"],"s6-p3-c9":["35.8","Opioid prescribing after ORL surgery · AAO-HNSF CPG 2021"],"s4-p9-c10":["35.9","Enhanced recovery after surgery (ERAS)"]},"at":{"alg-oral":["25.A1","Oral cavity SCC: diagnosis to adjuvant therapy"],"alg-opx":["25.A2","Oropharyngeal SCC: HPV-associated and HPV-independent"],"alg-hpx":["25.A3","Hypopharyngeal SCC"],"alg-lx":["25.A4","Laryngeal SCC"],"alg-thy":["25.A5","Thyroid nodule to differentiated thyroid cancer"],"alg-sal":["25.A6","Salivary gland neoplasm"],"alg-cup":["25.A7","Cervical metastasis from unknown primary"]},"ot":{"op-vt":["36.1","Myringotomy and ventilation tube insertion"],"op-tymp":["36.2","Tympanoplasty (underlay)"],"op-mastoid":["36.3","Mastoidectomy for cholesteatoma (CWU / CWD)"],"op-stapes":["36.4","Stapedotomy"],"op-ci":["36.5","Cochlear implantation"],"op-septo":["36.6","Septoplasty"],"op-fess":["36.7","Functional endoscopic sinus surgery (FESS)"],"op-pit":["36.8","Endoscopic endonasal transsphenoidal pituitary surgery"],"op-tons":["36.9","Tonsillectomy (extracapsular and intracapsular)"],"op-adeno":["36.10","Adenoidectomy"],"op-mls":["36.11","Microlaryngoscopy, microflap and CO₂ laser"],"op-trach":["36.12","Surgical tracheostomy"],"op-sgp":["36.13","Supraglottoplasty"],"op-nd":["36.14","Neck dissection (MRND / selective)"],"op-thy":["36.15","Total thyroidectomy"],"op-ptx":["36.16","Focused parathyroidectomy"],"op-parot":["36.17","Superficial parotidectomy"],"op-smg":["36.18","Submandibular gland excision"],"op-tl":["36.19","Total laryngectomy"],"op-tors":["36.20","Transoral robotic radical tonsillectomy"],"op-rfff":["36.21","Radial forearm free flap"],"op-fibula":["36.22","Fibula free flap"],"op-sistrunk":["36.23","Sistrunk procedure"],"op-branch":["36.24","Second branchial cleft cyst / fistula excision"]}}</script>
+<script>
+"use strict";
+const MINI = JSON.parse(document.getElementById("mini").textContent);
+let DATA = null, dataErr = null;
+const app = document.getElementById("app");
+const GRP = {ear:["Ear","var(--blue)"],nose:["Nose & sinuses","var(--green)"],throat:["Larynx & pharynx","var(--amber)"],hn:["Head & neck","var(--navy)"],ped:["Paediatric","var(--violet)"],gen:["General & emergency","var(--red)"]};
+const GORDER = ["ear","nose","throat","hn","ped","gen"];
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("orlatlas." + k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("orlatlas." + k, JSON.stringify(v)); }catch(e){} }
+};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md = s => esc(s).replace(/==(.+?)==/g, "<mark>$1</mark>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(\S[^*]*?)\*/g, "<i>$1</i>");
+const ul = a => a && a.length ? "<ul>" + a.map(x => "<li>" + md(x) + "</li>").join("") + "</ul>" : "";
+let SK = null;
+function sketch(k, ttl){
+  const x = SK && SK[k]; if(!x) return "";
+  const leg = (x.leg || []).length ? `<ol class="legend">${x.leg.map((l, i) => `<li><b class="pn">${i + 1}</b><span>${md(l)}</span></li>`).join("")}</ol>` : "";
+  const n = numOf(k);
+  return `<section class="card c-blue"><h3>${md(ttl || "Anatomy & key relations")}</h3><div class="skw">${x.svg}</div><p class="figcap"><b>Figure ${esc(n)}.</b> ${md(ttl || "Anatomy and key relations")}${x.cap ? ". " + md(x.cap) : ""}</p>${leg}</section>`;
+}
+const card = (title, inner, c) => inner ? `<section class="card c-${c}"><h3>${md(title)}</h3>${inner}</section>` : "";
+const box = (lab, inner, c) => inner ? `<section class="box b-${c}"><span class="lab">${esc(lab)}</span>${inner}</section>` : "";
+function table(rows){
+  if(!rows || rows.length < 2) return "";
+  const [h, ...b] = rows;
+  return `<div class="tw"><table><thead><tr>${h.map(x => "<th>" + md(x) + "</th>").join("")}</tr></thead><tbody>${b.map(r => "<tr>" + r.map(x => "<td>" + md(x) + "</td>").join("") + "</tr>").join("")}</tbody></table></div>`;
+}
+function kindOf(t){
+  t = t.trim();
+  if(t.startsWith("!")) return ["e", t.slice(1).trim()];
+  if(/^i\s/.test(t)) return ["i", t.slice(2).trim()];
+  if(t.startsWith("=")) return ["a", t.slice(1).trim()];
+  return ["a", t];
+}
+function tree(tr){
+  if(!tr || !tr.rows || !tr.rows.length) return "";
+  const out = [];
+  tr.rows.forEach((r, i) => {
+    const t = r[0], body = r.slice(1).trim();
+    if(i) out.push('<div class="arrow">▼</div>');
+    if(t === "?"){
+      const seg = body.split("|").map(x => x.trim());
+      let q = seg[0], yes = "", no = "";
+      seg.slice(1).forEach(x => { const m = x.match(/^(Yes|No)\s*:\s*(.*)$/i); if(m){ if(/yes/i.test(m[1])) yes = m[2]; else no = m[2]; } });
+      let h = `<div class="nd k-q"><b>${md(q)}</b>`;
+      const yv = yes && yes !== "—", nv = no && no !== "—";
+      if(yv || nv){
+        const side = (lab, v) => { if(!v || v === "—") return `<div><span class="yn">${lab}</span><span class="muted small">continue ▼</span></div>`; const [k, x] = kindOf(v); return `<div><span class="yn">${lab}</span><div class="nd k-${k}">${md(x)}</div></div>`; };
+        h += `<div class="br">${side("Yes", yes)}${side("No", no)}</div>`;
+      }
+      out.push(h + "</div>");
+    } else {
+      const k = t === ">" ? "start" : t === "i" ? "i" : t === "=" ? "a" : t === "!" ? "e" : t === "*" ? "n" : "a";
+      out.push(`<div class="nd k-${k}">${md(t === "*" || "> i=!".includes(t) ? body : r)}</div>`);
+    }
+  });
+  return card("Algorithm · " + (tr.title || ""), `<div class="tree">${out.join("")}</div>`, "navy");
+}
+function ladder(t){
+  const heads = ["First line","Second line","Surgery / intervention","Failure & escalation"];
+  const steps = [1,2,3,4].map(i => t["tx" + i] ? `<div class="step"><span class="n">${i}</span><div><b>${md(t["tx"+i+"h"] ? t["tx"+i+"h"].replace(/^\d\s*·\s*/, "") : heads[i-1])}</b>${ul(t["tx"+i])}</div></div>` : "").join("");
+  return steps ? card(t.txh || "Management pathway", `<div class="ladder">${steps}</div>`, "green") : "";
+}
+function qaList(items, open){
+  return items.map(([q, a]) => `<div class="qa${open ? " open" : ""}"><button type="button" onclick="this.parentNode.classList.toggle('open')">${md(q)} <span class="hint">tap</span></button><div class="ans">${md(a)}</div></div>`).join("");
+}
+function sectionOf(n){ return MINI.secs.find(s => s.n === n); }
+function title(k){ return (MINI.tt[k] || MINI.at[k] || MINI.ot[k] || ["", k])[1]; }
+function numOf(k){ return (MINI.tt[k] || MINI.at[k] || MINI.ot[k] || ["", ""])[0]; }
+function hrefOf(k){ return MINI.tt[k] ? "#t-" + k : MINI.at[k] ? "#a-" + k : "#o-" + k; }
+function listLinks(keys, hits){
+  if(!keys.length) return `<div class="empty">Nothing here yet.</div>`;
+  return `<div class="list">${keys.map(k => `<a href="${hrefOf(k)}"><span class="no">${esc(numOf(k))}</span><span class="tt">${md(title(k))}${hits && hits[k] ? `<span class="hit">${md(hits[k])}</span>` : ""}</span><span class="chev">›</span></a>`).join("")}</div>`;
+}
+function setTop(t, back, starKey){
+  document.getElementById("ttl").textContent = t;
+  document.getElementById("back").hidden = !back;
+  const st = document.getElementById("star");
+  st.hidden = !starKey;
+  if(starKey){ const fav = store.get("fav", []); st.textContent = fav.includes(starKey) ? "★" : "☆"; st.dataset.k = starKey; }
+}
+document.getElementById("back").onclick = () => history.length > 1 ? history.back() : (location.hash = "#home");
+document.getElementById("star").onclick = e => {
+  const k = e.currentTarget.dataset.k; let fav = store.get("fav", []);
+  fav = fav.includes(k) ? fav.filter(x => x !== k) : [k, ...fav]; store.set("fav", fav);
+  e.currentTarget.textContent = fav.includes(k) ? "★" : "☆";
+};
+function needData(){
+  if(DATA) return true;
+  app.innerHTML = dataErr ? `<div class="empty">The atlas content could not load (${esc(dataErr)}). Check your connection and reopen the page.</div>` : `<div class="load">Loading the atlas…</div>`;
+  return false;
+}
+function recent(k){ let r = store.get("recent", []); r = [k, ...r.filter(x => x !== k)].slice(0, 12); store.set("recent", r); }
+
+/* ---------- views ---------- */
+function vHome(){
+  setTop("ORL-HNS Visual Atlas", false);
+  const nTop = Object.keys(MINI.tt).length;
+  const PARTS = [["I","Ear","ear","Anatomy and audiology to implants, facial nerve and skull base"],["II","Nose & paranasal sinuses","nose","Rhinitis, CRS, smell, epistaxis, CSF leak and sinonasal tumours"],["III","Larynx & pharynx","throat","Tonsils, sleep, voice, neurolaryngology, reflux, cough and airway"],["IV","Head & neck","hn","Oncology, neck, thyroid and parathyroid, salivary and reconstruction"],["V","Paediatric otolaryngology","ped","Airway, neck masses, clefts, salivary and thyroid disease in children"],["VI","General, emergency & perioperative","gen","Trauma, imaging, haemostasis, pharmacology and recovery"]];
+  const partRows = PARTS.map(([r, t, g, d]) => { const ss = MINI.secs.filter(s => s.g === g); const nt = ss.reduce((a, s) => a + s.k.length, 0); return `<a href="#sections" data-g="${g}"><span class="pn2">${r}</span><span class="pt">${esc(t)}<small>${esc(d)}</small></span><span class="pc">§${ss[0].n}${ss.length > 1 ? "–" + ss[ss.length - 1].n : ""} · ${nt}</span></a>`; }).join("");
+  const UPD = [["KEYNOTE-689: perioperative pembrolizumab, resectable HNSCC (CPS ≥ 1)","2025","FDA","s4-p2-c2"],["UICC TNM Classification, 9th edition","2025","UICC","s4-p1-c7"],["Differentiated thyroid cancer guideline","2025","ATA","s4-p8-c3"],["NIVOPOSTOP: adjuvant nivolumab with cisplatin-RT","2025","Trial","s4-p2-c1"],["Zopapogene imadenovec (PRGN-2012) for adult RRP","2025","FDA","s3-p7-c2"],["PATH-HHT: pomalidomide for HHT epistaxis","2024","NEJM","s6-p7-c7"],["CGRP-targeting therapies as first-line migraine prevention","2024","AHS","s2-p10-c3"],["Imaging in large-vessel vasculitis (ultrasound first in GCA)","2023","EULAR","s2-p10-c3"]];
+  const r = store.get("recent", []).filter(k => MINI.tt[k] || MINI.at[k] || MINI.ot[k]).slice(0, 3);
+  app.innerHTML = `
+  <section class="tp" aria-label="Title page">
+    <p class="over">Comprehensive Otorhinolaryngology<br>&amp; Head and Neck Surgery</p>
+    <h2 class="title">The Visual Atlas</h2>
+    <p class="sub">A structured, evidence-referenced atlas of diagnosis, management and operative surgery for postgraduates, residents, fellows and specialists</p>
+    <div class="orn">◆ ◆ ◆</div>
+    <p class="ed">First edition · 2026<br>Evidence reviewed to November 2026</p>
+    <p class="by">by</p>
+    <p class="author">Ahmed Amin Nassar</p>
+    <figure class="fig"><div class="skw"><svg class="fp" viewBox="0 0 440 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lateral view of the head and neck showing the ear, nose and sinuses, pharynx and larynx, thyroid and neck">
+<defs>
+<style>
+.fp text{font-family:"Atkinson Hyperlegible",Arial,sans-serif}
+.fp .lab{font-size:12.5px;fill:#3f4757}
+.fp .num{font-size:12px;font-weight:700;fill:#fff}
+.fp .ld{stroke:#8a93a5;stroke-width:.8;fill:none}
+</style>
+<clipPath id="fpHead"><path d="M330 22 C300 8 205 8 168 28 C146 40 134 62 132 86 C131 96 127 101 121 107 L96 136 C92 141 95 146 101 147 L113 149 C111 155 112 160 108 164 C106 168 110 171 110 174 C109 178 104 181 106 186 C109 194 113 200 113 208 C114 218 126 224 146 225 C160 226 172 228 178 236 L184 340 L338 340 C334 300 330 262 332 232 C334 205 350 178 362 152 C376 120 372 64 330 22 Z"/></clipPath>
+</defs>
+<rect x="0" y="0" width="440" height="340" fill="#fbfaf7"/>
+<g opacity=".55" stroke="#e7e2d6" stroke-width=".6"><path d="M0 85H440M0 170H440M0 255H440M110 0V340M220 0V340M330 0V340"/></g>
+<!-- skin silhouette -->
+<path d="M330 22 C300 8 205 8 168 28 C146 40 134 62 132 86 C131 96 127 101 121 107 L96 136 C92 141 95 146 101 147 L113 149 C111 155 112 160 108 164 C106 168 110 171 110 174 C109 178 104 181 106 186 C109 194 113 200 113 208 C114 218 126 224 146 225 C160 226 172 228 178 236 L184 340 L338 340 C334 300 330 262 332 232 C334 205 350 178 362 152 C376 120 372 64 330 22 Z" fill="#f7e4d7" stroke="#b98a6f" stroke-width="1.6"/>
+<g clip-path="url(#fpHead)">
+  <!-- skull base and cranium shading -->
+  <path d="M150 28 C200 6 300 6 342 40 C362 60 368 90 360 116 L300 112 C268 104 236 106 214 112 L150 98 Z" fill="#efe8f6" stroke="#b9a6d6" stroke-width=".8"/>
+  <path d="M146 96 L214 110 C238 104 270 102 300 110 L362 116" fill="none" stroke="#a88b57" stroke-width="2.2"/>
+  <!-- cervical spine -->
+  <g fill="#efe3c9" stroke="#b9a06e" stroke-width=".9">
+    <rect x="262" y="130" width="24" height="20" rx="4"/><rect x="263" y="155" width="24" height="20" rx="4"/><rect x="264" y="180" width="24" height="20" rx="4"/>
+    <rect x="265" y="205" width="24" height="20" rx="4"/><rect x="266" y="230" width="24" height="20" rx="4"/><rect x="267" y="255" width="24" height="20" rx="4"/>
+    <rect x="268" y="280" width="24" height="20" rx="4"/><rect x="269" y="305" width="24" height="20" rx="4"/>
+  </g>
+  <!-- mandible -->
+  <path d="M276 138 C278 160 276 186 270 200 C250 206 190 210 150 214 C134 215 120 212 116 204" fill="none" stroke="#c9b48a" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+  <!-- II nose and paranasal sinuses -->
+  <path d="M150 60 C158 52 170 54 172 64 C173 74 160 80 152 76 Z" fill="#cfe9d9" stroke="#1b7a43" stroke-width="1"/>
+  <rect x="150" y="116" width="44" height="30" rx="10" fill="#cfe9d9" stroke="#1b7a43" stroke-width="1"/>
+  <path d="M118 112 L210 112 L214 152 L114 152 Z" fill="#e8f4ec" stroke="#1b7a43" stroke-width="1.1"/>
+  <path d="M130 124 C160 118 190 120 206 126" fill="none" stroke="#1b7a43" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M126 134 C158 129 192 131 208 137" fill="none" stroke="#1b7a43" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M122 145 C156 141 194 143 210 148" fill="none" stroke="#1b7a43" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- palate, oral cavity and tongue -->
+  <path d="M110 156 L214 156" stroke="#c9b48a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M214 156 C226 160 232 168 230 178" fill="none" stroke="#d98b8b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M122 184 C150 166 196 162 214 176 C226 186 226 204 218 210 C190 214 150 210 124 198 Z" fill="#eaa3a3" stroke="#b5565a" stroke-width="1.1"/>
+  <!-- III pharynx and larynx -->
+  <path d="M214 112 C236 112 246 118 248 130 L252 250" fill="none" stroke="#b8650f" stroke-width="1.6"/>
+  <path d="M214 112 L242 116 C246 124 248 130 248 140 L216 150 Z" fill="#fbe7cf" stroke="#b8650f" stroke-width=".9"/>
+  <path d="M228 176 C230 190 236 206 248 214 L248 140 Z" fill="#fbe7cf" stroke="none"/>
+  <path d="M222 208 C218 198 222 190 228 192 C230 200 228 206 222 208 Z" fill="#f2c27b" stroke="#b8650f" stroke-width="1"/>
+  <path d="M208 214 L230 214 L234 250 L206 250 Z" fill="#fbe0b5" stroke="#b8650f" stroke-width="1.3"/>
+  <path d="M210 230 L232 228" stroke="#b8650f" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M208 222 L230 220" stroke="#b8650f" stroke-width="1" stroke-dasharray="2 2"/>
+  <!-- trachea and oesophagus -->
+  <g fill="#fdf1de" stroke="#b8650f" stroke-width=".9">
+    <rect x="207" y="252" width="26" height="9" rx="3"/><rect x="208" y="264" width="26" height="9" rx="3"/><rect x="209" y="276" width="26" height="9" rx="3"/>
+    <rect x="210" y="288" width="26" height="9" rx="3"/><rect x="211" y="300" width="26" height="9" rx="3"/><rect x="212" y="312" width="26" height="9" rx="3"/><rect x="213" y="324" width="26" height="9" rx="3"/>
+  </g>
+  <path d="M240 252 L254 252 L258 340 L244 340 Z" fill="#f6dccc" stroke="#b98a6f" stroke-width=".9"/>
+  <!-- IV head and neck: thyroid, parotid, vessels, nodes -->
+  <path d="M200 262 C192 266 192 286 202 292 C210 296 216 290 218 282 C220 290 226 296 234 292 C244 286 242 266 234 262 C228 260 222 268 218 272 C214 268 206 260 200 262 Z" fill="#e7b1c4" stroke="#9c3d63" stroke-width="1.1"/>
+  <path d="M282 140 C300 140 306 158 302 176 C298 190 286 196 276 192 C272 176 272 156 282 140 Z" fill="#dfe6f3" fill-opacity=".72" stroke="#13294b" stroke-width="1.1"/>
+  <path d="M300 340 L300 236 C300 226 296 218 288 214 M300 236 C304 226 312 220 316 212" fill="none" stroke="#c62828" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M312 340 L314 230 C315 214 318 200 318 186" fill="none" stroke="#1f6fb2" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+  <g fill="#ffffff" stroke="#13294b" stroke-width="1.1">
+    <ellipse cx="292" cy="250" rx="5" ry="3.6"/><ellipse cx="324" cy="236" rx="5" ry="3.6"/><ellipse cx="325" cy="268" rx="5" ry="3.6"/>
+    <ellipse cx="294" cy="290" rx="5" ry="3.6"/><ellipse cx="326" cy="300" rx="5" ry="3.6"/><ellipse cx="196" cy="226" rx="4.5" ry="3.2"/>
+  </g>
+  <!-- I external ear on the surface -->
+  <path d="M306 104 C324 92 344 100 344 122 C344 140 334 150 330 162 C326 172 314 174 310 166" fill="#f2cdb8" stroke="#a46c4f" stroke-width="1.6"/>
+  <path d="M316 116 C326 110 336 116 334 128 C332 138 324 142 320 150" fill="none" stroke="#a46c4f" stroke-width="1.1"/>
+  <circle cx="318" cy="134" r="4.2" fill="#6b4a3a"/>
+</g>
+<!-- I ear inset: middle and inner ear -->
+<g>
+  <path d="M322 132 L362 74" class="ld"/>
+  <circle cx="384" cy="58" r="44" fill="#ffffff" stroke="#1f6fb2" stroke-width="1.6"/>
+  <path d="M350 52 C350 44 356 40 362 44 C366 48 366 60 360 64 C354 68 350 62 350 52 Z" fill="#e6f0fa" stroke="#1f6fb2" stroke-width="1"/>
+  <path d="M352 50 L366 52 L370 46 L376 50" fill="none" stroke="#b8650f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M376 50 L380 54" stroke="#b8650f" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M398 72 m-11 0 a11 11 0 1 1 11 11 a8 8 0 1 1 -8 -8 a5 5 0 1 1 5 5 a2.5 2.5 0 1 1 -2.5 -2.5" fill="none" stroke="#1f6fb2" stroke-width="2.2" stroke-linecap="round"/>
+  <ellipse cx="398" cy="38" rx="11" ry="7" fill="none" stroke="#1f6fb2" stroke-width="2"/>
+  <ellipse cx="410" cy="48" rx="6" ry="10" fill="none" stroke="#1f6fb2" stroke-width="2"/>
+  <ellipse cx="392" cy="48" rx="7" ry="4" fill="none" stroke="#1f6fb2" stroke-width="2"/>
+  <path d="M384 54 C388 58 390 62 392 64" stroke="#1f6fb2" stroke-width="2.4" fill="none"/>
+  <text x="384" y="96" text-anchor="middle" class="lab" style="font-size:9.5px">middle &amp; inner ear</text>
+</g>
+<!-- labels with Part numerals -->
+<g>
+  <path d="M86 52 L148 64" class="ld"/><text x="12" y="49" class="lab">frontal sinus</text>
+  <path d="M86 92 L150 124" class="ld"/><text x="12" y="89" class="lab">nasal cavity</text><text x="12" y="100" class="lab">&amp; maxillary sinus</text>
+  <path d="M74 189 L126 192" class="ld"/><text x="12" y="186" class="lab">oral cavity</text>
+  <path d="M82 236 L206 232" class="ld"/><text x="12" y="233" class="lab">larynx</text>
+  <path d="M84 276 L196 276" class="ld"/><text x="12" y="273" class="lab">thyroid</text>
+  <path d="M100 314 L210 316" class="ld"/><text x="12" y="311" class="lab">trachea</text>
+  <path d="M58 149 L236 170" class="ld"/><text x="12" y="146" class="lab">pharynx</text>
+  <path d="M300 170 L372 168" class="ld"/><text x="376" y="171" class="lab">parotid</text>
+  <path d="M327 268 L372 262" class="ld"/><text x="376" y="259" class="lab">neck nodes</text><text x="376" y="270" class="lab">&amp; vessels</text>
+</g>
+<g>
+  <circle cx="426" cy="16" r="11" fill="#1f6fb2"/><text x="426" y="20.2" text-anchor="middle" class="num">I</text>
+  <circle cx="52" cy="118" r="11" fill="#1b7a43"/><text x="52" y="122.2" text-anchor="middle" class="num">II</text>
+  <circle cx="52" cy="210" r="11" fill="#b8650f"/><text x="52" y="214.2" text-anchor="middle" class="num">III</text>
+  <circle cx="410" cy="300" r="11" fill="#13294b"/><text x="410" y="304.2" text-anchor="middle" class="num">IV</text>
+</g>
+</svg>
+</div><figcaption><b>Frontispiece.</b> The territory of otorhinolaryngology–head and neck surgery, coloured by Part: I ear and lateral skull base, II nose and paranasal sinuses, III pharynx and larynx, IV head and neck (thyroid, salivary glands, neck nodes and vessels).</figcaption></figure>
+  </section>
+  <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="Search the atlas: topic, term, drug, trial" autocomplete="off" aria-label="Search the atlas"></form>
+  <div id="res"></div>
+  <div id="homebody">
+  <div class="stats" aria-label="Scope of the atlas">
+    <div><b>${nTop}</b><span>topics</span></div><div><b>38</b><span>sections</span></div><div><b>411</b><span>figures</span></div>
+    <div><b>7</b><span>site algorithms</span></div><div><b>24</b><span>operations</span></div><div><b>2,400+</b><span>review questions</span></div>
+  </div>
+  <div class="hd">Contents <small>Parts I–VI · sections · topics</small></div>
+  <div class="toc">${partRows}</div>
+  <div class="hd">Back matter &amp; study resources</div>
+  <div class="res">
+    <a href="#algs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 7l-6 5M12 7l6 5"/><rect x="3" y="12" width="6" height="4" rx="1"/><rect x="15" y="12" width="6" height="4" rx="1"/><path d="M6 16v3M18 16v3"/></svg><span><b>Head &amp; neck site algorithms</b><span class="d">Seven pathways from staging to adjuvant therapy · §25.A1–A7</span></span></a>
+    <a href="#ops"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="6" cy="6" r="2.5"/><path d="M8 7.5 20 17M8 16.5 20 7"/></svg><span><b>Surgical Visual Atlas</b><span class="d">24 operations: indications, steps, structures at risk · §36</span></span></a>
+    <a href="#cls"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9.5h16M4 14.5h16M10 4v16"/></svg><span><b>Classifications &amp; staging compendium</b><span class="d">Every grading and staging table, searchable · §37</span></span></a>
+    <a href="#viva"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .8-1 1.5v.7"/><circle cx="12" cy="16.8" r=".6"/></svg><span><b>High-yield viva review</b><span class="d">Question bank with progress tracking · §38</span></span></a>
+    <a href="#tools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8 7.5h8M8 11.5h2M12 11.5h0M15 11.5h1M8 15.5h2M12 15.5h0M15 15.5h1"/></svg><span><b>Clinical scores &amp; staging aids</b><span class="d">STOP-BANG, Westley, Paradise, oral cavity T, ATA 2025 and more</span></span></a>
+  </div>
+  ${r.length ? `<div class="hd">Continue reading</div>${listLinks(r)}` : ""}
+  <div class="hd">Evidence updated in this edition <small>shown in Guideline Update boxes</small></div>
+  <div class="tw"><table class="ev"><thead><tr><th>Guideline or trial</th><th>Year</th><th>Source</th></tr></thead><tbody>${UPD.map(([t, y, sr, k]) => `<tr><td><a href="#t-${k}">${esc(t)}</a></td><td class="y">${y}</td><td class="y">${esc(sr)}</td></tr>`).join("")}</tbody></table></div>
+  <div class="hd">Reading key</div>
+  <div class="key"><span><i style="background:var(--blue)"></i>Anatomy &amp; investigation</span><span><i style="background:var(--green)"></i>Treatment &amp; surgery</span><span><i style="background:var(--amber)"></i>Pearls &amp; exam points</span><span><i style="background:var(--red)"></i>Red flags &amp; emergencies</span><span><i style="background:var(--violet)"></i>Classification &amp; staging</span><span><i style="background:var(--navy)"></i>Must know &amp; algorithms</span></div>
+  <div class="hd">How to cite</div>
+  <div class="cite"><span class="label">Suggested citation</span>Nassar AA. <i>Comprehensive Otorhinolaryngology &amp; Head and Neck Surgery: The Visual Atlas</i> [web application]. 1st ed. 2026.</div>
+  <p class="disc">Intended for postgraduate education and examination preparation. Recommendations carry their source and year; newer evidence is flagged, never substituted silently. The atlas supports and does not replace clinical judgement or the full text of current guidelines.</p>
+  <footer class="credit"><b>ORL-HNS Visual Atlas</b><br>Created by Ahmed Amin Nassar</footer>
+  </div>`;
+  app.querySelectorAll(".toc a").forEach(a => a.onclick = () => { try{ sessionStorage.setItem("orlatlas.part", a.dataset.g); }catch(e){} });
+  const q = document.getElementById("q"), res = document.getElementById("res"), hb = document.getElementById("homebody");
+  document.getElementById("sf").onsubmit = e => { e.preventDefault(); q.blur(); };
+  q.oninput = () => {
+    const v = q.value.trim();
+    if(v.length < 2){ res.innerHTML = ""; hb.hidden = false; return; }
+    hb.hidden = true;
+    if(!DATA){ res.innerHTML = `<div class="load">Loading the atlas…</div>`; return; }
+    res.innerHTML = searchHTML(v);
+  };
+}
+let IDX = null;
+function buildIndex(){
+  IDX = Object.entries(DATA.topics).map(([k, t]) => {
+    const body = [t.def, ...(t.must||[]), ...(t.aet||[]), ...(t.red||[]), t.exp, t.vf, ...(t.viva||[]).flat(), ...(t.terms||[]), t.upd, t.guide, t.cp, t.sp, t.pit, ...(t.comp||[]), ...(t.fu||[]), ...(t.spot||[]), ...(t.rec||[]).flat(),
+      ...["ddx","inv","cls","rx"].flatMap(f => (t[f]||[]).flat()), ...[1,2,3,4].flatMap(i => t["tx"+i]||[])].filter(Boolean).join(" • ");
+    return {k, t: t.t.toLowerCase(), terms: (t.terms||[]).join(" | ").toLowerCase(), body, lb: body.toLowerCase()};
+  });
+  for(const [k, a] of Object.entries(DATA.algs)) IDX.push({k, t: a.title.toLowerCase(), terms: "", body: (a.sub||"") + " " + JSON.stringify(a.cls||""), lb: ((a.sub||"") + JSON.stringify(a)).toLowerCase()});
+  for(const [k, o] of Object.entries(DATA.ops)) IDX.push({k, t: o.title.toLowerCase(), terms: "", body: (o.sub||""), lb: JSON.stringify(o).toLowerCase()});
+}
+function searchHTML(v){
+  if(!IDX) buildIndex();
+  const words = v.toLowerCase().split(/\s+/).filter(Boolean);
+  const scored = [], hits = {};
+  for(const e of IDX){
+    let s = 0, ok = true;
+    for(const w of words){
+      if(e.t.includes(w)) s += 10; else if(e.terms.includes(w)) s += 6; else if(e.lb.includes(w)) s += 2; else { ok = false; break; }
+    }
+    if(!ok) continue;
+    const i = e.lb.indexOf(words[0]);
+    if(i >= 0 && !e.t.includes(words[0])){ const a = Math.max(0, i - 40); hits[e.k] = (a ? "…" : "") + e.body.slice(a, i + 80).replace(/\*\*/g, "") + "…"; }
+    scored.push([s, e.k]);
+  }
+  scored.sort((a, b) => b[0] - a[0]);
+  const keys = scored.slice(0, 60).map(x => x[1]);
+  return `<div class="region">${scored.length} result${scored.length === 1 ? "" : "s"}</div>` + listLinks(keys, hits);
+}
+function vSections(){
+  setTop("Contents", false);
+  const PARTS = [["I","Ear","ear"],["II","Nose & paranasal sinuses","nose"],["III","Larynx & pharynx","throat"],["IV","Head & neck","hn"],["V","Paediatric otolaryngology","ped"],["VI","General, emergency & perioperative","gen"]];
+  let h = `<h2>Contents</h2>`;
+  for(const [r, t, g] of PARTS){
+    const ss = MINI.secs.filter(s => s.g === g);
+    h += `<div class="hd" id="part-${g}">Part ${r} · ${esc(t)} <small>${ss.reduce((a, s) => a + s.k.length, 0)} topics</small></div><div class="list">${ss.map(s => `<a href="#s-${s.n}"><span class="no">§${s.n}</span><span class="tt">${esc(s.t)}<span class="hit">${s.k.length} topic${s.k.length > 1 ? "s" : ""}</span></span><span class="chev">›</span></a>`).join("")}</div>`;
+  }
+  h += `<div class="hd">Back matter</div><div class="list">
+    <a href="#ops"><span class="no">§36</span><span class="tt">Surgical Visual Atlas</span><span class="chev">›</span></a>
+    <a href="#cls"><span class="no">§37</span><span class="tt">Classifications, Staging &amp; Guideline Compendium</span><span class="chev">›</span></a>
+    <a href="#viva"><span class="no">§38</span><span class="tt">High-Yield Viva Review</span><span class="chev">›</span></a></div>`;
+  app.innerHTML = h;
+  let g = null; try{ g = sessionStorage.getItem("orlatlas.part"); sessionStorage.removeItem("orlatlas.part"); }catch(e){}
+  if(g){ const el = document.getElementById("part-" + g); if(el) setTimeout(() => el.scrollIntoView({block: "start"}), 0); }
+}
+function vSection(n){
+  const s = sectionOf(n); if(!s){ vSections(); return; }
+  setTop("§" + n + " " + s.t, true);
+  let h = `<h2>${esc(s.t)}</h2><div class="meta"><span class="chip" style="background:${GRP[s.g][1]};color:var(--card)">${GRP[s.g][0]}</span><span class="chip">${s.k.length} topics</span></div>`;
+  if(n === 25) h += `<div class="region">Site algorithms</div>` + listLinks(Object.keys(MINI.at));
+  h += `<div class="region">Topics</div>` + listLinks(s.k);
+  if(DATA){
+    const facts = s.k.map(k => [k, DATA.topics[k].exp]).filter(x => x[1]).slice(0, 12);
+    if(facts.length) h += `<div class="region">High-yield at a glance</div>` + box("EXAM PEARLS", "<ul>" + facts.map(([k, e]) => `<li><a href="#t-${k}"><b>${esc(numOf(k))}</b></a> ${md(e)}</li>`).join("") + "</ul>", "pearl");
+  }
+  app.innerHTML = h;
+}
+let tabState = "dx";
+function vTopic(k){
+  if(!needData()) return;
+  const t = DATA.topics[k]; if(!t){ vHome(); return; }
+  recent(k);
+  const s = sectionOf(t.s);
+  setTop(t.n + " " + t.t, true, k);
+  const dx = [
+    t.def ? card("Definition", `<p>${md(t.def)}</p>`, "navy") : "",
+    sketch(k),
+    card(t.aeth || "Aetiology, risk & pathophysiology", ul(t.aet), "blue"),
+    box("MUST KNOW", ul(t.must), "must"),
+    card(t.spoth || "Presentation & examination", ul(t.spot) + (t.exam ? `<h3 style="margin-top:8px">Examination</h3>${ul(t.exam)}` : ""), "blue"),
+    box("RED FLAGS", ul(t.red), "red"),
+    box("DON'T MISS", t.dont ? `<p>${md(t.dont)}</p>` : "", "red"),
+    tree(t.tree) || (t.flow ? card("Algorithm", `<div class="tree">${t.flow.map(x => `<div class="nd k-a">${md(x)}</div>`).join('<div class="arrow">▼</div>')}</div>`, "navy") : ""),
+    card(t.ddxh || "Differential diagnosis", table(t.ddx), "blue"),
+    card(t.invh || "Investigations & interpretation", table(t.inv), "blue"),
+    card(t.clsh || "Classification & criteria", table(t.cls), "violet")
+  ].join("");
+  const surg = (t.sh || t.sst) ? card(t.sh || "Operation", (t.sind ? `<b>Indications</b>${ul(t.sind)}` : "") + (t.scon ? `<b>Contraindications</b>${ul(t.scon)}` : "") + (t.sst ? `<b>Steps</b><div class="ladder" style="margin-top:6px">${t.sst.map((x, i) => `<div class="step"><span class="n">${i+1}</span><div>${md(x)}</div></div>`).join("")}</div>` : "") + (t.srisk ? `<b>Structures at risk</b>${ul(t.srisk)}` : "") + (t.spost ? `<b>Post-op</b>${ul(t.spost)}` : ""), "green") : "";
+  const tx = [
+    ladder(t),
+    card(t.rxh || "Drugs & doses", table(t.rx), "green"),
+    card(t.tabbh || "Comparison", table(t.tabb), "green"),
+    surg,
+    card(t.comph || "Complications", ul(t.comp), "red"),
+    card(t.fuh || "Follow-up & prognosis", ul(t.fu), "green"),
+    t.num ? card("Numbers & cut-offs", `<div class="nums">${t.num.map(x => { const [a, ...b] = x.split("="); return `<div><b>${md(a.trim())}</b><span>${md(b.join("=").trim())}</span></div>`; }).join("")}</div>`, "blue") : "",
+    card("Guideline recommendations & evidence", t.guide ? `<p>${md(t.guide)}</p>` : "", "green"),
+    box("GUIDELINE UPDATE", t.upd ? `<p>${md(t.upd)}</p>` : "", "upd")
+  ].join("");
+  const rc = [
+    box("EXAM PEARL", t.exp ? `<p>${md(t.exp)}</p>` : "", "pearl"),
+    box("CLINICAL PEARL", t.cp ? `<p>${md(t.cp)}</p>` : "", "pearl"),
+    box("SURGICAL PEARL", t.sp ? `<p>${md(t.sp)}</p>` : "", "pearl"),
+    box("COMMON PITFALL", t.pit ? `<p>${md(t.pit)}</p>` : "", "pit"),
+    box("VIVA FAVOURITE", t.vf ? `<p>${md(t.vf)}</p>` : "", "viva"),
+    (t.viva && t.viva.length) || (t.rec && t.rec.length) ? `<div class="region">Viva questions · tap to reveal the answer</div>${qaList([...(t.viva||[]), ...(t.rec||[])])}` : "",
+    t.see && t.see.length ? `<div class="region">See also</div><div class="see">${t.see.map(x => `<a href="#t-${x}">${esc(numOf(x))} ${md(title(x))}</a>`).join("")}</div>` : "",
+    t.refs && t.refs.length ? `<div class="region">References</div><ol class="refs">${t.refs.map(([ti, ci, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(ti)}</a><br><span class="muted small">${esc(ci)}</span></li>`).join("")}</ol>` : ""
+  ].join("");
+  const PN = {ear:"I",nose:"II",throat:"III",hn:"IV",ped:"V",gen:"VI"};
+  app.innerHTML = `<p class="crumb">Part ${s ? PN[s.g] : ""} · <a href="#s-${t.s}">§${t.s}</a> · Topic ${esc(t.n)}</p><h2>${md(t.t)}</h2>
+    <div class="meta"><a class="chip" href="#s-${t.s}" style="text-decoration:none">§${t.s} ${esc(s ? s.t : "")}</a>${t.yr ? `<span class="chip">${esc(t.yr)}</span>` : ""}<span class="chip">${esc(t.nb)}</span></div>
+    <div class="seg" role="tablist"><button type="button" data-v="dx" role="tab">Diagnosis</button><button type="button" data-v="tx" role="tab">Management</button><button type="button" data-v="rc" role="tab">Review</button></div>
+    <div id="pane"></div>`;
+  const panes = {dx, tx, rc};
+  const seg = app.querySelector(".seg");
+  const show = v => { tabState = v; seg.querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.v === v); b.setAttribute("aria-selected", b.dataset.v === v); }); document.getElementById("pane").innerHTML = panes[v] || `<div class="empty">No content in this part.</div>`; };
+  seg.onclick = e => { const b = e.target.closest("button"); if(b){ show(b.dataset.v); window.scrollTo({top: 0}); } };
+  show(panes[tabState] ? tabState : "dx");
+}
+function vAlgs(){
+  setTop("H&N site algorithms", true);
+  app.innerHTML = `<h2>Head &amp; neck site algorithms</h2><p class="muted">One pathway per site: staging, treatment by stage, neck, adjuvant and systemic therapy.</p>` + listLinks(Object.keys(MINI.at));
+}
+function vAlg(k){
+  if(!needData()) return;
+  const a = DATA.algs[k]; if(!a){ vAlgs(); return; }
+  recent(k); setTop(a.n + " " + a.title, true, k);
+  const links = (a.links || "").split(",").map(x => x.trim()).filter(x => MINI.tt[x]);
+  app.innerHTML = `<h2>${md(a.title)}</h2><p class="muted">${md(a.sub || "")}</p>
+    ${tree(a.tree)}
+    ${card(a.clsh || "Staging key", table(a.cls), "violet")}
+    ${card(a.stabh || "Treatment by stage", table(a.stab), "green")}
+    ${card("Neck management", ul(a.nd), "blue")}
+    ${card("Adjuvant therapy", ul(a.adj), "green")}
+    ${card("Systemic & immunotherapy", ul(a.io), "navy")}
+    ${box("RED FLAGS", ul(a.red), "red")}
+    ${box("SURGICAL RECALL", ul(a.srec), "pearl")}
+    ${box("COMMON PITFALL", a.pit ? `<p>${md(a.pit)}</p>` : "", "pit")}
+    ${box("GUIDELINE UPDATE", a.upd ? `<p>${md(a.upd)}</p>` : "", "upd")}
+    ${card("Sources & guidelines", a.guide ? `<p>${md(a.guide)}</p>` : "", "navy")}
+    ${links.length ? `<div class="region">Topic pages</div>${listLinks(links)}` : ""}`;
+}
+function vOps(){
+  setTop("Surgical atlas", true);
+  app.innerHTML = `<h2>Surgical Visual Atlas</h2><p class="muted">Indications, consent, numbered steps, structures at risk and complications for 24 operations.</p>` + listLinks(Object.keys(MINI.ot));
+}
+function vOp(k){
+  if(!needData()) return;
+  const o = DATA.ops[k]; if(!o){ vOps(); return; }
+  recent(k); setTop(o.n + " " + o.title, true, k);
+  const links = (o.links || "").split(",").map(x => x.trim()).filter(x => MINI.tt[x]);
+  app.innerHTML = `<h2>${md(o.title)}</h2><p class="muted">${md(o.sub || "")}</p>
+    ${sketch(k, "Surgical anatomy")}
+    ${card("Indications", ul(o.ind), "green")}
+    ${card("Contraindications", ul(o.con), "red")}
+    ${card("Consent: key risks", ul(o.cons), "navy")}
+    ${o.steps ? card("Operative steps", `<div class="ladder">${o.steps.map((x, i) => { const [a, ...b] = x.split("::"); return `<div class="step"><span class="n">${i+1}</span><div><b>${md(a.trim())}</b>${b.length ? md(b.join("::").trim()) : ""}</div></div>`; }).join("")}</div>`, "green") : ""}
+    ${box("STRUCTURES AT RISK", ul(o.risk), "red")}
+    ${card("Complications", table(o.ctab), "red")}
+    ${box("SURGICAL PEARL", ul(o.sp), "pearl")}
+    ${box("COMMON PITFALL", ul(o.pit), "pit")}
+    ${card("Post-operative care", ul(o.post), "green")}
+    ${o.viva && o.viva.length ? `<div class="region">Surgical recall · tap to reveal</div>${qaList(o.viva)}` : ""}
+    ${card("Sources", o.guide ? `<p>${md(o.guide)}</p>` : "", "navy")}
+    ${links.length ? `<div class="region">Topic pages</div>${listLinks(links)}` : ""}`;
+}
+function vCls(){
+  if(!needData()) return;
+  setTop("Classifications", true);
+  const items = Object.entries(DATA.topics).filter(([k, t]) => t.cls).map(([k, t]) => [k, t]);
+  app.innerHTML = `<h2>Classifications &amp; staging</h2><form class="search" id="cf"><input id="cq" type="search" placeholder="Filter, e.g. Myer-Cotton, Bethesda, Kadish" aria-label="Filter classifications"></form><div id="cl"></div>`;
+  const draw = v => {
+    v = v.toLowerCase();
+    const f = items.filter(([k, t]) => !v || ((t.clsh || "") + " " + t.t + " " + JSON.stringify(t.cls)).toLowerCase().includes(v));
+    document.getElementById("cl").innerHTML = `<p class="muted small">${f.length} tables</p>` + f.slice(0, 80).map(([k, t]) => `<section class="card c-violet"><h3>${md(t.clsh || "Classification")}</h3><p class="small" style="margin:0 0 6px"><a href="#t-${k}">${esc(t.n)} ${md(t.t)}</a></p>${table(t.cls)}</section>`).join("");
+  };
+  document.getElementById("cf").onsubmit = e => e.preventDefault();
+  document.getElementById("cq").oninput = e => draw(e.target.value.trim());
+  draw("");
+}
+function vSaved(){
+  setTop("Saved", false);
+  const fav = store.get("fav", []).filter(k => MINI.tt[k] || MINI.at[k] || MINI.ot[k]);
+  const r = store.get("recent", []).filter(k => MINI.tt[k] || MINI.at[k] || MINI.ot[k]);
+  app.innerHTML = `<h2>Saved topics</h2>${fav.length ? listLinks(fav) : `<div class="empty">Tap ☆ on any topic to keep it here.</div>`}
+    <div class="region">Recently opened</div>${r.length ? listLinks(r) : `<div class="empty">Topics you open appear here.</div>`}
+    <p class="note">Saved topics and viva progress are stored in this browser on this device only.</p>
+    <footer class="credit"><b>ORL-HNS Visual Atlas</b><br>Created by Ahmed Amin Nassar</footer>`;
+}
+
+/* ---------- viva trainer ---------- */
+let POOL = null, vivaGroup = "all", cur = null, shown = false;
+function buildPool(){
+  POOL = [];
+  for(const s of MINI.secs) for(const k of s.k){
+    const t = DATA.topics[k];
+    (t.viva || []).forEach((qa, i) => POOL.push({id: k + ":v" + i, k, g: s.g, q: qa[0], a: qa[1]}));
+    if(t.vf && t.vf.includes("?")){ const i = t.vf.indexOf("?"); POOL.push({id: k + ":f", k, g: s.g, q: t.vf.slice(0, i + 1), a: t.vf.slice(i + 1).trim()}); }
+    (t.rec || []).slice(0, 4).forEach((qa, i) => POOL.push({id: k + ":r" + i, k, g: s.g, q: qa[0], a: qa[1]}));
+  }
+}
+function vViva(){
+  if(!needData()) return;
+  if(!POOL) buildPool();
+  setTop("Viva review", false);
+  const prog = store.get("viva", {});
+  const pool = POOL.filter(c => vivaGroup === "all" || c.g === vivaGroup);
+  const known = pool.filter(c => prog[c.id] === 1).length;
+  const due = pool.filter(c => prog[c.id] !== 1);
+  if(!cur || !pool.includes(cur)){ cur = (due.length ? due : pool)[Math.floor(Math.random() * (due.length || pool.length))]; shown = false; }
+  const pct = pool.length ? Math.round(100 * known / pool.length) : 0;
+  app.innerHTML = `<h2>High-yield viva review</h2>
+    <div class="fld"><label for="vg">Region</label><select id="vg"><option value="all">All regions</option>${GORDER.map(g => `<option value="${g}"${vivaGroup === g ? " selected" : ""}>${GRP[g][0]}</option>`).join("")}</select></div>
+    <p class="small muted">${known} of ${pool.length} cards marked “got it” (${pct}%) · ${due.length} still to learn</p>
+    ${cur ? `<div class="flash"><span class="pill" style="background:var(--navy-t);color:var(--navy)">${esc(numOf(cur.k))} ${esc(title(cur.k))}</span><div class="q">${md(cur.q)}</div>
+      ${shown ? `<div class="a">${md(cur.a)}</div><div class="row"><button class="btn bad" id="again" type="button">Again</button><button class="btn good" id="got" type="button">Got it</button><a class="btn alt" href="#t-${cur.k}">Open topic</a></div>` : `<div class="row"><button class="btn" id="reveal" type="button">Show answer</button><button class="btn alt" id="skip" type="button">Skip</button></div>`}
+    </div>` : `<div class="empty">No cards in this region.</div>`}
+    <div class="row"><button class="btn alt" id="reset" type="button">Reset progress for this region</button></div>
+    <p class="note">Cards come from the atlas viva questions, viva favourites and notebook recall rows.</p>`;
+  document.getElementById("vg").onchange = e => { vivaGroup = e.target.value; cur = null; vViva(); };
+  const nxt = () => { cur = null; vViva(); window.scrollTo({top: 0}); };
+  const on = (id, f) => { const el = document.getElementById(id); if(el) el.onclick = f; };
+  on("reveal", () => { shown = true; vViva(); });
+  on("skip", nxt);
+  on("got", () => { const p = store.get("viva", {}); p[cur.id] = 1; store.set("viva", p); nxt(); });
+  on("again", () => { const p = store.get("viva", {}); p[cur.id] = 0; store.set("viva", p); nxt(); });
+  on("reset", () => { const p = store.get("viva", {}); pool.forEach(c => delete p[c.id]); store.set("viva", p); cur = null; vViva(); });
+}
+
+/* ---------- clinic tools ---------- */
+const TOOLS = {
+  stopbang: {t: "STOP-BANG (OSA risk)", ref: "s6-p7-c3", draw: () => checks([
+      "Snoring loudly", "Tired / sleepy in the daytime", "Observed apnoea", "Pressure: treated hypertension",
+      "BMI > 35 kg/m²", "Age > 50 years", "Neck circumference > 40 cm", "Male sex"], n => n <= 2 ? ["Low risk", "sev-ok", "0–2 points"] : n <= 4 ? ["Intermediate risk", "sev-mid", "3–4 points"] : ["High risk of moderate–severe OSA", "sev-hi", "5–8 points: consider sleep study before elective surgery"])},
+  westley: {t: "Westley croup score", ref: "s6-p4-c8", draw: () => selects([
+      ["Stridor", [["None", 0], ["With agitation", 1], ["At rest", 2]]],
+      ["Retractions", [["None", 0], ["Mild", 1], ["Moderate", 2], ["Severe", 3]]],
+      ["Air entry", [["Normal", 0], ["Decreased", 1], ["Markedly decreased", 2]]],
+      ["Cyanosis", [["None", 0], ["With agitation", 4], ["At rest", 5]]],
+      ["Level of consciousness", [["Normal", 0], ["Disoriented", 5]]]], n => n <= 2 ? ["Mild croup", "sev-ok", "≤ 2: oral dexamethasone"] : n <= 7 ? ["Moderate croup", "sev-mid", "3–7: dexamethasone ± nebulised adrenaline"] : n <= 11 ? ["Severe croup", "sev-hi", "8–11: nebulised adrenaline, steroids, close observation"] : ["Impending respiratory failure", "sev-hi", "≥ 12: secure the airway"])},
+  paradise: {t: "Paradise criteria (tonsillectomy)", ref: "s5-p1-c1", draw: drawParadise},
+  oralT: {t: "Oral cavity T category (TNM 9 = AJCC 8)", ref: "s4-p1-c7", draw: drawOralT},
+  ata: {t: "Thyroid cancer extent (ATA 2025)", ref: "s4-p8-c3", draw: drawATA},
+  myer: {t: "Myer-Cotton subglottic stenosis grade", ref: "s3-p8-c1", draw: () => numberTool("Lumen obstruction (%)", 0, 100, 60, v => v <= 50 ? ["Grade I", "sev-ok", "0–50%"] : v <= 70 ? ["Grade II", "sev-mid", "51–70%"] : v < 100 ? ["Grade III", "sev-hi", "71–99%"] : ["Grade IV", "sev-hi", "No detectable lumen"])},
+  ahi: {t: "Paediatric OSA severity (obstructive AHI)", ref: "s6-p3-c2", draw: () => numberTool("Obstructive AHI (events/h)", 0, 100, 6, v => v < 1 ? ["Normal", "sev-ok", "< 1"] : v < 5 ? ["Mild OSA", "sev-ok", "1–5"] : v < 10 ? ["Moderate OSA", "sev-mid", "5–10"] : ["Severe OSA", "sev-hi", "≥ 10: admit after adenotonsillectomy"])},
+  curacao: {t: "Curaçao criteria (HHT)", ref: "s6-p7-c7", draw: () => checks([
+      "Spontaneous, recurrent epistaxis", "Multiple telangiectasia at typical sites (lips, mouth, fingers, nose)",
+      "Visceral AVM (lung, brain, liver, spine, GI)", "First-degree relative with HHT"], n => n >= 3 ? ["Definite HHT", "sev-hi", "3–4 criteria"] : n === 2 ? ["Possible / suspected HHT", "sev-mid", "2 criteria: genetic testing"] : ["Unlikely HHT", "sev-ok", "0–1 criteria"])},
+  tdi: {t: "Sniffin' Sticks TDI score", ref: "s2-p6-c3", draw: drawTDI}
+};
+function vTools(){
+  setTop("Clinical scores", false);
+  app.innerHTML = `<h2>Clinical scores &amp; staging aids</h2><p class="muted">Scores and staging helpers taken from the atlas tables. Each links to its topic page.</p>` +
+    `<div class="list">${Object.entries(TOOLS).map(([k, x]) => `<a href="#c-${k}"><span class="tt">${esc(x.t)}<span class="hit">from topic ${esc(numOf(x.ref))}</span></span><span class="chev">›</span></a>`).join("")}</div>
+    <p class="note">For teaching and quick reference. They support, and do not replace, clinical judgement.</p>`;
+}
+function vTool(k){
+  const x = TOOLS[k]; if(!x){ vTools(); return; }
+  setTop(x.t, true);
+  app.innerHTML = `<h2>${esc(x.t)}</h2><div id="tool"></div><p class="note">Source: <a href="#t-${x.ref}">${esc(numOf(x.ref))} ${esc(title(x.ref))}</a>. Educational aid; confirm against the full guideline.</p>`;
+  x.draw();
+}
+const res = (r, extra) => `<div class="result ${r[1]}"><b class="big">${esc(r[0])}</b><span>${esc(r[2])}</span>${extra ? `<div class="small" style="margin-top:6px">${extra}</div>` : ""}</div>`;
+function checks(items, fn){
+  const el = document.getElementById("tool");
+  el.innerHTML = `<div id="out"></div>` + items.map((t, i) => `<label class="chk" for="ck${i}"><input type="checkbox" id="ck${i}"><span>${esc(t)}</span></label>`).join("");
+  const upd = () => { const n = items.filter((_, i) => document.getElementById("ck" + i).checked).length; document.getElementById("out").innerHTML = res(fn(n), `Score <b>${n}</b> / ${items.length}`); };
+  el.onchange = upd; upd();
+}
+function selects(items, fn){
+  const el = document.getElementById("tool");
+  el.innerHTML = `<div id="out"></div>` + items.map(([lab, opts], i) => `<div class="fld"><label for="sl${i}">${esc(lab)}</label><select id="sl${i}">${opts.map(([t, v]) => `<option value="${v}">${esc(t)} (${v})</option>`).join("")}</select></div>`).join("");
+  const upd = () => { const n = items.reduce((s, _, i) => s + Number(document.getElementById("sl" + i).value), 0); document.getElementById("out").innerHTML = res(fn(n), `Total <b>${n}</b>`); };
+  el.onchange = upd; upd();
+}
+function numberTool(lab, min, max, val, fn){
+  const el = document.getElementById("tool");
+  el.innerHTML = `<div class="fld"><label for="nv">${esc(lab)}</label><input id="nv" type="number" inputmode="decimal" min="${min}" max="${max}" value="${val}"></div><div id="out"></div>`;
+  const upd = () => { const v = Number(document.getElementById("nv").value); document.getElementById("out").innerHTML = isNaN(v) ? "" : res(fn(v)); };
+  el.oninput = upd; upd();
+}
+function drawParadise(){
+  const el = document.getElementById("tool");
+  el.innerHTML = `<div class="fld"><label for="p1">Episodes in the past 12 months</label><input id="p1" type="number" inputmode="numeric" min="0" value="5"></div>
+    <div class="fld"><label for="p2">Fewest episodes in either of the past 2 years</label><input id="p2" type="number" inputmode="numeric" min="0" value="4"></div>
+    <div class="fld"><label for="p3">Fewest episodes in any of the past 3 years</label><input id="p3" type="number" inputmode="numeric" min="0" value="3"></div>
+    <label class="chk" for="pd"><input type="checkbox" id="pd" checked><span>Each episode documented (fever > 38.3 °C, cervical adenopathy, tonsillar exudate or positive GAS test)</span></label>
+    <label class="chk" for="pm"><input type="checkbox" id="pm"><span>Modifying factors present (PFAPA, multiple antibiotic allergy / intolerance, history of peritonsillar abscess)</span></label><div id="out"></div>`;
+  const upd = () => {
+    const v = id => Number(document.getElementById(id).value) || 0, doc = document.getElementById("pd").checked, mod = document.getElementById("pm").checked;
+    const met = v("p1") >= 7 || v("p2") >= 5 || v("p3") >= 3;
+    let r;
+    if(met && doc) r = ["Meets Paradise criteria", "sev-hi", "Tonsillectomy is an option (shared decision)"];
+    else if(met) r = ["Frequency met, documentation missing", "sev-mid", "Document episodes before offering surgery"];
+    else if(mod) r = ["Below criteria, modifiers present", "sev-mid", "Consider tonsillectomy case by case"];
+    else r = ["Below criteria", "sev-ok", "Watchful waiting (strong recommendation)"];
+    document.getElementById("out").innerHTML = res(r, "Thresholds: ≥ 7 in 1 year, ≥ 5 per year for 2 years, or ≥ 3 per year for 3 years.");
+  };
+  el.oninput = upd; el.onchange = upd; upd();
+}
+function drawOralT(){
+  const el = document.getElementById("tool");
+  el.innerHTML = `<div class="fld"><label for="os">Greatest dimension (cm)</label><input id="os" type="number" inputmode="decimal" step="0.1" min="0" value="2.5"></div>
+    <div class="fld"><label for="od">Depth of invasion (mm)</label><input id="od" type="number" inputmode="decimal" step="0.5" min="0" value="6"></div>
+    <label class="chk" for="o4a"><input type="checkbox" id="o4a"><span>Invades cortical bone of mandible / maxilla, maxillary sinus or facial skin (T4a)</span></label>
+    <label class="chk" for="o4b"><input type="checkbox" id="o4b"><span>Masticator space, pterygoid plates, skull base or encases ICA (T4b)</span></label>
+    <div id="out"></div>`;
+  const upd = () => {
+    const s = Number(document.getElementById("os").value), d = Number(document.getElementById("od").value);
+    const a = document.getElementById("o4a").checked, b = document.getElementById("o4b").checked;
+    let r;
+    if(b) r = ["T4b", "sev-hi", "Very advanced local disease"];
+    else if(a || (s > 4 && d > 10)) r = ["T4a", "sev-hi", a ? "Adjacent structure invasion" : "> 4 cm and DOI > 10 mm"];
+    else if(s > 4 || d > 10) r = ["T3", "sev-mid", "> 4 cm or DOI > 10 mm"];
+    else if(s <= 2 && d <= 5) r = ["T1", "sev-ok", "≤ 2 cm and DOI ≤ 5 mm"];
+    else r = ["T2", "sev-mid", "≤ 2 cm with DOI 5–10 mm, or 2–4 cm with DOI ≤ 10 mm"];
+    document.getElementById("out").innerHTML = res(r, "Superficial erosion of bone or tooth socket by a gingival primary does not make it T4a.");
+  };
+  el.oninput = upd; el.onchange = upd; upd();
+}
+function drawATA(){
+  const el = document.getElementById("tool");
+  el.innerHTML = `<div class="fld"><label for="ts">Largest tumour (cm)</label><input id="ts" type="number" inputmode="decimal" step="0.1" min="0" value="1.8"></div>
+    <label class="chk" for="te"><input type="checkbox" id="te"><span>Gross extrathyroidal extension</span></label>
+    <label class="chk" for="tn"><input type="checkbox" id="tn"><span>Clinically involved nodes (cN1)</span></label>
+    <label class="chk" for="tm"><input type="checkbox" id="tm"><span>Distant metastases (M1)</span></label><div id="out"></div>`;
+  const upd = () => {
+    const s = Number(document.getElementById("ts").value), e = document.getElementById("te").checked, n = document.getElementById("tn").checked, m = document.getElementById("tm").checked;
+    let r;
+    if(e || n || m || s > 4) r = ["Total thyroidectomy", "sev-hi", (n ? "plus therapeutic compartment neck dissection" : "> 4 cm, gross ETE, cN1 or M1")];
+    else if(s > 2) r = ["Lobectomy or total thyroidectomy", "sev-mid", "2–4 cm, low risk: shared decision"];
+    else r = ["Lobectomy", "sev-ok", s <= 1 ? "≤ 1 cm: active surveillance or RFA are also options" : "≤ 2 cm, cN0, no ETE"];
+    document.getElementById("out").innerHTML = res(r, "Completion thyroidectomy only for specific pathology indications. Surgeon volume ≥ 25 per year.");
+  };
+  el.oninput = upd; el.onchange = upd; upd();
+}
+function drawTDI(){
+  const el = document.getElementById("tool");
+  el.innerHTML = `<div class="fld"><label for="tt">Threshold (T, 1–16)</label><input id="tt" type="number" inputmode="decimal" step="0.25" min="1" max="16" value="6"></div>
+    <div class="fld"><label for="td">Discrimination (D, 0–16)</label><input id="td" type="number" inputmode="numeric" min="0" max="16" value="10"></div>
+    <div class="fld"><label for="ti">Identification (I, 0–16)</label><input id="ti" type="number" inputmode="numeric" min="0" max="16" value="11"></div><div id="out"></div>`;
+  const upd = () => {
+    const v = ["tt","td","ti"].reduce((s, id) => s + (Number(document.getElementById(id).value) || 0), 0);
+    const r = v <= 16 ? ["Anosmia", "sev-hi", "TDI ≤ 16"] : v < 30.75 ? ["Hyposmia", "sev-mid", "TDI 16.25–30.5"] : ["Normosmia", "sev-ok", "TDI ≥ 30.75"];
+    document.getElementById("out").innerHTML = res(r, `TDI = <b>${v.toFixed(2)}</b>. A change of 5.5 points is clinically meaningful. Compare with age norms.`);
+  };
+  el.oninput = upd; upd();
+}
+
+/* ---------- router ---------- */
+function route(){
+  const h = (location.hash || "#home").slice(1);
+  document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", h === a.dataset.t || (a.dataset.t === "sections" && /^(s-|t-|a-|o-|algs|ops|cls)/.test(h)) || (a.dataset.t === "tools" && h.startsWith("c-"))));
+  if(!h.startsWith("t-")) tabState = "dx";
+  if(h.startsWith("t-")) vTopic(h.slice(2));
+  else if(h.startsWith("s-")) vSection(Number(h.slice(2)));
+  else if(h.startsWith("a-")) vAlg(h.slice(2));
+  else if(h.startsWith("o-")) vOp(h.slice(2));
+  else if(h.startsWith("c-")) vTool(h.slice(2));
+  else ({sections: vSections, algs: vAlgs, ops: vOps, viva: vViva, tools: vTools, saved: vSaved, cls: vCls}[h] || vHome)();
+  window.scrollTo({top: 0});
+}
+window.addEventListener("hashchange", route);
+route();
+fetch("atlas.json").then(r => { if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(d => { DATA = d; const h = (location.hash || "#home").slice(1); if(/^(t-|a-|o-|viva|cls|s-)/.test(h)) route(); else { const q = document.getElementById("q"); if(q && q.value.trim().length > 1) q.oninput(); } })
+  .catch(e => { dataErr = e.message || "network error"; route(); })
+  .then(() => fetch("sketches.json")).then(r => r && r.ok ? r.json() : null)
+  .then(d => { if(d){ SK = d; const h = (location.hash || "").slice(1); if(/^(t-|o-)/.test(h)){ const y = window.scrollY; route(); window.scrollTo({top: y}); } } }).catch(() => {});
+</script>
+<script>
+/* Visual recall: how this book is read (topic = topic; its three panes are the parts) */
+window.RECALL_ADAPTER = {
+  book: "atlas", name: "ORL-HNS Visual Atlas", accent: "#155f5b", display: "var(--display)", wrap: "",
+  main: () => document.getElementById("app"),
+  current() { const h = decodeURIComponent(location.hash.slice(1)); return h.startsWith("t-") && DATA && DATA.topics[h.slice(2)] ? h.slice(2) : null; },
+  ready(k) { const h = document.querySelector("#app > h2"), t = DATA && DATA.topics[k]; return !!t && !!h && !!document.getElementById("pane") && !!document.querySelector("#app .seg") && h.textContent.trim() === t.t.replace(/\*\*?([^*]+)\*\*?/g, "$1").trim(); },
+  nav: k => "#t-" + k,
+  info() { const k = this.current(); if (!k) return {}; const t = DATA.topics[k], s = sectionOf(t.s); return { title: t.t.replace(/\*+/g, ""), eyebrow: `§${t.s} ${s ? s.t : ""} · Topic ${t.n}` }; },
+  async parts() {
+    const seg = document.querySelector("#app .seg");
+    if (!seg) return [{ title: "", els: [document.getElementById("pane")] }];
+    const btns = [...seg.querySelectorAll("button")], on = btns.find(b => b.classList.contains("on")) || btns[0], y = scrollY, out = [];
+    for (const b of btns) {
+      b.click();
+      const p = document.getElementById("pane"), c = p.cloneNode(true); c.removeAttribute("id");
+      if (!c.querySelector(".empty")) out.push({ title: sp(b.textContent), els: [c] });
+    }
+    on.click(); scrollTo(0, y);
+    return out;
+    function sp(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+  },
+  list() {
+    if (!DATA) return [];
+    const out = [];
+    for (const s of DATA.secs) for (const k of s.k) { const t = DATA.topics[k]; if (t) out.push({ id: k, t: t.t.replace(/\*+/g, ""), n: t.n, sec: "s" + s.n, secT: `§${s.n} ${s.t}` }); }
+    return out;
+  },
+  mount() { const m = document.querySelector("#app > .meta"); return m ? { top: m, bottom: null } : null; },
+  home: () => document.querySelector("#homebody .stats"),
+  cfg: {
+    head: "h3", key: "b, strong, mark", label: ".lab", skip: ".refs, .see, .region, .rq-btn, .rq-end", nowalk: ".tree, .ladder",
+    must: [[".box.b-red", "flag"], [".box.b-pit", "flag"], [".box.b-must", "pearl"], [".box.b-pearl", "pearl"], [".box.b-upd", "pearl"], [".box.b-viva", "exam"], [".tree", "flow"], [".ladder", "flow"], [".box", "label"]],
+    cards: [{ sel: ".qa", q: "button", a: ".ans", kind: "Viva", qdrop: ".hint" }, { sel: ".nums > div", q: "b", a: "span", kind: "Number" }],
+    figBox: ".skw", figHolder: "section.card"
+  }
+};
+</script>
+<script src="../lib.js" data-book="atlas"></script>
+</body>
+</html>

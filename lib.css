@@ -1,0 +1,42 @@
+/* Shared Library layer for the three books: Library button, book switcher, NA <-> Atlas cross-links.
+   Colours come from each book's own variables (--card, --ink, --muted, --line) so it follows their light and dark themes. */
+.libbtn{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;margin:0;padding:0;border:0;border-radius:10px;
+  background:rgba(255,255,255,.13);color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.libbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.libbtn:active{background:rgba(255,255,255,.24)}
+.libbtn:focus-visible,.libsheet a:focus-visible,.libsheet button:focus-visible,.libx:focus-visible{outline:2px solid #d8b46a;outline-offset:2px}
+
+.libsheet{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-start;justify-content:center;
+  padding:calc(env(safe-area-inset-top) + 58px) 12px 12px}
+.libsheet[hidden]{display:none}
+.libsheet-scrim{position:absolute;inset:0;background:rgba(10,12,18,.48);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.libsheet-card{position:relative;width:100%;max-width:440px;background:var(--card,#fff);color:var(--ink,#1b1e24);
+  border:1px solid var(--line,#dde2ec);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:8px 8px 10px;
+  font-family:"Atkinson Hyperlegible",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;animation:libin .16s ease-out}
+@keyframes libin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.libsheet-card{animation:none}}
+.libsheet-hd{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 8px 10px}
+.libsheet-hd b{font:600 20px/1.2 "EB Garamond",Garamond,Georgia,serif}
+.libsheet-x{width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:var(--muted,#596277);font-size:26px;line-height:1;cursor:pointer}
+.libsheet a{display:flex;align-items:center;gap:12px;min-height:58px;padding:9px 10px;border-radius:12px;text-decoration:none;color:inherit}
+.libsheet-list{display:grid;gap:2px}
+.libsheet a:active{background:var(--line,#eee)}
+.libsheet a.here{background:color-mix(in srgb,var(--bc) 9%,transparent)}
+.libsheet-sp{flex:none;width:26px;height:40px;border-radius:4px;background:var(--bc);position:relative;box-shadow:inset -5px 0 6px rgba(0,0,0,.25)}
+.libsheet-sp::before,.libsheet-sp::after{content:"";position:absolute;left:0;right:0;height:2px;background:#d8b46a}
+.libsheet-sp::before{top:7px}.libsheet-sp::after{bottom:7px}
+.libsheet-ic{flex:none;width:26px;height:40px;display:grid;place-items:center;color:var(--ink,#222)}
+.libsheet-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.libsheet-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.libsheet-tx b{font-size:16px;line-height:1.25}
+.libsheet-tx small{font-size:13.5px;line-height:1.3;color:var(--muted,#596277);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.libsheet-go{flex:none;color:var(--muted,#596277);font-size:22px}
+
+.libx{display:flex;align-items:center;gap:12px;margin:8px 0 14px;padding:11px 12px;border-radius:12px;text-decoration:none;
+  color:var(--ink,#1b1e24);background:var(--card,#fff);border:1px solid var(--line,#dde2ec)}
+.libx:active{filter:brightness(.97)}
+.libx .libsheet-sp{width:20px;height:34px}
+.libx span.t{flex:1;min-width:0;display:flex;flex-direction:column;font-family:"Atkinson Hyperlegible",-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.libx span.t b{font-size:15px;line-height:1.3}
+.libx span.t small{font-size:13px;line-height:1.3;color:var(--muted,#596277)}
+.libx .libsheet-go{font-size:20px}
