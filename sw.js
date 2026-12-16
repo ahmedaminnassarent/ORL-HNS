@@ -18,6 +18,7 @@ self.addEventListener("fetch", function (e) {
     return;
   }
   if (u.origin !== location.origin) return;
+  if (u.pathname.indexOf("/basic-sciences/") >= 0) return;   /* the Basic Sciences app keeps its own copy */
   if (u.search.indexOf("offv=") >= 0) return;            /* the page downloading a fresh file: straight to the network */
   var scope = self.registration.scope;
   if (u.href.indexOf(scope) !== 0) return;
