@@ -1,0 +1,29 @@
+{
+ "name": "ORL-HNS Library",
+ "short_name": "ORL-HNS Library",
+ "description": "SB Notebook, North America Synopsis Notebook, ORL-HNS Visual Atlas, ENT Clinical Notebook and North America Comprehensive Notebook in one app. Created by Ahmed Amin Nassar.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#141922",
+ "theme_color": "#141922",
+ "icons": [
+  {
+   "src": "icons/library-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/library-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/library-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ],
+ "id": "./"
+}
