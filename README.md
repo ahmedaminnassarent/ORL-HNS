@@ -2,8 +2,9 @@
 
 Created by Ahmed Amin Nassar, Otorhinolaryngology – Head and Neck Surgery, Kasr Al-Ainy Faculty of Medicine, Cairo University.
 
-Six books in one standalone web app with one search: SB Notebook, North America Synopsis Notebook,
-ORL-HNS Visual Atlas, ENT Clinical Notebook, North America Comprehensive Notebook and Imaging Tips & Tricks.
+Seven books in one standalone web app with one search: SB Notebook, North America Synopsis Notebook,
+ORL-HNS Visual Atlas, ENT Clinical Notebook, North America Comprehensive Notebook, Imaging Tips & Tricks
+and the Operative Notebooks.
 
 **Open it:** https://ahmedaminnassarent.github.io/ORL-HNS/
 
@@ -11,7 +12,7 @@ ORL-HNS Visual Atlas, ENT Clinical Notebook, North America Comprehensive Noteboo
 1. Open the address above in Safari while online.
 2. Tap Share, then Add to Home Screen.
 3. Open the app from the new Home Screen icon and leave it open until it says "Ready offline".
-   It saves all 466 files (86 MB) on the phone. After that it works with no internet.
+   It saves all 475 files (106 MB) on the phone. After that it works with no internet.
 
 ## Publishing
 GitHub Pages serves this repository: Settings > Pages > Branch `main`, folder `/ (root)`.
