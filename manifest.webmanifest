@@ -1,7 +1,7 @@
 {
  "name": "ORL-HNS Library",
  "short_name": "ORL-HNS Library",
- "description": "SB Notebook, North America Synopsis Notebook, ORL-HNS Visual Atlas, ENT Clinical Notebook and North America Comprehensive Notebook in one app. Created by Ahmed Amin Nassar.",
+ "description": "SB Notebook, North America Synopsis Notebook, ORL-HNS Visual Atlas, ENT Clinical Notebook, North America Comprehensive Notebook and Imaging Tips & Tricks in one app. Created by Ahmed Amin Nassar.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

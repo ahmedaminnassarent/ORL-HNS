@@ -1,6 +1,6 @@
 /* ORL-HNS Library: offline copy. Answers every request of this app from the copy saved on the device,
    and goes to the network only for what is not saved yet. The page keeps the copy complete (offline.json). */
-var CACHE = "orllib-offline", FONTS = "orllib-fonts", OLD = ["orl-atlas-v1","orllib-v1","orllib-v2","orllib-v3","orllib-v4"];
+var CACHE = "orllib-offline", FONTS = "orllib-fonts", OLD = ["orl-atlas-v1","orllib-v1","orllib-v2","orllib-v3","orllib-v4","orllib-v5"];
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(Promise.all(OLD.map(function (k) { return caches.delete(k); })).then(function () { return self.clients.claim(); }));

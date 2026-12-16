@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Imaging Tips &amp; Tricks</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ORL-HNS Library">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<meta name="author" content="Ahmed Amin Nassar">
+<link rel="manifest" href="../library.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/library-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/library-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain and quick; a radiology teaching file read on the ward.
+   IDEA: the title page of an illustrated notebook, its eleven sections laid out like volumes.
+   COLOUR and TYPE: white paper, black ink, one graphite accent shared with this book's spine in the Library;
+   each section keeps the colour of its chip in the notebook; Literata for titles.
+   LAYOUT: thin top bar and tab bar; one reading column: pictures two to a row (tap to magnify), tables, sticky notes. */
+:root{
+  --paper:#ffffff; --ink:#12151c; --muted:#5c6370; --line:#e3e1dc; --soft:#f4f2ee; --desk:#ecebe6;
+  --acc:#3f4a57; --mark:rgba(255,214,0,.42); --dim:1;
+  --hr:#b3122a; --hp:#6a2a93; --hb:#2b57a8; --tr:#c02026; --tg:#1e7a3d; --to:#b85c00; --my:rgba(255,222,60,.55); --mg:rgba(120,210,120,.38); --mp:rgba(255,150,190,.38); --mb:rgba(140,190,255,.38); --defbg:rgba(192,32,38,.05);
+  --serif:"Literata", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sat:env(safe-area-inset-top); --sab:env(safe-area-inset-bottom); --sal:env(safe-area-inset-left); --sar:env(safe-area-inset-right);
+  --card:var(--paper); color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --paper:#111318; --ink:#e9e7e2; --muted:#a3a7b0; --line:#2a2e36; --soft:#1a1d23; --desk:#0a0b0e; --acc:#b9c3cf; --mark:rgba(255,214,0,.30); --dim:.9; --hr:#f08a95; --hp:#cfa6ea; --hb:#8fb4f0; --tr:#f07a80; --tg:#7fd49a; --to:#f0a860; --my:rgba(255,214,0,.30); --mg:rgba(120,210,120,.25); --mp:rgba(255,150,190,.25); --mb:rgba(140,190,255,.25); --defbg:rgba(240,120,130,.08); color-scheme:dark}}
+:root[data-theme=dark]{--paper:#111318; --ink:#e9e7e2; --muted:#a3a7b0; --line:#2a2e36; --soft:#1a1d23; --desk:#0a0b0e; --acc:#b9c3cf; --mark:rgba(255,214,0,.30); --dim:.9; --hr:#f08a95; --hp:#cfa6ea; --hb:#8fb4f0; --tr:#f07a80; --tg:#7fd49a; --to:#f0a860; --my:rgba(255,214,0,.30); --mg:rgba(120,210,120,.25); --mp:rgba(255,150,190,.25); --mb:rgba(140,190,255,.25); --defbg:rgba(240,120,130,.08); color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.55 var(--serif);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:4px;background:var(--paper);
+  padding:calc(var(--sat) + 4px) calc(var(--sar) + 6px) 4px calc(var(--sal) + 6px);border-bottom:1px solid var(--line);min-height:calc(var(--sat) + 52px)}
+.top .libbtn{background:var(--soft);color:var(--ink);margin-right:2px}
+.top h1{flex:1;margin:0 6px;font:600 17px/1.2 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;cursor:pointer;color:var(--ink)}
+.ib:active{background:var(--soft)}
+.ib svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ib[hidden]{display:none}
+.ib.on svg{fill:#c58a00;stroke:#c58a00}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:var(--paper);border-top:1px solid var(--line);
+  padding:4px calc(var(--sar) + 4px) calc(var(--sab) + 4px) calc(var(--sal) + 4px)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 4px;font-size:11.5px;color:var(--muted);min-height:50px}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current=page]{color:var(--ink);font-weight:600}
+.tabs a[aria-current=page] svg{stroke-width:2.1}
+main{padding-bottom:calc(var(--sab) + 84px);min-height:70vh}
+.col{max-width:720px;margin:0 auto;padding:0 calc(var(--sar) + 18px) 0 calc(var(--sal) + 18px)}
+
+/* title page */
+.tp{padding:24px 0 6px}
+.tpf{border:1.5px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;margin:8px 4px 0;padding:24px 18px 22px;text-align:center}
+.ser{margin:0;font-style:italic;color:var(--muted);font-size:15.5px}
+.tpf h2{margin:8px 0 0;font:600 clamp(34px,10vw,50px)/1.04 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.sub{margin:10px 0 0;font-size:16.5px}
+.front{display:block;width:100%;max-width:400px;margin:16px auto 4px;aspect-ratio:2.63/1;object-fit:contain;filter:brightness(var(--dim));background:#fff;border-radius:2px}
+.orn{display:block;width:120px;height:14px;margin:12px auto 10px;color:var(--ink)}
+.au{margin:0;font:600 19px/1.3 var(--serif)}
+.aff{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.45}
+.vols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0 0}
+.vol{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline;padding:12px 12px 11px;border:1px solid var(--line);min-height:84px}
+.vol:active{background:var(--soft)}
+.vol i{font:italic 600 26px/1 var(--serif);color:var(--acc);grid-row:span 2}
+.vol b{font:600 16px/1.25 var(--serif)}
+.vol small{grid-column:2;font-size:13px;color:var(--muted)}
+h2.sec{font:600 23px/1.2 var(--serif);margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.sbx{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:3px 6px 3px 12px;background:var(--paper)}
+.sbx:focus-within{border-color:var(--ink)}
+.sbx svg{width:21px;height:21px;flex:none;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round}
+.sbx input{flex:1;border:0;outline:0;background:transparent;font-size:17px;padding:10px 0;-webkit-appearance:none;appearance:none}
+.sbx input::-webkit-search-cancel-button{display:none}
+.find{margin-top:24px}
+.find p{margin:8px 2px 0;font-size:14px;color:var(--muted)}
+
+/* lists */
+.rows{list-style:none;margin:0;padding:0}
+.rows li+li{border-top:1px solid var(--line)}
+.rows a{display:flex;align-items:baseline;gap:12px;padding:11px 2px;min-height:48px}
+.rows a:active{background:var(--soft)}
+.rn{flex:none;min-width:2.2em;font-variant-numeric:tabular-nums;color:var(--acc);font-weight:600;font-size:15px}
+.rt{flex:1}
+.rt small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35;margin-top:1px}
+.rp{flex:none;color:var(--muted);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vh{margin:20px 0 0}
+.vh .k{margin:0;font-style:italic;color:var(--acc);font-size:15px}
+.vh h2{margin:2px 0 0;font:600 clamp(26px,7vw,34px)/1.12 var(--serif);text-wrap:balance}
+.vh .meta{margin:8px 0 0;color:var(--muted);font-size:14.5px}
+.part{margin:28px 0 0}
+.part>header{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.part .pn{font-style:italic;color:var(--acc);font-size:15px}
+.part h3{margin:0;font:600 22px/1.2 var(--serif)}
+.part h3 a{border-bottom:0}
+.more{display:inline-block;margin:8px 2px 0;font-size:15px;color:var(--acc);border-bottom:1px solid currentColor}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;margin:12px 0 0}
+.seg a{padding:7px 14px;border-radius:8px;font-size:15px;min-height:38px}
+.seg a[aria-current=page]{background:var(--ink);color:var(--paper)}
+.az{position:sticky;top:calc(var(--sat) + 52px);background:var(--paper);margin:18px 0 0;padding:6px 2px;font:600 20px var(--serif);border-bottom:1px solid var(--line);z-index:2}
+.empty{color:var(--muted);padding:18px 2px}
+.note{color:var(--muted);font-size:14.5px;margin:10px 2px 0}
+
+/* sheet */
+.shh{padding:14px 0 12px}
+.crumb{display:inline-block;color:var(--acc);font-style:italic;font-size:14.5px;line-height:1.35}
+.shh h2{margin:6px 0 0;font:600 clamp(24px,6.6vw,32px)/1.15 var(--serif);text-wrap:balance}
+.shh h2 .num{color:var(--acc);margin-right:.35em;font-variant-numeric:tabular-nums}
+.acts{display:flex;align-items:center;gap:10px;margin:10px 0 0;flex-wrap:wrap}
+.acts span{color:var(--muted);font-size:14px;flex:1}
+.btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:7px 13px;border:1px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer;font-size:14.5px}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.btn.on svg{fill:#c58a00;stroke:#c58a00}
+.desk{background:var(--desk);padding:10px 0 4px}
+.pg{position:relative;max-width:900px;margin:0 auto 6px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);scroll-margin-top:calc(var(--sat) + 60px)}
+.pg img{display:block;width:100%;height:auto;filter:brightness(var(--dim));cursor:zoom-in}
+.hs{position:absolute;border-radius:3px}
+.hs:active,.hs:focus-visible{background:rgba(85,48,107,.18);outline:none}
+.pgl{max-width:900px;margin:0 auto 12px;padding:0 calc(var(--sar) + 12px) 0 calc(var(--sal) + 12px);display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.tip{max-width:900px;margin:0 auto 10px;padding:0 14px;font-size:13px;color:var(--muted);text-align:center}
+.pn2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0}
+.pn2 a{display:flex;flex-direction:column;gap:2px;padding:12px;border:1px solid var(--line);border-radius:12px;min-height:64px}
+.pn2 a:active{background:var(--soft)}
+.pn2 small{color:var(--muted);font-size:13px}
+.pn2 b{font-weight:600;font-size:15px;line-height:1.3}
+.pn2 .nx{text-align:right;grid-column:2}
+
+/* search */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.chip{min-height:38px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.stat{margin:12px 2px 0;font-size:14px;color:var(--muted)}
+.res a{display:block;padding:12px 2px;border-top:1px solid var(--line)}
+.res a:active{background:var(--soft)}
+.res b{font-weight:600}
+.res .loc{display:block;font-size:13.5px;color:var(--acc);font-style:italic;margin-top:1px}
+.res .snip{display:block;font-size:14.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+mark{background:var(--mark);color:inherit;border-radius:2px}
+
+/* magnifier */
+.zv{position:fixed;inset:0;z-index:50;background:var(--desk);display:flex;flex-direction:column}
+.zv[hidden]{display:none}
+.zbar{display:flex;align-items:center;gap:2px;padding:calc(var(--sat) + 4px) calc(var(--sar) + 6px) 4px calc(var(--sal) + 6px);background:var(--paper);border-bottom:1px solid var(--line)}
+.zbar .lbl{flex:1;text-align:center;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zbar .done{border:0;background:transparent;font-weight:600;font-size:16px;padding:0 12px;min-height:44px;cursor:pointer;color:var(--acc)}
+.zsc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior:contain}
+.zsc img{display:block;width:100%;height:auto;margin:0 auto;background:#fff;filter:brightness(var(--dim));user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.zhint{position:absolute;left:50%;bottom:calc(var(--sab) + 18px);transform:translateX(-50%);background:rgba(18,21,28,.82);color:#fff;font-size:13.5px;padding:7px 12px;border-radius:999px;pointer-events:none;transition:opacity .6s}
+footer.cred{margin:40px 0 0;padding:20px 0 6px;border-top:1px solid var(--ink);text-align:center;font-size:14px;color:var(--muted)}
+footer.cred b{display:block;color:var(--ink);font:600 18px var(--serif);margin:2px 0}
+footer.cred p{margin:6px auto;max-width:34em}
+.warn{margin:12px 0 0;padding:10px 12px;border:1px solid var(--acc);border-radius:10px;font-size:14px}
+
+
+.vol i{color:var(--nc,var(--acc))}
+.vol{border-left:4px solid var(--nc,var(--line))}
+.rows a{--nc:var(--acc)}
+.rn{color:var(--nc,var(--acc));min-width:2.6em;font-variant-numeric:tabular-nums}
+.part .pn,.vh .k{color:var(--nc,var(--acc))}
+.part>header{border-bottom-color:var(--nc,var(--ink))}
+.res .loc{color:var(--nc,var(--acc))}
+h3.az{font:600 22px/1 var(--serif);margin:22px 0 6px;color:var(--acc);scroll-margin-top:70px}
+.azj{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 4px}
+.azj a{min-width:34px;min-height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:14px}
+.azj a:active{background:var(--soft)}
+.orig{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.txt mark.sh{background:rgba(255,196,0,.55);box-shadow:0 0 0 2px rgba(255,196,0,.55)}
+.vols{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:640px){.vols{grid-template-columns:repeat(3,minmax(0,1fr))}.tpf{padding:36px 30px 30px}}
+@media (prefers-reduced-motion:reduce){.zhint{transition:none}}
+
+/* reflowed sheet text */
+/* Imaging Tips & Tricks: reflowed sheet text */
+.txt{font:400 var(--fs,17px)/1.55 var(--body,system-ui,sans-serif);color:var(--ink)}
+.txt p{margin:.55em 0}
+.txt p.lede{font-size:1.02em;color:var(--muted);margin:.2em 0 .9em}
+.txt h4{font:600 1.12em/1.3 var(--serif);margin:1.2em 0 .4em;color:var(--ink)}
+.txt b{font-weight:700}
+.txt .c-r{color:#b3261e}.txt .c-o{color:#c25400}.txt .c-g{color:#2e7d32}.txt .c-t{color:#00796b}.txt .c-p{color:#c2185b}
+.txt .c-br{color:#8d5a1a}.txt .c-b{color:#1d3f8f}.txt .c-pu{color:#5e35b1}.txt .c-m{color:var(--muted)}
+.txt .pl{display:inline-block;padding:0 .45em;border-radius:999px;background:var(--pc);color:#fff;font-weight:700;font-size:.82em;line-height:1.55;vertical-align:.06em}
+.txt .sp{display:inline-block;padding:0 .4em;border:1px solid #c9ced6;border-radius:6px;color:#6b7280;font-size:.72em;line-height:1.5;margin-left:.3em;font-style:normal;vertical-align:.08em;white-space:nowrap}
+.txt .ad{display:inline-block;padding:0 .4em;border:1px dashed #b8bec8;border-radius:6px;color:#6b7280;font-size:.7em;line-height:1.45;margin-left:.3em;font-style:normal;vertical-align:.1em;white-space:nowrap}
+.txt .fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin:1em 0}
+.txt .fg.one{grid-template-columns:minmax(0,1fr)}
+.txt .fg figure{margin:0}
+.txt .fg figure.wide{grid-column:1/-1}
+.txt figure img{display:block;width:100%;height:auto;border-radius:10px;background:#111;cursor:zoom-in}
+.txt figure.dr img{background:#fff;border-radius:6px}
+.txt figcaption{font-size:.84em;line-height:1.4;color:#1d3f8f;margin-top:6px;font-style:italic}
+.txt .tw{overflow-x:auto;margin:1em 0;-webkit-overflow-scrolling:touch}
+.txt table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.4;hyphens:auto;-webkit-hyphens:auto}
+.txt th{text-align:left;color:#1d3f8f;font-weight:700;background:#f2f5fa;border-bottom:2px solid #1d3f8f;padding:6px 8px;vertical-align:bottom}
+.txt td{padding:6px 8px;border-bottom:1px dashed #a9b8d6;vertical-align:top}
+.txt td:first-child{font-weight:600}
+.txt table.mx th{background:none;border:0;color:var(--ink);text-align:center;vertical-align:middle}
+.txt table.mx td{border:3px solid var(--bg-page,#fff);border-radius:10px;text-align:center;font-weight:400;vertical-align:middle}
+.txt tr.sub td{font:600 1.05em var(--serif);color:var(--ink);padding-top:12px;border-bottom:0}
+.txt aside.box{background:var(--bg,#fff59e);border-radius:4px 4px 14px 4px;padding:10px 14px;margin:1em 0;box-shadow:0 2px 6px rgba(0,0,0,.12);color:#1f2630}
+.txt aside.box p{margin:.35em 0}
+.txt aside.box p.bt{font:700 .78em/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7a5c00;margin:0 0 .4em}
+.txt .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:1em 0}
+.txt .fs{border:1.5px solid #7f9a8c;border-radius:10px;padding:5px 9px;background:var(--bg,transparent);font-size:.92em;line-height:1.3}
+.txt .fa{color:var(--muted);font-size:1.1em}
+.txt p.src{font-size:.8em;color:var(--muted);margin-top:1.4em;border-top:1px solid var(--line);padding-top:.6em}
+@media (min-width:640px){.txt .fg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-color-scheme:dark){
+ .txt .c-r{color:#ff8a80}.txt .c-o{color:#ffb74d}.txt .c-g{color:#81c784}.txt .c-t{color:#4dd0e1}.txt .c-p{color:#f48fb1}
+ .txt .c-br{color:#d7a86e}.txt .c-b{color:#90b4ff}.txt .c-pu{color:#b39ddb}
+ .txt figcaption{color:#9fbaf5}
+ .txt th{background:#1c2433;color:#9fbaf5;border-bottom-color:#5b7bc0}
+ .txt td{border-bottom-color:#3a4558}
+ .txt aside.box{background:color-mix(in srgb,var(--bg) 22%,#161b24);color:var(--ink);box-shadow:none;border:1px solid color-mix(in srgb,var(--bg) 45%,#161b24)}
+ .txt aside.box p.bt{color:#e8c25a}
+ .txt .sp,.txt .ad{color:#a7a196;border-color:#4a5263}
+}
+</style>
+<link rel="stylesheet" href="../lib.css">
+</head>
+<body>
+<header class="top" id="top">
+  <button class="ib" id="back" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <h1 id="ttl">Imaging Tips &amp; Tricks</h1>
+  <button class="ib" id="star" type="button" aria-label="Save this chapter" hidden><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button>
+  <a class="ib" id="sgo" href="#search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+</header>
+<main id="view"><div class="col"><p class="empty">Opening the sheets…</p></div></main>
+<nav class="tabs" aria-label="Sections">
+  <a href="#home" data-t="home"><svg viewBox="0 0 24 24"><path d="M5 3.5h11.5a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2z"/><path d="M5 18.5a2 2 0 0 1 2-2h11.5M9 8h6M9 11h4"/></svg>Title page</a>
+  <a href="#contents" data-t="contents"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>Contents</a>
+  <a href="#search" data-t="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Search</a>
+  <a href="#az" data-t="az"><svg viewBox="0 0 24 24"><path d="M4 19l4-14 4 14M5.4 14.5h5.2M14 5h6l-6 14h6"/></svg>A–Z</a>
+  <a href="#saved" data-t="saved"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg>Saved</a>
+</nav>
+<div class="zv" id="zv" hidden role="dialog" aria-modal="true" aria-label="Magnified picture">
+  <div class="zbar">
+    <button class="done" id="zdone" type="button">Done</button>
+    <span class="lbl" id="zlbl"></span>
+    <button class="ib" id="zout" type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h6"/></svg></button>
+    <button class="ib" id="zin" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h6M10.5 7.5v6"/></svg></button>
+  </div>
+  <div class="zsc" id="zsc"><img id="zimg" alt=""></div>
+  <div class="zhint" id="zhint">Pinch or double-tap to magnify</div>
+</div>
+<script type="application/json" id="imgdata">{"book":{"title":"Imaging Tips & Tricks"},"nbs":[{"id":"s1","r":"1","t":"Foundations","short":"Foundations","full":"Foundations","c":"#5e35b1","g":["g1","g2","g3","g4","g5","g6"],"ch":13,"sub":"6 topics · 13 sheets"},{"id":"s2","r":"2","t":"Ear & temporal bone","short":"Ear","full":"Ear & temporal bone","c":"#a86a2e","g":["g7","g8","g9","g10","g11","g12","g13","g14","g15"],"ch":31,"sub":"9 topics · 31 sheets"},{"id":"s3","r":"3","t":"Nose, sinuses & anterior skull base","short":"Nose","full":"Nose, sinuses & anterior skull base","c":"#2e7d32","g":["g16","g17","g18"],"ch":15,"sub":"3 topics · 15 sheets"},{"id":"s4","r":"4","t":"PPF, skull base & cranial nerves","short":"Skull base","full":"PPF, skull base & cranial nerves","c":"#00838f","g":["g19","g20","g21","g22","g23","g24","g25"],"ch":40,"sub":"7 topics · 40 sheets"},{"id":"s5","r":"5","t":"Orbit","short":"Orbit","full":"Orbit","c":"#1565c0","g":["g26"],"ch":3,"sub":"1 topic · 3 sheets"},{"id":"s6","r":"6","t":"Facial trauma","short":"Face","full":"Facial trauma","c":"#ef6c00","g":["g27","g28","g29","g30","g31"],"ch":14,"sub":"5 topics · 14 sheets"},{"id":"s7","r":"7","t":"Pharynx & oral cavity","short":"Pharynx","full":"Pharynx & oral cavity","c":"#c62828","g":["g32","g33","g34"],"ch":10,"sub":"3 topics · 10 sheets"},{"id":"s8","r":"8","t":"Larynx","short":"Larynx","full":"Larynx","c":"#6a1b9a","g":["g35"],"ch":2,"sub":"1 topic · 2 sheets"},{"id":"s9","r":"9","t":"Neck","short":"Neck","full":"Neck","c":"#d81b60","g":["g36","g37","g38","g39"],"ch":10,"sub":"4 topics · 10 sheets"},{"id":"s10","r":"10","t":"Cancer staging (AJCC 8)","short":"Staging","full":"Cancer staging (AJCC 8)","c":"#37474f","g":["g40"],"ch":5,"sub":"1 topic · 5 sheets"},{"id":"s11","r":"11","t":"Review","short":"Review","full":"Review","c":"#455a64","g":["g41"],"ch":4,"sub":"1 topic · 4 sheets"}],"groups":{"g1":{"id":"g1","nb":"s1","n":"","t":"Reading MRI","s":["t006","t007"]},"g2":{"id":"g2","nb":"s1","n":"","t":"Blood on MRI","s":["t008","t009"]},"g3":{"id":"g3","nb":"s1","n":"","t":"Gadolinium & MR safety","s":["t010","t011","t012"]},"g4":{"id":"g4","nb":"s1","n":"","t":"MR spectroscopy","s":["t013"]},"g5":{"id":"g5","nb":"s1","n":"","t":"Brain anatomy","s":["t014","t015"]},"g6":{"id":"g6","nb":"s1","n":"","t":"Approach to a H&N mass","s":["t016","t017","t018"]},"g7":{"id":"g7","nb":"s2","n":"","t":"CT protocol & overview","s":["t019"]},"g8":{"id":"g8","nb":"s2","n":"","t":"EAC & middle ear","s":["t020","t021","t022","t023","t024"]},"g9":{"id":"g9","nb":"s2","n":"","t":"Ossicles","s":["t025","t026","t027","t028"]},"g10":{"id":"g10","nb":"s2","n":"","t":"Inner ear","s":["t029","t030","t031","t032","t033","t034","t035","t036"]},"g11":{"id":"g11","nb":"s2","n":"","t":"Facial nerve","s":["t037","t038","t039"]},"g12":{"id":"g12","nb":"s2","n":"","t":"IAC, CPA & tinnitus","s":["t040","t041","t042"]},"g13":{"id":"g13","nb":"s2","n":"","t":"Fissures, sutures & mimics","s":["t043"]},"g14":{"id":"g14","nb":"s2","n":"","t":"Middle ear & petrous disease","s":["t044","t045","t046","t047"]},"g15":{"id":"g15","nb":"s2","n":"","t":"Dizziness & hydrops","s":["t048","t049"]},"g16":{"id":"g16","nb":"s3","n":"","t":"Sinus anatomy & drainage","s":["t050","t051","t052","t053","t054"]},"g17":{"id":"g17","nb":"s3","n":"","t":"Variants & surgery","s":["t055","t056","t057","t058"]},"g18":{"id":"g18","nb":"s3","n":"","t":"Sinonasal disease & congenital","s":["t059","t060","t061","t062","t063","t064"]},"g19":{"id":"g19","nb":"s4","n":"","t":"Pterygopalatine fossa","s":["t065","t066","t067","t068","t069","t070","t071","t072"]},"g20":{"id":"g20","nb":"s4","n":"","t":"Sphenopalatine ganglion","s":["t073","t074"]},"g21":{"id":"g21","nb":"s4","n":"","t":"Skull base foramina & jugular foramen","s":["t075","t076","t077","t078","t079","t080","t081","t082"]},"g22":{"id":"g22","nb":"s4","n":"","t":"Skull base pathology","s":["t083","t084","t085","t086","t087","t088","t089","t090","t091"]},"g23":{"id":"g23","nb":"s4","n":"","t":"Pituitary","s":["t092","t093"]},"g24":{"id":"g24","nb":"s4","n":"","t":"Carotid & veins","s":["t094","t095","t096","t097"]},"g25":{"id":"g25","nb":"s4","n":"","t":"Cranial nerves","s":["t098","t099","t100","t101","t102","t103","t104"]},"g26":{"id":"g26","nb":"s5","n":"","t":"Orbit","s":["t105","t106","t107"]},"g27":{"id":"g27","nb":"s6","n":"","t":"Overview & buttresses","s":["t108","t109"]},"g28":{"id":"g28","nb":"s6","n":"","t":"Le Fort","s":["t110","t111","t112"]},"g29":{"id":"g29","nb":"s6","n":"","t":"ZMC & orbit","s":["t113","t114","t115"]},"g30":{"id":"g30","nb":"s6","n":"","t":"Central midface","s":["t116","t117"]},"g31":{"id":"g31","nb":"s6","n":"","t":"Mandible","s":["t118","t119","t120","t121"]},"g32":{"id":"g32","nb":"s7","n":"","t":"Pharynx & adenoids","s":["t122","t123","t124"]},"g33":{"id":"g33","nb":"s7","n":"","t":"Tonsil","s":["t125","t126","t127"]},"g34":{"id":"g34","nb":"s7","n":"","t":"Oral cavity & floor of mouth","s":["t128","t129","t130","t131"]},"g35":{"id":"g35","nb":"s8","n":"","t":"Larynx","s":["t132","t133"]},"g36":{"id":"g36","nb":"s9","n":"","t":"Neck spaces","s":["t134","t135","t136"]},"g37":{"id":"g37","nb":"s9","n":"","t":"Lymph node levels","s":["t137","t138"]},"g38":{"id":"g38","nb":"s9","n":"","t":"Node surveillance (NI-RADS)","s":["t139","t140","t141"]},"g39":{"id":"g39","nb":"s9","n":"","t":"Cysts & thyroid","s":["t142","t143"]},"g40":{"id":"g40","nb":"s10","n":"","t":"Staging posters","s":["t144","t145","t146","t147","t148"]},"g41":{"id":"g41","nb":"s11","n":"","t":"Quick recall","s":["t149","t150","t151","t152"]}},"gorder":["g1","g2","g3","g4","g5","g6","g7","g8","g9","g10","g11","g12","g13","g14","g15","g16","g17","g18","g19","g20","g21","g22","g23","g24","g25","g26","g27","g28","g29","g30","g31","g32","g33","g34","g35","g36","g37","g38","g39","g40","g41"],"sheets":{"t006":{"id":"t006","g":"g1","n":"006","t":"Four sequences, four jobs","k":"chapter","b":"1"},"t007":{"id":"t007","g":"g1","n":"007","t":"What makes water hard to move?","k":"chapter","b":"1"},"t008":{"id":"t008","g":"g2","n":"008","t":"Blood ages like a steak","k":"chapter","b":"1"},"t009":{"id":"t009","g":"g2","n":"009","t":"Methaemoglobin and ferritin","k":"chapter","b":"1"},"t010":{"id":"t010","g":"g3","n":"010","t":"Is gad bad? Leashes and cages","k":"chapter","b":"1"},"t011":{"id":"t011","g":"g3","n":"011","t":"MR safety: pull, twist, burn","k":"chapter","b":"1"},"t012":{"id":"t012","g":"g3","n":"012","t":"Implants, wires and devices","k":"chapter","b":"1"},"t013":{"id":"t013","g":"g4","n":"013","t":"Spectroscopy in four rules","k":"chapter","b":"1"},"t014":{"id":"t014","g":"g5","n":"014","t":"Mesial temporal lobe and the hippocampus","k":"chapter","b":"1"},"t015":{"id":"t015","g":"g5","n":"015","t":"Pineal region: the famous VIP","k":"chapter","b":"1"},"t016":{"id":"t016","g":"g6","n":"016","t":"Red flags, protocol and the report","k":"chapter","b":"2"},"t017":{"id":"t017","g":"g6","n":"017","t":"Search patterns I: neck CT and nodes","k":"chapter","b":"2"},"t018":{"id":"t018","g":"g6","n":"018","t":"Search patterns II: sinus, temporal bone, face, orbit","k":"chapter","b":"2"},"t019":{"id":"t019","g":"g7","n":"019","t":"Temporal bone CT: protocol and parts","k":"chapter","b":"2"},"t020":{"id":"t020","g":"g8","n":"020","t":"EAC and tympanic membrane","k":"chapter","b":"2"},"t021":{"id":"t021","g":"g8","n":"021","t":"The six walls of the middle ear","k":"chapter","b":"2"},"t022":{"id":"t022","g":"g8","n":"022","t":"Hidden corners on CT","k":"chapter","b":"2"},"t023":{"id":"t023","g":"g8","n":"023","t":"Mesotympanum: the goose, the pyramid and the pulley","k":"chapter","b":"2"},"t024":{"id":"t024","g":"g8","n":"024","t":"Epitympanum: Körner septum, the cog and Prussak space","k":"chapter","b":"2"},"t025":{"id":"t025","g":"g9","n":"025","t":"Rule of 3s and the ice-cream cone","k":"chapter","b":"2"},"t026":{"id":"t026","g":"g9","n":"026","t":"Malleus, incus and stapes on CT","k":"chapter","b":"2"},"t027":{"id":"t027","g":"g9","n":"027","t":"Stapes and the two windows","k":"chapter","b":"2"},"t028":{"id":"t028","g":"g9","n":"028","t":"Ossicles: fine detail","k":"chapter","b":"2"},"t029":{"id":"t029","g":"g10","n":"029","t":"Bony and membranous labyrinth","k":"chapter","b":"2"},"t030":{"id":"t030","g":"g10","n":"030","t":"The ear drawn: ossicles and cochlea","k":"chapter","b":"2"},"t031":{"id":"t031","g":"g10","n":"031","t":"Cochlea, aqueducts and vestibule on CT","k":"chapter","b":"3"},"t032":{"id":"t032","g":"g10","n":"032","t":"Semicircular canals and the tiny canals","k":"chapter","b":"3"},"t033":{"id":"t033","g":"g10","n":"033","t":"Axial CT: banana, pancakes, cherries","k":"chapter","b":"3"},"t034":{"id":"t034","g":"g10","n":"034","t":"Coronal CT: the snail with eyes","k":"chapter","b":"3"},"t035":{"id":"t035","g":"g10","n":"035","t":"Inner ear on 3D T2: lamina, septum, modiolus","k":"chapter","b":"3"},"t036":{"id":"t036","g":"g10","n":"036","t":"Malformations and the cochlear aperture","k":"chapter","b":"3"},"t037":{"id":"t037","g":"g11","n":"037","t":"Facial nerve: segments on CT","k":"chapter","b":"3"},"t038":{"id":"t038","g":"g11","n":"038","t":"Facial nerve on CT: branch by branch","k":"chapter","b":"3"},"t039":{"id":"t039","g":"g11","n":"039","t":"Facial nucleus, nervus intermedius and enhancement","k":"chapter","b":"3"},"t040":{"id":"t040","g":"g12","n":"040","t":"IAC: 7-Up, Coke down","k":"chapter","b":"3"},"t041":{"id":"t041","g":"g12","n":"041","t":"CPA masses: find the epicentre","k":"chapter","b":"3"},"t042":{"id":"t042","g":"g12","n":"042","t":"Pulsatile tinnitus: pressure, veins and loops","k":"chapter","b":"3"},"t043":{"id":"t043","g":"g13","n":"043","t":"Tiny fissures and sutures that mimic fractures","k":"chapter","b":"4"},"t044":{"id":"t044","g":"g14","n":"044","t":"Cholesteatoma: erosion on CT, restriction on MRI","k":"chapter","b":"4"},"t045":{"id":"t045","g":"g14","n":"045","t":"Middle ear masses, fracture and fistula","k":"chapter","b":"4"},"t046":{"id":"t046","g":"g14","n":"046","t":"Petrous apex: expansile or not?","k":"chapter","b":"4"},"t047":{"id":"t047","g":"g14","n":"047","t":"Fissula ante fenestram: where otosclerosis starts","k":"chapter","b":"4"},"t048":{"id":"t048","g":"g15","n":"048","t":"Dizziness: which basket are you picking from?","k":"chapter","b":"4"},"t049":{"id":"t049","g":"g15","n":"049","t":"Hydrops on MRI: the bird and the rabbit","k":"chapter","b":"4"},"t050":{"id":"t050","g":"g16","n":"050","t":"Four sinuses, four bones","k":"chapter","b":"4"},"t051":{"id":"t051","g":"g16","n":"051","t":"Maxillary drainage: the airport","k":"chapter","b":"4"},"t052":{"id":"t052","g":"g16","n":"052","t":"OMU, frontal recess and sphenoethmoidal recess","k":"chapter","b":"4"},"t053":{"id":"t053","g":"g16","n":"053","t":"Cribriform plate and the olfactory fossa","k":"chapter","b":"4"},"t054":{"id":"t054","g":"g16","n":"054","t":"Olfactory nerve: from cleft to bulb","k":"chapter","b":"4"},"t055":{"id":"t055","g":"g17","n":"055","t":"Anatomic variants that matter","k":"chapter","b":"4"},"t056":{"id":"t056","g":"g17","n":"056","t":"Traps before endoscopic surgery","k":"chapter","b":"4"},"t057":{"id":"t057","g":"g17","n":"057","t":"FESS step by step","k":"chapter","b":"4"},"t058":{"id":"t058","g":"g17","n":"058","t":"Endoscopic endonasal approach","k":"chapter","b":"4"},"t059":{"id":"t059","g":"g18","n":"059","t":"Invasive fungal sinusitis: the missing enhancement","k":"chapter","b":"4"},"t060":{"id":"t060","g":"g18","n":"060","t":"Black turbinate: normal or necrotic?","k":"chapter","b":"5"},"t061":{"id":"t061","g":"g18","n":"061","t":"CNPAS: the narrow front door","k":"chapter","b":"5"},"t062":{"id":"t062","g":"g18","n":"062","t":"Choanal atresia: the closed back door","k":"chapter","b":"5"},"t063":{"id":"t063","g":"g18","n":"063","t":"CHARGE syndrome on imaging","k":"chapter","b":"5"},"t064":{"id":"t064","g":"g18","n":"064","t":"Congenital dacryocystocele and the tear duct","k":"chapter","b":"5"},"t065":{"id":"t065","g":"g19","n":"065","t":"PPF: a room with doors on every wall","k":"chapter","b":"5"},"t066":{"id":"t066","g":"g19","n":"066","t":"Skylight, trapdoor and the loft","k":"chapter","b":"5"},"t067":{"id":"t067","g":"g19","n":"067","t":"PPF on CT: canals and fissures","k":"chapter","b":"5"},"t068":{"id":"t068","g":"g19","n":"068","t":"Rotundum or vidian? Use the lateral recess","k":"chapter","b":"5"},"t069":{"id":"t069","g":"g19","n":"069","t":"PPF back doors: palatovaginal, vomerovaginal, Vesalius","k":"chapter","b":"5"},"t070":{"id":"t070","g":"g19","n":"070","t":"Inferior orbital fissure and the infraorbital canal","k":"chapter","b":"5"},"t071":{"id":"t071","g":"g19","n":"071","t":"Openings around the orbit, cheek and palate","k":"chapter","b":"5"},"t072":{"id":"t072","g":"g19","n":"072","t":"Perineural spread: follow the nerve","k":"chapter","b":"5"},"t073":{"id":"t073","g":"g20","n":"073","t":"Sphenopalatine ganglion: the meeting point","k":"chapter","b":"5"},"t074":{"id":"t074","g":"g20","n":"074","t":"Four ways to block the SPG","k":"chapter","b":"5"},"t075":{"id":"t075","g":"g21","n":"075","t":"Skull base foramina: what passes where","k":"chapter","b":"5"},"t076":{"id":"t076","g":"g21","n":"076","t":"The ladies' shoe around the petrous ICA","k":"chapter","b":"5"},"t077":{"id":"t077","g":"g21","n":"077","t":"Clivus, craniocervical junction and the nerve exits","k":"chapter","b":"6"},"t078":{"id":"t078","g":"g21","n":"078","t":"Double eagle: jugular tubercle and hypoglossal canal","k":"chapter","b":"6"},"t079":{"id":"t079","g":"g21","n":"079","t":"Jugular foramen: follow the petroclival fissure","k":"chapter","b":"6"},"t080":{"id":"t080","g":"g21","n":"080","t":"Jugular foramen and the tympanic canaliculus","k":"chapter","b":"6"},"t081":{"id":"t081","g":"g21","n":"081","t":"Jugular foramen lesions: vector and bone","k":"chapter","b":"6"},"t082":{"id":"t082","g":"g21","n":"082","t":"Lower cranial nerve palsies show in the muscles","k":"chapter","b":"6"},"t083":{"id":"t083","g":"g22","n":"083","t":"Two questions solve the skull base","k":"chapter","b":"6"},"t084":{"id":"t084","g":"g22","n":"084","t":"The 3 × 3 differential grid","k":"chapter","b":"6"},"t085":{"id":"t085","g":"g22","n":"085","t":"CT + MR together, and T2 is your best friend","k":"chapter","b":"6"},"t086":{"id":"t086","g":"g22","n":"086","t":"Anterior skull base: the British","k":"chapter","b":"6"},"t087":{"id":"t087","g":"g22","n":"087","t":"Central skull base I: from below and from above","k":"chapter","b":"6"},"t088":{"id":"t088","g":"g22","n":"088","t":"Central skull base II: inside the bone","k":"chapter","b":"6"},"t089":{"id":"t089","g":"g22","n":"089","t":"Twins separated at birth","k":"chapter","b":"6"},"t090":{"id":"t090","g":"g22","n":"090","t":"Chordoma vs chondrosarcoma: core or side?","k":"chapter","b":"6"},"t091":{"id":"t091","g":"g22","n":"091","t":"Posterior skull base: the Greeks","k":"chapter","b":"6"},"t092":{"id":"t092","g":"g23","n":"092","t":"Knosp: three lines across the carotids","k":"chapter","b":"6"},"t093":{"id":"t093","g":"g23","n":"093","t":"Grades 0 to 4: when to call invasion","k":"chapter","b":"6"},"t094":{"id":"t094","g":"g24","n":"094","t":"ICA segments C1–C7: a lift ride","k":"chapter","b":"7"},"t095":{"id":"t095","g":"g24","n":"095","t":"Persistent trigeminal artery","k":"chapter","b":"7"},"t096":{"id":"t096","g":"g24","n":"096","t":"Veins and cisterns of the skull base","k":"chapter","b":"7"},"t097":{"id":"t097","g":"g24","n":"097","t":"Dural venous sinuses and pseudo-mastoiditis","k":"chapter","b":"7"},"t098":{"id":"t098","g":"g25","n":"098","t":"Trigeminal nuclei: STOIC","k":"chapter","b":"7"},"t099":{"id":"t099","g":"g25","n":"099","t":"Meckel cave and the trigeminal nerve","k":"chapter","b":"7"},"t100":{"id":"t100","g":"g25","n":"100","t":"Trigeminal neuralgia: three planes, three contacts","k":"chapter","b":"7"},"t101":{"id":"t101","g":"g25","n":"101","t":"Sixth nerve: the long road","k":"chapter","b":"7"},"t102":{"id":"t102","g":"g25","n":"102","t":"Six syndromes of the sixth nerve","k":"chapter","b":"7"},"t103":{"id":"t103","g":"g25","n":"103","t":"Horizontal gaze: the dance","k":"chapter","b":"7"},"t104":{"id":"t104","g":"g25","n":"104","t":"Nerves of the orbit","k":"chapter","b":"7"},"t105":{"id":"t105","g":"g26","n":"105","t":"Orbital compartments and barriers","k":"chapter","b":"7"},"t106":{"id":"t106","g":"g26","n":"106","t":"Orbital infection: Chandler on CT and MRI","k":"chapter","b":"8"},"t107":{"id":"t107","g":"g26","n":"107","t":"Proptosis and intraconal masses","k":"chapter","b":"8"},"t108":{"id":"t108","g":"g27","n":"108","t":"Midface fractures: four families","k":"chapter","b":"8"},"t109":{"id":"t109","g":"g27","n":"109","t":"Facial buttresses: the table that holds the face","k":"chapter","b":"8"},"t110":{"id":"t110","g":"g28","n":"110","t":"Le Fort means cutting the suspension wires","k":"chapter","b":"8"},"t111":{"id":"t111","g":"g28","n":"111","t":"I, II, III: find the one unique bone","k":"chapter","b":"8"},"t112":{"id":"t112","g":"g28","n":"112","t":"Le Fort on CT: the table and the report","k":"chapter","b":"8"},"t113":{"id":"t113","g":"g29","n":"113","t":"ZMC: a chair with five legs","k":"chapter","b":"8"},"t114":{"id":"t114","g":"g29","n":"114","t":"ZMC: from tripod to tetrapod, and what to report","k":"chapter","b":"8"},"t115":{"id":"t115","g":"g29","n":"115","t":"Orbital blowout and orbital trauma","k":"chapter","b":"8"},"t116":{"id":"t116","g":"g30","n":"116","t":"Three bones of the lateral nasal wall and the medial canthal tendon","k":"chapter","b":"8"},"t117":{"id":"t117","g":"g30","n":"117","t":"NOE, NFE, sphenotemporal buttress and nasal bones","k":"chapter","b":"8"},"t118":{"id":"t118","g":"g31","n":"118","t":"Mandible: occlusion first, then hunt the second break","k":"chapter","b":"8"},"t119":{"id":"t119","g":"g31","n":"119","t":"Angle and subcondylar fractures","k":"chapter","b":"8"},"t120":{"id":"t120","g":"g31","n":"120","t":"Condyle, body and parasymphysis","k":"chapter","b":"8"},"t121":{"id":"t121","g":"g31","n":"121","t":"Mandible on panorex, dentition and the condyle","k":"chapter","b":"9"},"t122":{"id":"t122","g":"g32","n":"122","t":"The pharynx: three floors","k":"chapter","b":"9"},"t123":{"id":"t123","g":"g32","n":"123","t":"Hypopharynx: the three Ps","k":"chapter","b":"9"},"t124":{"id":"t124","g":"g32","n":"124","t":"Adenoids on a lateral X-ray","k":"chapter","b":"9"},"t125":{"id":"t125","g":"g33","n":"125","t":"The tonsil sleeps between two curtains","k":"chapter","b":"9"},"t126":{"id":"t126","g":"g33","n":"126","t":"Why pus will not stay inside the tonsil","k":"chapter","b":"9"},"t127":{"id":"t127","g":"g33","n":"127","t":"Reading the scan: tonsillitis, PTA, deep abscess","k":"chapter","b":"9"},"t128":{"id":"t128","g":"g34","n":"128","t":"Oral cavity subsites and tongue nerves","k":"chapter","b":"9"},"t129":{"id":"t129","g":"g34","n":"129","t":"Floor of mouth: the clown on the tightrope","k":"chapter","b":"9"},"t130":{"id":"t130","g":"g34","n":"130","t":"The mylohyoid splits two spaces","k":"chapter","b":"9"},"t131":{"id":"t131","g":"g34","n":"131","t":"Floor of mouth pitfalls: the duct and the tongue","k":"chapter","b":"9"},"t132":{"id":"t132","g":"g35","n":"132","t":"The laryngeal skeleton","k":"chapter","b":"9"},"t133":{"id":"t133","g":"g35","n":"133","t":"Supraglottis, glottis, subglottis","k":"chapter","b":"9"},"t134":{"id":"t134","g":"g36","n":"134","t":"Infrahyoid neck: which space, what lives there","k":"chapter","b":"9"},"t135":{"id":"t135","g":"g36","n":"135","t":"Normal carotid body vs paraganglioma","k":"chapter","b":"9"},"t136":{"id":"t136","g":"g36","n":"136","t":"Retropharyngeal, posterior cervical and perivertebral spaces","k":"chapter","b":"9"},"t137":{"id":"t137","g":"g37","n":"137","t":"Node levels I: letters, sandwiches and parfaits","k":"chapter","b":"9"},"t138":{"id":"t138","g":"g37","n":"138","t":"Node levels II: landmarks on CT","k":"chapter","b":"10"},"t139":{"id":"t139","g":"g38","n":"139","t":"NI-RADS: one score, one action","k":"chapter","b":"10"},"t140":{"id":"t140","g":"g38","n":"140","t":"NI-RADS 2: kindling without a match","k":"chapter","b":"10"},"t141":{"id":"t141","g":"g38","n":"141","t":"Ultrasound: benign or pathologic node?","k":"chapter","b":"10"},"t142":{"id":"t142","g":"g39","n":"142","t":"2nd branchial cleft and the adult cystic node","k":"chapter","b":"10"},"t143":{"id":"t143","g":"g39","n":"143","t":"ACR TI-RADS: five boxes, add the points","k":"chapter","b":"10"},"t144":{"id":"t144","g":"g40","n":"144","t":"Sinonasal T staging","k":"chapter","b":"10"},"t145":{"id":"t145","g":"g40","n":"145","t":"Oral cavity and nasopharynx","k":"chapter","b":"10"},"t146":{"id":"t146","g":"g40","n":"146","t":"Oropharynx: p16-positive vs p16-negative","k":"chapter","b":"10"},"t147":{"id":"t147","g":"g40","n":"147","t":"Hypopharynx and supraglottis","k":"chapter","b":"10"},"t148":{"id":"t148","g":"g40","n":"148","t":"Glottis, subglottis and the larynx summary","k":"chapter","b":"10"},"t149":{"id":"t149","g":"g41","n":"149","t":"Quick recall 1 of 4: picture hooks","k":"chapter","b":"10"},"t150":{"id":"t150","g":"g41","n":"150","t":"Quick recall 2 of 4: picture hooks","k":"chapter","b":"10"},"t151":{"id":"t151","g":"g41","n":"151","t":"Quick recall 3 of 4: picture hooks","k":"chapter","b":"10"},"t152":{"id":"t152","g":"g41","n":"152","t":"Quick recall 4 of 4: picture hooks","k":"chapter","b":"10"}},"order":["t006","t007","t008","t009","t010","t011","t012","t013","t014","t015","t016","t017","t018","t019","t020","t021","t022","t023","t024","t025","t026","t027","t028","t029","t030","t031","t032","t033","t034","t035","t036","t037","t038","t039","t040","t041","t042","t043","t044","t045","t046","t047","t048","t049","t050","t051","t052","t053","t054","t055","t056","t057","t058","t059","t060","t061","t062","t063","t064","t065","t066","t067","t068","t069","t070","t071","t072","t073","t074","t075","t076","t077","t078","t079","t080","t081","t082","t083","t084","t085","t086","t087","t088","t089","t090","t091","t092","t093","t094","t095","t096","t097","t098","t099","t100","t101","t102","t103","t104","t105","t106","t107","t108","t109","t110","t111","t112","t113","t114","t115","t116","t117","t118","t119","t120","t121","t122","t123","t124","t125","t126","t127","t128","t129","t130","t131","t132","t133","t134","t135","t136","t137","t138","t139","t140","t141","t142","t143","t144","t145","t146","t147","t148","t149","t150","t151","t152"],"start":[["t006","MRI: four sequences, four jobs"],["t016","A head and neck mass: red flags, protocol and the report"],["t017","Search patterns: neck CT and nodes"],["t019","Temporal bone CT: protocol and parts"],["t137","Node levels: letters, sandwiches and parfaits"],["t149","Quick recall: picture hooks"]]}</script>
+<script>
+{
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("imgnb." + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("imgnb." + k, JSON.stringify(v)); } catch (e) {} }
+};
+const ROMAN = ["", "I", "II", "III", "IV", "V", "VI"];
+let D = null, TXT = null, NAV = 0;
+const view = $("#view");
+Promise.resolve().then(() => JSON.parse(document.getElementById("imgdata").textContent)).then(d => {
+  D = d; D.nbx = {}; D.nbs.forEach((n, i) => { n.i = i + 1; D.nbx[n.id] = n; }); route();
+}).catch(() => { view.innerHTML = `<div class="col"><p class="empty">The contents could not load. Check the connection and reopen the app.</p></div>`; });
+
+const grp = s => D.groups[s.g];
+const nbOf = s => D.nbx[grp(s).nb];
+const gname = g => g.n && g.n !== g.t ? `${g.n} · ${g.t}` : g.t;
+const loc = s => { const g = grp(s), n = D.nbx[g.nb]; return `${n.r} · ${n.t} · ${gname(g)}`; };
+const isCh = s => s.k === "chapter";
+const NEWB = `<span class="nw">New</span>`;
+const SVSTAR = `<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>`;
+
+function sheetRow(s, sub) {
+  return `<li><a href="#s-${s.id}" style="--nc:${nbOf(s).c}"><span class="rn">${esc(s.n)}</span><span class="rt">${esc(s.t)}${s.nw ? NEWB : ""}${sub ? `<small>${esc(sub)}</small>` : ""}</span></a></li>`;
+}
+function groupRows(g) {
+  let out = "";
+  for (const id of g.s) {
+    const s = D.sheets[id];
+    if (s.sub) out += `<li class="subh">${esc(s.sub)}</li>`;
+    out += sheetRow(s);
+  }
+  return out;
+}
+const ORN = `<svg class="orn" viewBox="0 0 120 14" aria-hidden="true"><path d="M0 7h50M70 7h50" stroke="currentColor" stroke-width="1"/><path d="M60 1l6 6-6 6-6-6z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="60" cy="7" r="1.6" fill="currentColor"/></svg>`;
+const nChapters = () => Object.values(D.sheets).filter(isCh).length;
+
+function vHome() {
+  setBar("Imaging Tips & Tricks", false);
+  const rec = store.get("recent", []).filter(id => D.sheets[id]).slice(0, 4);
+  view.innerHTML = `<div class="col">
+  <section class="tp"><div class="tpf">
+    <p class="ser">Head &amp; neck imaging</p>
+    <h2>Imaging<br>Tips &amp; Tricks</h2>
+    <p class="sub">Ear, sinus, skull base, orbit, face, pharynx, larynx, neck · ${nChapters()} illustrated sheets</p>
+    ${ORN}
+    <p class="au"><small style="display:block;font:italic 400 14px/1.4 var(--serif);color:var(--muted)">Created and collected by</small>Ahmed Amin Nassar</p>
+    <p class="aff">Otorhinolaryngology – Head and Neck Surgery<br>Kasr Al-Ainy Faculty of Medicine, Cairo University</p>
+  </div>
+  <div class="vols">${D.nbs.map(n => `<a class="vol" href="#n-${n.id}" style="--nc:${n.c}"><i>${n.r}</i><b>${esc(n.t)}</b><small>${esc(n.sub)}</small></a>`).join("")}</div>
+  <p class="note">Built from six sources together: Imaging Threads 1, 2 and 3 (T1, T2, T3), Imaging Pearls (IP), Anatomy Pearls (AP) and Learning Head &amp; Neck Radiology 1 (LHN). The tag under each picture gives its source and page. Tap a picture to magnify it.</p></section>
+  <form class="find" id="hf" role="search"><div class="sbx"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="hq" type="search" placeholder="Search all ${nChapters()} sheets" enterkeyhint="search" autocomplete="off"></div><p>Searches every caption, table and note.</p></form>
+  ${rec.length ? `<h2 class="sec">Continue reading</h2><ul class="rows">${rec.map(id => sheetRow(D.sheets[id], loc(D.sheets[id]))).join("")}</ul>` : ""}
+  <h2 class="sec">Where to start</h2>
+  <ul class="rows">${D.start.map(([id, t]) => D.sheets[id] ? `<li><a href="#s-${id}" style="--nc:${nbOf(D.sheets[id]).c}"><span class="rt">${esc(t)}<small>${esc(loc(D.sheets[id]))}</small></span></a></li>` : "").join("")}</ul>
+  <footer class="cred"><p>Created by</p><b>Ahmed Amin Nassar</b><p>Otorhinolaryngology – Head and Neck Surgery, Kasr Al-Ainy Faculty of Medicine, Cairo University</p><p>A study and clinic aid built from the author's own notes on Otolaryngologic Clinics of North America articles and the AAO–HNS guidelines. It supports, and does not replace, clinical judgement, local protocols or the original publications. Check drug doses against the current source before use.</p></footer>
+  </div>`;
+  $("#hf").onsubmit = e => { e.preventDefault(); S.q = $("#hq").value; location.hash = "#search"; };
+}
+
+function vContents() {
+  setBar("Contents", false);
+  const sec = n => `<section class="part" style="--nc:${n.c}"><header><span class="pn">Section ${n.r}</span><h3><a href="#n-${n.id}">${esc(n.t)}</a></h3></header>
+    <ul class="rows">${n.g.map(gid => { const g = D.groups[gid], c = g.s.filter(id => isCh(D.sheets[id])).length;
+      return `<li><a href="#g-${gid}" style="--nc:${n.c}"><span class="rt">${esc(gname(g))}</span><span class="rp">${c ? c + (c > 1 ? " sheets" : " sheet") : g.s.length + (g.s.length > 1 ? " sheets" : " sheet")}</span></a></li>`; }).join("")}</ul></section>`;
+  view.innerHTML = `<div class="col"><div class="vh"><h2>Contents</h2><p class="meta">Eleven sections, ${D.gorder.length} topics, ${nChapters()} sheets.</p></div>${D.nbs.map(sec).join("")}</div>`;
+}
+function vNotebook(id) {
+  const n = D.nbx[id]; if (!n) return vNotFound();
+  setBar(`Section ${n.r}`, true);
+  view.innerHTML = `<div class="col" style="--nc:${n.c}"><div class="vh"><a class="crumb" href="#contents">Contents</a><p class="k">Section ${n.r}</p><h2>${esc(n.t)}</h2><p class="meta">${n.g.length} topics · ${n.ch} sheets</p></div>
+    ${n.g.map(gid => { const g = D.groups[gid]; return `<section class="part"><header><span class="pn">${esc(g.n || "")}</span><h3><a href="#g-${gid}">${esc(g.t)}</a></h3></header><ul class="rows">${groupRows(g)}</ul></section>`; }).join("")}</div>`;
+}
+function vGroup(gid) {
+  const g = D.groups[gid]; if (!g) return vNotFound();
+  const n = D.nbx[g.nb];
+  setBar(g.n || n.t, true);
+  const c = g.s.filter(id => isCh(D.sheets[id])).length;
+  view.innerHTML = `<div class="col" style="--nc:${n.c}"><div class="vh"><a class="crumb" href="#n-${n.id}">Section ${n.r} · ${esc(n.t)}</a>${g.n ? `<p class="k">${esc(g.n)}</p>` : ""}<h2>${esc(g.t)}</h2>
+  <p class="meta">${c ? c + (c > 1 ? " sheets" : " sheet") : g.s.length + " sheets"}</p></div><ul class="rows">${groupRows(g)}</ul></div>`;
+}
+
+const CT = {}; let HLQ = "", FS = store.get("fs", 17);
+const loadContent = nb => CT[nb] || (CT[nb] = fetch(`c-${nb}.json`).then(x => { if (!x.ok) throw new Error(x.status); return x.json(); }).catch(e => { delete CT[nb]; throw e; }));
+function vSheet(sid) {
+  const s = D.sheets[sid]; if (!s) return vNotFound();
+  const g = grp(s), n = D.nbx[g.nb];
+  setBar(g.n || n.t, true, sid);
+  const i = D.order.indexOf(sid), pv = D.sheets[D.order[i - 1]], nx = D.sheets[D.order[i + 1]];
+  const sv = store.get("saved", []).includes(sid);
+  const nm = x => (x.n ? x.n + " · " : "") + x.t;
+  view.innerHTML = `<div class="col" style="--nc:${n.c}"><div class="shh">
+      <a class="crumb" href="#g-${g.id}">${esc(n.r)} · ${esc(n.t)} · ${esc(gname(g))}</a>
+      <h2 data-label="${esc(s.t)}">${s.n ? `<span class="num">${esc(s.n)}</span>` : ""}${esc(s.t)}${s.nw ? NEWB : ""}</h2>
+      <div class="acts"><span>Sheet ${esc(s.n)} of 152</span><button type="button" class="btn${sv ? " on" : ""}" id="svb">${SVSTAR}<span>${sv ? "Saved" : "Save"}</span></button></div>
+    </div>
+    <article class="txt" id="txt" style="--fs:${FS}px"><p class="empty">Opening the sheet…</p></article>
+    <div class="orig"><button type="button" class="btn" id="fsm" aria-label="Smaller text">A−</button><button type="button" class="btn" id="fsp" aria-label="Larger text">A+</button></div>
+    <nav class="pn2" aria-label="Neighbouring sheets">
+      ${pv ? `<a href="#s-${pv.id}"><small>Previous</small><b>${esc(nm(pv))}</b></a>` : "<span></span>"}
+      ${nx ? `<a class="nx" href="#s-${nx.id}"><small>Next</small><b>${esc(nm(nx))}</b></a>` : ""}
+    </nav><a class="more" href="#g-${g.id}">${esc(gname(g))}: all sheets</a></div>`;
+  const q = HLQ; HLQ = "";
+  loadContent(s.b).then(C => {
+    const a = $("#txt"); if (!a || curSheet !== sid) return;
+    a.innerHTML = C[sid] || `<p class="empty">This sheet has no text.</p>`;
+    a.querySelectorAll("figure img").forEach(im => im.addEventListener("click", () => zOpen(im.getAttribute("src"), im.closest("figure").querySelector("figcaption"))));
+    a.querySelectorAll("table").forEach(t => { if (!t.parentElement.classList.contains("tw")) { const w = document.createElement("div"); w.className = "tw"; t.replaceWith(w); w.append(t); } });
+    if (q) markText(a, q);
+  }).catch(() => { const a = $("#txt"); if (a) a.innerHTML = `<p class="empty">The text could not load. Check the connection.</p>`; });
+  const setFs = v => { FS = Math.max(14, Math.min(24, v)); store.set("fs", FS); const a = $("#txt"); if (a) a.style.setProperty("--fs", FS + "px"); };
+  $("#fsm").onclick = () => setFs(FS - 1.5); $("#fsp").onclick = () => setFs(FS + 1.5);
+  $("#svb").onclick = () => toggleSave(sid);
+  const rec = store.get("recent", []).filter(x => x !== sid); rec.unshift(sid); store.set("recent", rec.slice(0, 12));
+}
+function markText(root, q) {
+  const toks = norm(q).split(/[^a-z0-9'.%]+/).filter(t => t.length > 1); if (!toks.length) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const nodes = []; let n;
+  while ((n = walker.nextNode())) nodes.push(n);
+  let first = null;
+  for (const t of nodes) {
+    const txt = t.nodeValue, nt = norm(txt); let hits = [];
+    toks.forEach(k => { let p = 0; while ((p = nt.indexOf(k, p)) >= 0) { hits.push([p, p + k.length]); p += k.length; } });
+    if (!hits.length) continue;
+    hits.sort((a, b) => a[0] - b[0]);
+    const frag = document.createDocumentFragment(); let last = 0;
+    for (const [a0, b0] of hits) { if (a0 < last) continue; frag.append(txt.slice(last, a0)); const m = document.createElement("mark"); m.className = "sh"; m.textContent = txt.slice(a0, b0); frag.append(m); if (!first) first = m; last = b0; }
+    frag.append(txt.slice(last)); t.parentNode.replaceChild(frag, t);
+  }
+  if (first) requestAnimationFrame(() => first.scrollIntoView({ block: "center" }));
+}
+function toggleSave(sid) {
+  const sv = store.get("saved", []), on = !sv.includes(sid);
+  store.set("saved", on ? [sid, ...sv] : sv.filter(x => x !== sid));
+  const b = $("#svb"); if (b) { b.classList.toggle("on", on); b.lastChild.textContent = on ? "Saved" : "Save"; }
+  $("#star").classList.toggle("on", on); $("#star").setAttribute("aria-pressed", on);
+}
+
+function vAZ() {
+  setBar("Sheets A–Z", false);
+  const list = Object.values(D.sheets).filter(isCh).map(s => [s.t.replace(/^(The|A|An)\s+/i, ""), s]);
+  list.sort((a, b) => a[0].localeCompare(b[0], "en", { sensitivity: "base", numeric: true }));
+  let html = "", cur = "";
+  for (const [t, s] of list) {
+    const L = /[a-z]/i.test(t[0]) ? t[0].toUpperCase() : "#";
+    if (L !== cur) { if (cur) html += "</ul>"; html += `<h3 class="az" id="az-${L}">${L}</h3><ul class="rows">`; cur = L; }
+    html += `<li><a href="#s-${s.id}" style="--nc:${nbOf(s).c}"><span class="rt">${esc(s.t)}${s.nw ? NEWB : ""}<small>${esc(loc(s))}</small></span></a></li>`;
+  }
+  const letters = [...new Set(list.map(([t]) => /[a-z]/i.test(t[0]) ? t[0].toUpperCase() : "#"))];
+  view.innerHTML = `<div class="col"><div class="vh"><h2>Sheets A–Z</h2><p class="meta">All ${list.length} sheets, by title.</p></div>
+  <nav class="azj" aria-label="Jump to letter">${letters.map(L => `<a href="#az" data-l="${L}">${L}</a>`).join("")}</nav>${html}</ul></div>`;
+  view.querySelector(".azj").onclick = e => { const a = e.target.closest("[data-l]"); if (!a) return; e.preventDefault(); const h = document.getElementById("az-" + a.dataset.l); if (h) h.scrollIntoView({ block: "start" }); };
+}
+
+/* search */
+const S = { q: "", f: "all" };
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’‘]/g, "'");
+let SIX = null;
+function loadText() {
+  if (!TXT) TXT = fetch("plain.json").then(x => { if (!x.ok) throw new Error(x.status); return x.json(); }).then(t => {
+    SIX = D.order.map(id => { const s = D.sheets[id], raw = t[id] || ""; return { s, nb: grp(s).nb, nt: norm((s.n ? s.n + " " : "") + s.t), raw, nraw: norm(raw) }; });
+    return t; }).catch(e => { TXT = null; throw e; });
+  return TXT;
+}
+function vSearch() {
+  setBar("Search", false);
+  view.innerHTML = `<div class="col"><div class="vh"><h2>Search</h2></div>
+  <form class="find" id="sf" role="search" style="margin-top:14px"><div class="sbx"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="q" type="search" placeholder="A disease, drug, sign, trial or guideline" enterkeyhint="search" autocomplete="off" value="${esc(S.q)}"></div></form>
+  <div class="chips" id="fc" role="group" aria-label="Limit to">${[["all", "All sections"], ...D.nbs.map(n => [n.id, `${n.r} ${n.short}`])].map(([k, l]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${S.f === k}">${esc(l)}</button>`).join("")}</div>
+  <p class="stat" id="st"></p><div class="res" id="res"></div></div>`;
+  const q = $("#q"); let tm = 0;
+  q.addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(() => { S.q = q.value; runSearch(); }, 160); });
+  $("#sf").onsubmit = e => { e.preventDefault(); S.q = q.value; runSearch(); q.blur(); };
+  $("#fc").onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; S.f = b.dataset.f; view.querySelectorAll("#fc .chip").forEach(c => c.setAttribute("aria-pressed", c === b)); runSearch(); };
+  $("#res").addEventListener("click", e => { if (e.target.closest("a")) HLQ = S.q; });
+  if (!S.q) setTimeout(() => q.focus(), 60);
+  runSearch();
+}
+function hl(text, ntext, toks) {
+  const m = [];
+  toks.forEach(k => { let p = 0; while ((p = ntext.indexOf(k, p)) >= 0) { m.push([p, p + k.length]); p += k.length; } });
+  m.sort((a, b) => a[0] - b[0]);
+  let o = "", last = 0;
+  m.forEach(([a, b]) => { if (a < last) return; o += esc(text.slice(last, a)) + "<mark>" + esc(text.slice(a, b)) + "</mark>"; last = b; });
+  return o + esc(text.slice(last));
+}
+function runSearch() {
+  const st = $("#st"), res = $("#res"); if (!st) return;
+  const raw = S.q.trim();
+  if (raw.length < 2) { st.textContent = "Type at least two letters. Every caption, table and note is searched."; res.innerHTML = ""; return; }
+  if (!SIX) { st.textContent = "Opening the text of the sheets…"; loadText().then(runSearch).catch(() => { st.textContent = "The search text could not load. Check the connection."; }); return; }
+  const qn = norm(raw), toks = qn.split(/[^a-z0-9'.%]+/).filter(t => t.length > 1 || /\d/.test(t));
+  if (!toks.length) { st.textContent = ""; res.innerHTML = ""; return; }
+  const out = [];
+  for (const it of SIX) {
+    if (S.f !== "all" && it.nb !== S.f) continue;
+    if (!toks.every(k => it.nt.includes(k) || it.nraw.includes(k))) continue;
+    let sc = 0;
+    if (toks.every(k => it.nt.includes(k))) sc += 1000;
+    if (it.nt.includes(qn)) sc += 500;
+    if (isCh(it.s)) sc += 20;
+    for (const k of toks) { let i = -1, c = 0; while ((i = it.nraw.indexOf(k, i + 1)) >= 0 && c < 60) c++; sc += c; }
+    if (toks.length > 1 && it.nraw.includes(qn)) sc += 40;
+    out.push([sc, it]);
+  }
+  out.sort((a, b) => b[0] - a[0]);
+  st.textContent = out.length ? `${out.length} sheet${out.length > 1 ? "s" : ""}${out.length > 150 ? ", first 150 shown" : ""}` : `Nothing found for “${raw}”. Try one word or another spelling.`;
+  res.innerHTML = out.slice(0, 150).map(([, it]) => {
+    let snip = "";
+    const i = it.nraw.indexOf(qn) >= 0 ? it.nraw.indexOf(qn) : Math.min(...toks.map(k => it.nraw.indexOf(k)).filter(x => x >= 0));
+    if (isFinite(i) && i >= 0) { const a = Math.max(0, i - 70), b = Math.min(it.raw.length, i + 140);
+      snip = (a > 0 ? "…" : "") + hl(it.raw.slice(a, b), it.nraw.slice(a, b), toks) + (b < it.raw.length ? "…" : ""); }
+    const s = it.s;
+    return `<a href="#s-${s.id}" style="--nc:${nbOf(s).c}"><b>${s.n ? esc(s.n) + " · " : ""}${hl(s.t, norm(s.t), toks)}</b><span class="loc">${esc(loc(s))}</span>${snip ? `<span class="snip">${snip}</span>` : ""}</a>`;
+  }).join("");
+}
+function vSaved() {
+  setBar("Saved", false);
+  const sv = store.get("saved", []).filter(id => D.sheets[id]), rec = store.get("recent", []).filter(id => D.sheets[id] && !sv.includes(id)).slice(0, 8);
+  view.innerHTML = `<div class="col"><div class="vh"><h2>Saved sheets</h2></div>
+  ${sv.length ? `<ul class="rows">${sv.map(id => sheetRow(D.sheets[id], loc(D.sheets[id]))).join("")}</ul>` : `<p class="empty">Nothing saved yet. Open a sheet and tap Save; it will wait for you here.</p>`}
+  ${rec.length ? `<h2 class="sec">Recently opened</h2><ul class="rows">${rec.map(id => sheetRow(D.sheets[id], loc(D.sheets[id]))).join("")}</ul>` : ""}</div>`;
+}
+function vNotFound() { setBar("Not found", true); view.innerHTML = `<div class="col"><p class="empty">That page is not in this book. <a class="more" href="#home">Back to the title page</a></p></div>`; }
+
+/* bars and routing */
+let curSheet = null;
+function setBar(t, back, sid) {
+  $("#ttl").textContent = t; $("#back").hidden = !back; curSheet = sid || null;
+  const star = $("#star"); star.hidden = !sid; $("#sgo").hidden = !!sid || t === "Search";
+  if (sid) { const on = store.get("saved", []).includes(sid); star.classList.toggle("on", on); star.setAttribute("aria-pressed", on); }
+}
+$("#star").onclick = () => curSheet && toggleSave(curSheet);
+$("#back").onclick = () => {
+  if (NAV > 0) { NAV -= 2; history.back(); return; }
+  const h = location.hash.slice(1);
+  if (h.startsWith("s-")) { const s = D.sheets[h.slice(2)]; location.hash = s ? "#g-" + s.g : "#contents"; }
+  else if (h.startsWith("g-")) { const g = D.groups[h.slice(2)]; location.hash = g ? "#n-" + g.nb : "#contents"; }
+  else if (h.startsWith("n-")) location.hash = "#contents";
+  else location.hash = "#home";
+};
+const SCROLL = {}; let lastHash = "";
+function route() {
+  if (!D) return;
+  if (lastHash) SCROLL[lastHash] = scrollY;
+  const h = location.hash.slice(1) || "home";
+  let tab = "";
+  if (h === "home") { vHome(); tab = "home"; }
+  else if (h === "contents") { vContents(); tab = "contents"; }
+  else if (h.startsWith("n-")) { vNotebook(h.slice(2)); tab = "contents"; }
+  else if (h.startsWith("g-")) { vGroup(h.slice(2)); tab = "contents"; }
+  else if (h.startsWith("s-")) { vSheet(h.slice(2)); tab = "contents"; }
+  else if (h === "search") { vSearch(); tab = "search"; }
+  else if (h === "az") { vAZ(); tab = "az"; }
+  else if (h === "saved") { vSaved(); tab = "saved"; }
+  else vNotFound();
+  document.querySelectorAll(".tabs a").forEach(a => { if (a.dataset.t === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  document.title = ($("#ttl").textContent === "Imaging Tips & Tricks" ? "" : $("#ttl").textContent + " · ") + "Imaging Tips & Tricks";
+  scrollTo(0, SCROLL[location.hash] && !/^s-/.test(h) ? SCROLL[location.hash] : 0);
+  lastHash = location.hash;
+}
+addEventListener("hashchange", () => { NAV++; zClose(); route(); });
+
+/* magnifier for figures */
+const Z = { el: $("#zv"), sc: $("#zsc"), img: $("#zimg"), z: 1 };
+function zLabel() { $("#zlbl").textContent = `${Z.cap || "Figure"} · ${Math.round(Z.z * 100)}%`; }
+function zSet(z, cx, cy) {
+  z = Math.max(1, Math.min(5, z));
+  const sc = Z.sc, r = sc.getBoundingClientRect();
+  if (cx == null) { cx = r.width / 2; cy = r.height / 2; }
+  const w0 = Z.img.offsetWidth || 1, h0 = Z.img.offsetHeight || 1;
+  const fx = (sc.scrollLeft + cx) / w0, fy = (sc.scrollTop + cy) / h0;
+  Z.z = z; Z.img.style.width = (z * 100) + "%";
+  sc.scrollLeft = fx * Z.img.offsetWidth - cx; sc.scrollTop = fy * Z.img.offsetHeight - cy;
+  zLabel();
+}
+function zOpen(src, capEl) {
+  Z.cap = capEl ? capEl.textContent.trim().slice(0, 60) : "";
+  Z.el.hidden = false; document.documentElement.style.overflow = "hidden";
+  Z.img.src = src; Z.img.alt = Z.cap || "Figure"; zSet(1); Z.sc.scrollTop = 0; Z.sc.scrollLeft = 0; $("#zdone").focus();
+  const hint = $("#zhint"); hint.style.opacity = 1; clearTimeout(Z.ht); Z.ht = setTimeout(() => hint.style.opacity = 0, 2200);
+}
+function zClose() { if (Z.el.hidden) return; Z.el.hidden = true; document.documentElement.style.overflow = ""; }
+$("#zdone").onclick = zClose;
+$("#zin").onclick = () => zSet(Z.z * 1.5);
+$("#zout").onclick = () => zSet(Z.z / 1.5);
+addEventListener("keydown", e => {
+  if (Z.el.hidden) return;
+  if (e.key === "Escape") zClose(); else if (e.key === "+" || e.key === "=") zSet(Z.z * 1.25); else if (e.key === "-") zSet(Z.z / 1.25);
+});
+let g0 = 1;
+Z.sc.addEventListener("gesturestart", e => { e.preventDefault(); g0 = Z.z; });
+Z.sc.addEventListener("gesturechange", e => { e.preventDefault(); const r = Z.sc.getBoundingClientRect(); zSet(g0 * e.scale, e.clientX - r.left, e.clientY - r.top); });
+Z.sc.addEventListener("gestureend", e => e.preventDefault());
+const pts = new Map(); let d0 = 0, z0 = 1, lastTap = 0;
+const dist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+Z.sc.addEventListener("pointerdown", e => { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pts.size === 2 && !("ongesturechange" in window)) { d0 = dist(); z0 = Z.z; } });
+Z.sc.addEventListener("pointermove", e => {
+  if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pts.size === 2 && d0 && !("ongesturechange" in window)) { const [a, b] = [...pts.values()], r = Z.sc.getBoundingClientRect(); zSet(z0 * dist() / d0, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); }
+});
+const up = e => {
+  if (pts.size === 1 && e.type === "pointerup") {
+    const t = Date.now(), r = Z.sc.getBoundingClientRect();
+    if (t - lastTap < 300) { zSet(Z.z > 1.05 ? 1 : 2.5, e.clientX - r.left, e.clientY - r.top); lastTap = 0; } else lastTap = t;
+  }
+  pts.delete(e.pointerId); if (pts.size < 2) d0 = 0;
+};
+Z.sc.addEventListener("pointerup", up); Z.sc.addEventListener("pointercancel", up);
+Z.sc.addEventListener("wheel", e => { if (!e.ctrlKey) return; e.preventDefault(); const r = Z.sc.getBoundingClientRect(); zSet(Z.z * (e.deltaY < 0 ? 1.1 : 0.9), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+
+/* Visual recall: how this book is read (chapter sheet = topic) */
+window.RECALL_ADAPTER = {
+  book: "img", name: "Imaging Tips & Tricks", display: "var(--serif)", wrap: "txt",
+  get accent() { const s = D && D.sheets[this.current() || ""]; return s ? nbOf(s).c : "#0e6e7a"; },
+  main: () => view,
+  current() {
+    if (!D) return null;
+    const h = location.hash.slice(1);
+    const s = h.startsWith("s-") && D.sheets[h.slice(2)];
+    return s && isCh(s) ? s.id : null;
+  },
+  ready(id) { const a = document.getElementById("txt"); return curSheet === id && !!a && !!a.firstElementChild && !(a.children.length === 1 && a.firstElementChild.matches("p.empty")); },
+  nav: id => "#s-" + id,
+  info() { const s = D.sheets[this.current()]; if (!s) return {}; const g = grp(s), n = D.nbx[g.nb]; return { title: s.t, eyebrow: `${n.r} · ${n.t} · ${gname(g)}${s.n ? " · " + s.n : ""}` }; },
+  parts() { return [{ title: "", els: [document.getElementById("txt")] }]; },
+  list: () => D ? D.order.map(id => D.sheets[id]).filter(isCh).map(s => { const g = grp(s), n = D.nbx[g.nb]; return { id: s.id, t: s.t, n: s.n, sec: g.id, secT: `${n.r} · ${n.t} · ${gname(g)}` }; }) : [],
+  mount() { const a = view.querySelector(".shh .acts"); return a ? { top: a, bottom: view.querySelector(".pn2") } : null; },
+  home: () => view.querySelector("#hf"),
+  cfg: {
+    head: "h4, p.bt", key: "b, strong, td:first-child", label: "p.bt, h4", hl: "mark.sh",
+    skip: "p.src, .sp, .ad, .rq-btn, .rq-end",
+    must: [["aside.box", "label"]],
+    figBox: "figure"
+  }
+};
+}
+
+</script>
+<script src="../lib.js" data-book="img"></script>
+</body>
+</html>
