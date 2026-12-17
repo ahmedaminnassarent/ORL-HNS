@@ -1,4 +1,4 @@
-/* ORL-HNS Library: shared layer loaded by each book (sb/, na/, atlas/, utd/, nac/, img/, op/).
+/* ORL-HNS Library: shared layer loaded by each book (sb/, na/, atlas/, utd/, nac/, img/, op/, qa/).
    It also carries the Visual recall engine (end of file), started for the book that defines RECALL_ADAPTER.
    Adds the Library button and book switcher, remembers where you are in each book,
    links each NA Synopsis chapter to the same Visual Atlas topic (and back),
@@ -23,9 +23,10 @@
     utd:   { name: "Clinical Notebook", sub: "From UpToDate · six volumes, 73 chapters",  c: "#55306b" },
     nac:   { name: "NA Comprehensive", sub: "Six clinical notebooks · 571 chapters", c: "#8a4b14" },
     img:   { name: "Imaging Tips & Tricks", sub: "Eleven sections · 147 illustrated sheets", c: "#47505c" },
-    op:    { name: "Operative Notebooks", sub: "Thirteen notebooks · 209 chapters", c: "#4a5d23" }
+    op:    { name: "Operative Notebooks", sub: "Thirteen notebooks · 209 chapters", c: "#4a5d23" },
+    qa:    { name: "Exam Q&A Notebook", sub: "Nine volumes · 442 items · 1,200 rapid pairs", c: "#3d3f8f" }
   };
-  const ORDER = ["sb", "na", "atlas", "utd", "nac", "img", "op"];
+  const ORDER = ["sb", "na", "atlas", "utd", "nac", "img", "op", "qa"];
   const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h3.5v15H4zM9.5 3h3.5v16.5H9.5zM15 5.2l3.3-.9 3.3 14.4-3.3.8z"/><path d="M2.5 20.5h19"/></svg>';
 
   /* ---------- Library button in the book's top bar ---------- */
@@ -43,7 +44,7 @@
       const h2 = $("#app h2.ct");
       if (h2) { const c = h2.cloneNode(true); const n = c.querySelector(".cn"); if (n) n.remove(); return tidy(c.textContent); }
     }
-    if (BOOK === "utd" || BOOK === "nac" || BOOK === "img" || BOOK === "op") { const h2 = $("#view .shh h2"); if (h2 && h2.dataset.label) return tidy(h2.dataset.label); }
+    if (BOOK === "utd" || BOOK === "nac" || BOOK === "img" || BOOK === "op" || BOOK === "qa") { const h2 = $("#view .shh h2"); if (h2 && h2.dataset.label) return tidy(h2.dataset.label); }
     return tidy(($("#ttl") || {}).textContent);
   }
   let recT = 0;
@@ -64,7 +65,7 @@
   let sheet = null;
   function rows() {
     const last = get("last", {});
-    const lib = `<a href="../index.html"><span class="libsheet-ic">${ICON}</span><span class="libsheet-tx"><b>Library</b><small>All seven books · search everything</small></span><span class="libsheet-go" aria-hidden="true">›</span></a>`;
+    const lib = `<a href="../index.html"><span class="libsheet-ic">${ICON}</span><span class="libsheet-tx"><b>Library</b><small>All eight books · search everything</small></span><span class="libsheet-go" aria-hidden="true">›</span></a>`;
     return lib + ORDER.map(k => {
       const b = BOOKS[k], here = k === BOOK, l = last[k];
       const href = here ? "#home" : `../${k}/index.html${l && l.h ? l.h : ""}`;

@@ -19,7 +19,7 @@
 <script>
 /* Reopened on a book's address (for example after a reload in the viewer): go back into that book. */
 (function(){ try{
-  var h = location.hash.slice(1), B = {sb:1, na:1, atlas:1, utd:1, nac:1, img:1, op:1};
+  var h = location.hash.slice(1), B = {sb:1, na:1, atlas:1, utd:1, nac:1, img:1, op:1, qa:1};
   if (B[h]) { location.replace(h + "/index.html"); return; }
   var cur = JSON.parse(localStorage.getItem("orllib.cur") || '""');
   if (h && h !== "library" && B[cur]) { location.replace(cur + "/index.html" + location.hash); return; }
@@ -38,7 +38,7 @@
 :root{
   --paper:#f6f4ef; --card:#ffffff; --ink:#1b1e24; --muted:#5d6370; --line:#e2ded5; --soft:#efebe3;
   --room:#151a23; --room2:#232c3a; --room-ink:#f1e8d4; --room-mut:#bdb5a5; --gold:#c9a253; --gold-d:#9a7630; --hl:rgba(222,180,60,.35);
-  --sb:#1f3e6e; --na:#7a1f2b; --atlas:#155f5b; --utd:#55306b; --nac:#8a4b14; --img:#47505c; --op:#4a5d23; --sbk:#2c5591; --nak:#a23444; --atlask:#1f7c76; --utdk:#7a4a96; --nack:#a8642a; --imgk:#66717f; --opk:#6b8235;
+  --sb:#1f3e6e; --na:#7a1f2b; --atlas:#155f5b; --utd:#55306b; --nac:#8a4b14; --img:#47505c; --op:#4a5d23; --qa:#3d3f8f; --sbk:#2c5591; --nak:#a23444; --atlask:#1f7c76; --utdk:#7a4a96; --nack:#a8642a; --imgk:#66717f; --opk:#6b8235; --qak:#5a5db5;
   --display:"EB Garamond", Garamond, "Iowan Old Style", Georgia, serif;
   --body:"Atkinson Hyperlegible", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --sat:env(safe-area-inset-top); --sab:env(safe-area-inset-bottom); --sal:env(safe-area-inset-left); --sar:env(safe-area-inset-right);
@@ -46,10 +46,10 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
   --paper:#0f1217; --card:#171b22; --ink:#ebe6dc; --muted:#a7a196; --line:#2a2f38; --soft:#1d222a; --room:#0b0e13; --room2:#1a2130;
-  --hl:rgba(216,180,106,.30); --sbk:#8fb0e6; --nak:#e3949d; --atlask:#7fcfc6; --utdk:#d0a8ea; --nack:#e3ad78; --imgk:#b9c3cf; --opk:#c5d98f; --gold-d:#d8b46a; color-scheme:dark}}
+  --hl:rgba(216,180,106,.30); --sbk:#8fb0e6; --nak:#e3949d; --atlask:#7fcfc6; --utdk:#d0a8ea; --nack:#e3ad78; --imgk:#b9c3cf; --opk:#c5d98f; --qak:#b9bcf0; --gold-d:#d8b46a; color-scheme:dark}}
 :root[data-theme=dark]{
   --paper:#0f1217; --card:#171b22; --ink:#ebe6dc; --muted:#a7a196; --line:#2a2f38; --soft:#1d222a; --room:#0b0e13; --room2:#1a2130;
-  --hl:rgba(216,180,106,.30); --sbk:#8fb0e6; --nak:#e3949d; --atlask:#7fcfc6; --utdk:#d0a8ea; --nack:#e3ad78; --imgk:#b9c3cf; --opk:#c5d98f; --gold-d:#d8b46a; color-scheme:dark}
+  --hl:rgba(216,180,106,.30); --sbk:#8fb0e6; --nak:#e3949d; --atlask:#7fcfc6; --utdk:#d0a8ea; --nack:#e3ad78; --imgk:#b9c3cf; --opk:#c5d98f; --qak:#b9bcf0; --gold-d:#d8b46a; color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.55 var(--body);overflow-x:clip}
@@ -171,9 +171,9 @@ footer p{margin:4px auto;max-width:36em}
 <body>
 <header class="room">
   <h1>ORL-HNS Library</h1>
-  <p class="lede">Seven notebooks in one app, with one search across all of them.</p>
+  <p class="lede">Eight notebooks in one app, with one search across all of them.</p>
   <p class="by">Created by Ahmed Amin Nassar</p>
-  <div class="shelf" role="group" aria-label="The seven books">
+  <div class="shelf" role="group" aria-label="The eight books">
     <div class="row">
     <div class="vols">
       <a class="book" href="sb/index.html" style="--bc:var(--sb);--h:clamp(196px,55vw,226px)" aria-label="Open the ORL-HNS SB Notebook">
@@ -216,6 +216,11 @@ footer p{margin:4px auto;max-width:36em}
         <svg class="em" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33l12.5-12.5"/><path d="M19.5 20.5 29 8.5c1.8-2.2 4.6-.6 3.6 2L25 24.5z"/><path d="M11 29l2 2"/></svg>
         <span class="vt">Operative</span><span class="ed">Myers 3e</span><span class="bd"></span>
       </a>
+      <a class="book" href="qa/index.html" style="--bc:var(--qa);--h:clamp(204px,57vw,236px)" aria-label="Open the Exam Q and A Notebook">
+        <span class="bd"></span>
+        <svg class="em" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 8h28v18H18l-7 6v-6H6z"/><path d="M16.5 13.5a3.5 3.5 0 1 1 4.9 3.2c-1 .45-1.4 1.1-1.4 2.1"/><path d="M20 22.4v.1"/></svg>
+        <span class="vt">Exam Q&amp;A</span><span class="ed">MSc · MD</span><span class="bd"></span>
+      </a>
     </div>
     <div class="plank" aria-hidden="true"></div>
     </div>
@@ -225,10 +230,10 @@ footer p{margin:4px auto;max-width:36em}
 
 <main>
   <section class="find" aria-labelledby="h-find">
-    <h2 id="h-find">Search all seven books</h2>
+    <h2 id="h-find">Search all eight books</h2>
     <form class="sbox" id="sf" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-      <label for="q" style="position:absolute;left:-9999px">Search all seven books</label>
+      <label for="q" style="position:absolute;left:-9999px">Search all eight books</label>
       <input id="q" type="search" placeholder="Topic, sheet, chapter or index term" autocomplete="off" enterkeyhint="search">
       <button class="x" id="qx" type="button" aria-label="Clear the search" hidden>×</button>
     </form>
@@ -292,6 +297,13 @@ footer p{margin:4px auto;max-width:36em}
         <div class="vl" id="opvols"></div>
         <nav class="ql" aria-label="Operative Notebooks"><a class="open" href="op/index.html">Open</a><a href="op/index.html#contents">Contents</a><a href="op/index.html#az">Chapters A–Z</a><a href="op/index.html#search">Full-text search</a><a href="op/index.html#saved">Saved</a></nav>
       </article>
+      <article class="card bk" style="--bc:var(--qa)">
+        <header><span class="sp" aria-hidden="true"></span><div><h3>Exam Q&amp;A Notebook</h3><small>Oral, clinical and operative examination · MSc and MD</small></div></header>
+        <p>Seven subspecialty volumes of examination items, each run the way an examiner runs it: the opening question, probes up to a challenge, must-not-miss points, a model answer in three layers and a marking grid. Two companions add 80 hard oral questions and a rapid review of board-style pairs. Every answer cites its source page.</p>
+        <div class="stat"><div><b>9</b>volumes</div><div><b>442</b>items</div><div><b>1,200</b>rapid pairs</div><div><b>4</b>levels</div></div>
+        <div class="vl" id="qavols"></div>
+        <nav class="ql" aria-label="Exam Q and A Notebook"><a class="open" href="qa/index.html">Open</a><a href="qa/index.html#contents">Contents</a><a href="qa/index.html#az">Items A–Z</a><a href="qa/index.html#search">Full-text search</a><a href="qa/index.html#saved">Saved</a></nav>
+      </article>
     </div>
   </section>
 
@@ -303,6 +315,7 @@ footer p{margin:4px auto;max-width:36em}
       <div><span class="pair" aria-hidden="true"><i style="--bc:var(--nac)"></i><i style="--bc:var(--na)"></i></span><p>The North America Comprehensive Notebook and the NA Synopsis both come from the Otolaryngologic Clinics of North America: the Synopsis summarises each article, the Comprehensive Notebook keeps the full clinical notebooks, region by region. A search here shows both.</p></div>
       <div><span class="pair" aria-hidden="true"><i style="--bc:var(--img)"></i><i style="--bc:var(--atlas)"></i></span><p>Imaging Tips &amp; Tricks and the Visual Atlas go region by region: the Atlas draws the anatomy, the imaging notebook shows it on CT and MRI. A search here shows both.</p></div>
       <div><span class="pair" aria-hidden="true"><i style="--bc:var(--op)"></i><i style="--bc:var(--sb)"></i></span><p>The Operative Notebooks pair with the SB Notebook: read the disease in Scott-Brown, then the operation step by step, with the reason for each step. A search here shows both.</p></div>
+      <div><span class="pair" aria-hidden="true"><i style="--bc:var(--qa)"></i><i style="--bc:var(--sb)"></i></span><p>The Exam Q&amp;A Notebook cites Scott-Brown's 9th edition chapter by chapter and page by page, and the SB Notebook follows the same edition: learn a topic in one, then test yourself on it in the other.</p></div>
       <div><span class="pair" aria-hidden="true"><i style="--bc:var(--sb)"></i></span><p>The SB Notebook follows Scott-Brown's 9th edition and is arranged by setting: the outpatient clinic, then the operating room.</p></div>
       <div><span class="pair" aria-hidden="true"><i style="--bc:var(--gold)"></i></span><p>Each book keeps its own saved items, text size and theme. The books button in its top bar opens the Library and takes you to another book where you left it.</p></div>
     </div>
@@ -332,11 +345,13 @@ const BK = {
   utd:   { name: "Clinical Notebook", full: "ENT Clinical Notebook", c: "var(--utd)", deep: "#search" },
   nac:   { name: "NA Comprehensive", full: "North America Comprehensive Notebook", c: "var(--nac)", deep: "#search" },
   img:   { name: "Imaging", full: "Imaging Tips & Tricks", c: "var(--img)", deep: "#search" },
-  op:    { name: "Operative", full: "Operative Notebooks", c: "var(--op)", deep: "#search" }
+  op:    { name: "Operative", full: "Operative Notebooks", c: "var(--op)", deep: "#search" },
+  qa:    { name: "Exam Q&A", full: "Exam Q&A Notebook", c: "var(--qa)", deep: "#search" }
 };
-const ORDER = ["sb", "na", "atlas", "utd", "nac", "img", "op"];
+const ORDER = ["sb", "na", "atlas", "utd", "nac", "img", "op", "qa"];
 const VOLS = [["s1","I","Otology & Neurotology","#11717f"],["s2","II","Rhinology, Allergy & Anterior Skull Base","#1d7a4c"],["s3","III","Laryngology, Voice & Airway","#b8650f"],["s4","IV","Head & Neck Surgery and Oncology","#7a1f2b"],["s5","V","Paediatric Otolaryngology","#6a3fa0"],["s6","VI","General Otolaryngology","#1f4e8c"]];
 $("#uvols").innerHTML = [["v1","I","The Ear"],["v2","II","Nose & Sinuses"],["v3","III","Pharynx, Tonsils & Sleep"],["v4","IV","Neck & Salivary Glands"],["v5","V","Thyroid & Parathyroid"],["v6","VI","Head & Neck Oncology"]].map(([k, n, t]) => `<a href="utd/index.html#g-${k}" style="--vc:var(--utd)"><i></i><b>${n}</b><span>${esc(t)}</span></a>`).join("");
+$("#qavols").innerHTML = [["v1", "1", "Otology & Lateral Skull Base", "#1565c0"], ["v2", "2", "Rhinology & Anterior Skull Base", "#2e7d32"], ["v3", "3", "Pharynx, Oral Cavity & Sleep", "#c62828"], ["v4", "4", "Laryngology", "#6a1b9a"], ["v5", "5", "Head & Neck and Endocrine", "#00838f"], ["v6", "6", "Paediatric ORL", "#ef6c00"], ["v7", "7", "General ORL, Emergencies & Facial Plastics", "#6d4c41"], ["h", "H", "Hard oral questions", "#8a2846"], ["r", "R", "Rapid review", "#9a6a00"]].map(([k, n, t, c]) => `<a href="qa/index.html#n-${k}" style="--vc:${c}"><i></i><b>${n}</b><span>${esc(t)}</span></a>`).join("");
 $("#opvols").innerHTML = [["n1", "1", "Larynx and trachea", "#1f5aa0"], ["n2", "2", "Oral cavity and pharynx", "#c62828"], ["n3", "3", "Sleep surgery", "#5e35b1"], ["n4", "4", "Neck", "#2e7d32"], ["n5", "5", "Thyroid and parathyroid", "#00838f"], ["n6", "6", "Salivary glands", "#a86a2e"], ["n7", "7", "Nose and paranasal sinuses", "#ef6c00"], ["n8", "8", "Cranial base", "#6a1b9a"], ["n9", "9", "Otology and neurotology", "#3949ab"], ["n10", "10", "Orbit", "#00695c"], ["n11", "11", "Facial plastic and reconstructive surgery", "#8d6e00"], ["n12", "12", "Facial skeleton", "#455a64"], ["n13", "13", "Paediatric otolaryngology", "#d81b60"]].map(([k, n, t, c]) => `<a href="op/index.html#n-${k}" style="--vc:${c}"><i></i><b>${n}</b><span>${esc(t)}</span></a>`).join("");
 $("#imvols").innerHTML = [["s1", "1", "Foundations", "#5e35b1"], ["s2", "2", "Ear & temporal bone", "#a86a2e"], ["s3", "3", "Nose, sinuses & anterior skull base", "#2e7d32"], ["s4", "4", "PPF, skull base & cranial nerves", "#00838f"], ["s5", "5", "Orbit", "#1565c0"], ["s6", "6", "Facial trauma", "#ef6c00"], ["s7", "7", "Pharynx & oral cavity", "#c62828"], ["s8", "8", "Larynx", "#6a1b9a"], ["s9", "9", "Neck", "#d81b60"], ["s10", "10", "Cancer staging (AJCC 8)", "#37474f"], ["s11", "11", "Review", "#455a64"]].map(([k, n, t, c]) => `<a href="img/index.html#n-${k}" style="--vc:${c}"><i></i><b>${n}</b><span>${esc(t)}</span></a>`).join("");
 $("#ncvols").innerHTML = [["ear", "I", "The Ear", "#11717f"], ["nose", "II", "Nose & Sinuses", "#1d7a4c"], ["lar", "III", "Laryngology & the Voice", "#b8650f"], ["hn", "IV", "Head & Neck Surgery", "#7a1f2b"], ["ped", "V", "Pediatric Otolaryngology", "#6a3fa0"], ["gen", "VI", "General ENT", "#1f4e8c"]].map(([k, n, t, c]) => `<a href="nac/index.html#n-${k}" style="--vc:${c}"><i></i><b>${n}</b><span>${esc(t)}</span></a>`).join("");
@@ -348,7 +363,7 @@ const norm = s => { let o = ""; for (const c of s) { let m = NM[c]; if (m === un
 
 /* ---------- the combined index ---------- */
 let IX = null, E = null;
-const LBL = { sb: {}, na: {}, atlas: {}, utd: {}, nac: {}, img: {}, op: {} };
+const LBL = { sb: {}, na: {}, atlas: {}, utd: {}, nac: {}, img: {}, op: {}, qa: {} };
 const GEN = {
   sb: { home: "Title page", contents: "Contents", "part-a": "Outpatient clinic", "part-b": "Operating room", search: "Search", index: "A–Z index", saved: "Saved", about: "About" },
   na: { home: "Title page", contents: "Contents", index: "Index of terms", review: "Recall review", tools: "Clinic scores", saved: "Saved", about: "About", search: "Search" },
@@ -356,6 +371,7 @@ const GEN = {
   nac: { home: "Title page", contents: "Contents", search: "Search", az: "Chapters A–Z", saved: "Saved" },
   img: { home: "Title page", contents: "Contents", search: "Search", az: "Sheets A–Z", saved: "Saved" },
   op: { home: "Title page", contents: "Contents", search: "Search", az: "Chapters A–Z", saved: "Saved" },
+  qa: { home: "Title page", contents: "Contents", search: "Search", az: "Items A–Z", saved: "Saved" },
   atlas: { home: "Title page", sections: "Contents", algs: "Site algorithms", ops: "Surgical atlas", viva: "Viva review", tools: "Clinic tools", saved: "Saved", cls: "Classifications" }
 };
 function build(d) {
@@ -409,6 +425,14 @@ function build(d) {
     op.nbs.forEach(([id, r, t]) => { LBL.op["n-" + id] = `Notebook ${r} · ${t}`; add("op", "Notebook", t, `Operative notebook ${r} of 13`, "#n-" + id, "", 22); });
     for (const [gid, [nb, t]] of Object.entries(op.gs)) { const N = NN[nb]; add("op", "Part", t, `Notebook ${N[1]} · ${N[2]}`, "#g-" + gid, "", 24); LBL.op["g-" + gid] = t; }
     for (const [sid, [nb, n, t, gl]] of Object.entries(op.ch)) { const N = NN[nb]; add("op", n === "Focus" ? "Focus page" : "Chapter", t, `${N[1]} · ${N[2]} · ${gl}${n === "Focus" ? "" : " · " + n}`, "#s-" + sid, op.hd[sid], 30); LBL.op["s-" + sid] = t; }
+  }
+  const qa = d.qa;
+  if (qa) {
+    const NN = Object.fromEntries(qa.nbs.map(n => [n[0], n]));
+    const vn = N => isNaN(+N[1]) ? N[2] : `Vol ${N[1]} · ${N[2]}`;
+    qa.nbs.forEach(([id, r, t]) => { LBL.qa["n-" + id] = vn([id, r, t]); add("qa", isNaN(+r) ? "Companion" : "Volume", t, "Exam Q&A Notebook", "#n-" + id, "", 22); });
+    for (const [gid, [nb, t]] of Object.entries(qa.gs)) { const N = NN[nb]; if (!N) continue; add("qa", "Part", t, vn(N), "#g-" + gid, "", 24); LBL.qa["g-" + gid] = t; }
+    for (const [sid, [nb, n, t, gl, ty]] of Object.entries(qa.ch)) { const N = NN[nb]; if (!N) continue; add("qa", ty || "Item", t, `${vn(N)} · ${gl}${n ? " · " + n : ""}`, "#s-" + sid, qa.hd[sid], 30); LBL.qa["s-" + sid] = t; }
   }
 }
 function loadIx() {
