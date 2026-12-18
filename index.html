@@ -596,18 +596,23 @@ try { if ("serviceWorker" in navigator && location.protocol === "https:" && !/cl
         return cache.keys().then(function (reqs) {
           var have = {}; reqs.forEach(function (q) { have[q.url] = 1; });
           var paths = Object.keys(man.files);
-          reqs.forEach(function (q) { if (q.url.indexOf(base) === 0) { var p = q.url.slice(base.length); if (p && !man.files[p]) cache.delete(q); } });
+          /* files the new copy no longer has are removed only once the new copy is complete */
+          var stale = reqs.filter(function (q) { if (q.url.indexOf(base) !== 0) return false; var p = q.url.slice(base.length); return p && !man.files[p]; });
+          var tidy = function () { stale.forEach(function (q) { cache.delete(q); }); };
+          var save = function () { try { localStorage.setItem(CACHE + ".h", JSON.stringify(old)); } catch (e) {} };
           var todo = paths.filter(function (p) { return !have[base + p] || old[p] !== man.files[p][0]; });
+          /* text and pictures first, the pages that use them last */
+          todo.sort(function (a, b) { return (/\.html$/.test(a) ? 1 : 0) - (/\.html$/.test(b) ? 1 : 0); });
           var first = !Object.keys(old).length || todo.length > paths.length * 0.9;
           saveFonts(man.fonts);
-          if (!todo.length) return;
+          if (!todo.length) { tidy(); return; }
           var total = 0, got = 0, done = 0, fail = 0;
           todo.forEach(function (p) { total += man.files[p][1]; });
           var draw = function () {
             var pct = Math.round(100 * got / Math.max(1, total));
             toast(first
               ? "<b>Saving the app for offline use</b>" + done + " of " + todo.length + " files · " + mb(got) + " of " + mb(total) + "<br><small>Keep the app open until this finishes.</small>"
-              : "<b>Updating the offline copy</b>" + done + " of " + todo.length + " changed files", pct, true);
+              : "<b>Updating the offline copy</b>" + done + " of " + todo.length + " changed files<br><small>You can keep reading. If you close the app, it carries on next time.</small>", pct, true);
           };
           draw();
           var queue = todo.slice();
@@ -617,11 +622,12 @@ try { if ("serviceWorker" in navigator && location.protocol === "https:" && !/cl
               if (!r.ok) throw 0;
               var jobs = [cache.put(base + p, r.clone())];
               if (p === "index.html") jobs.push(cache.put(base, r.clone()));
-              return Promise.all(jobs).then(function () { old[p] = man.files[p][0]; got += man.files[p][1]; });
+              return Promise.all(jobs).then(function () { old[p] = man.files[p][0]; got += man.files[p][1]; if (done % 8 === 0) save(); });
             }).catch(function () { fail++; }).then(function () { done++; if (done % 4 === 0 || done === todo.length) draw(); return worker(); });
           };
           return Promise.all([worker(), worker(), worker(), worker()]).then(function () {
-            try { localStorage.setItem(CACHE + ".h", JSON.stringify(old)); } catch (e) {}
+            save();
+            if (!fail) tidy();
             if (fail) toast("<b>Saved " + (todo.length - fail) + " of " + todo.length + " files</b><small>Some files could not be saved. Open the app again while online to finish.</small>", null, true);
             else if (first) toast("<b>Ready offline ✓</b>All " + paths.length + " files (" + mb(total) + ") are saved on this device. From now on it opens with no internet.", 100, false);
             else toast("<b>Offline copy updated ✓</b>" + todo.length + " files changed. Close the app and open it again to see them.", 100, false);

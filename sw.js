@@ -23,6 +23,12 @@ self.addEventListener("fetch", function (e) {
   var scope = self.registration.scope;
   if (u.href.indexOf(scope) !== 0) return;
   var key = u.origin + u.pathname;
+  /* Pages, their text bundles and scripts: the newest copy while online, so a page never meets text from another
+     version halfway through an update; the saved copy when offline or when the network is slow. */
+  if (req.mode === "navigate" || /(\.html|\.json|\.js|\/)$/.test(u.pathname)) {
+    e.respondWith(fresh(req, u, key, scope));
+    return;
+  }
   e.respondWith(caches.open(CACHE).then(function (c) {
     return c.match(key).then(function (hit) {
       if (hit) return hit;
@@ -35,3 +41,34 @@ self.addEventListener("fetch", function (e) {
     });
   }));
 });
+
+function fresh(req, u, key, scope) {
+  return caches.open(CACHE).then(function (c) {
+    var saved = function () {
+      return c.match(key).then(function (hit) {
+        if (hit || key.charAt(key.length - 1) !== "/") return hit;
+        return c.match(key + "index.html");
+      });
+    };
+    var net = fetch(u.href, { cache: "no-cache", credentials: "same-origin" }).then(function (r) {
+      if (!r || !r.ok) return null;
+      if (r.redirected) r = new Response(r.body, { status: r.status, statusText: r.statusText, headers: r.headers });
+      var copy = r.clone();
+      c.put(key, copy.clone()).catch(function () {});
+      if (key.charAt(key.length - 1) === "/") c.put(key + "index.html", copy).catch(function () {});
+      return r;
+    }).catch(function () { return null; });
+    var slow = new Promise(function (res) { setTimeout(function () { res("slow"); }, 4000); });
+    return Promise.race([net, slow]).then(function (r) {
+      if (r && r !== "slow") return r;
+      return saved().then(function (hit) {
+        if (hit) return hit;
+        return net.then(function (r2) {
+          if (r2) return r2;
+          if (req.mode === "navigate") return c.match(scope + "index.html").then(function (h3) { return h3 || Response.error(); });
+          return fetch(req).catch(function () { return Response.error(); });
+        });
+      });
+    });
+  });
+}
