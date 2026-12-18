@@ -293,15 +293,26 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const store = {
   get(k, d) { try { const v = localStorage.getItem("qanb." + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem("imgnb." + k, JSON.stringify(v)); } catch (e) {} }
+  set(k, v) { try { localStorage.setItem("qanb." + k, JSON.stringify(v)); } catch (e) {} }
 };
 const ROMAN = ["", "I", "II", "III", "IV", "V", "VI"];
 let D = null, TXT = null, NAV = 0;
 const view = $("#view");
 Promise.resolve().then(() => JSON.parse(document.getElementById("qadata").textContent)).then(d => {
-  D = d; D.nbx = {}; D.nbs.forEach((n, i) => { n.i = i + 1; D.nbx[n.id] = n; }); route();
+  D = d; D.nbx = {}; D.nbs.forEach((n, i) => { n.i = i + 1; D.nbx[n.id] = n; }); rescue(); route();
 }).catch(() => { view.innerHTML = `<div class="col"><p class="empty">The contents could not load. Check the connection and reopen the app.</p></div>`; });
 
+/* Saves made before the storage fix went under the Imaging book's keys: take back this book's ids once. */
+function rescue() {
+  try {
+    for (const k of ["saved", "recent"]) {
+      if (localStorage.getItem("qanb." + k) !== null) continue;
+      const v = JSON.parse(localStorage.getItem("imgnb." + k) || "[]");
+      const mine = Array.isArray(v) ? v.filter(id => D.sheets[id]) : [];
+      if (mine.length) localStorage.setItem("qanb." + k, JSON.stringify(mine));
+    }
+  } catch (e) {}
+}
 const grp = s => D.groups[s.g];
 const nbOf = s => D.nbx[grp(s).nb];
 const gname = g => g.n && g.n !== g.t ? `${g.n} · ${g.t}` : g.t;
