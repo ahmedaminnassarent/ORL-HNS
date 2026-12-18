@@ -12,7 +12,7 @@ the Operative Notebooks and the Exam Q&A Notebook.
 1. Open the address above in Safari while online.
 2. Tap Share, then Add to Home Screen.
 3. Open the app from the new Home Screen icon and leave it open until it says "Ready offline".
-   It saves all 478 files (106 MB) on the phone. After that it works with no internet.
+   It saves all 1117 files (119 MB) on the phone. After that it works with no internet.
 
 ## Publishing
 GitHub Pages serves this repository: Settings > Pages > Branch `main`, folder `/ (root)`.
