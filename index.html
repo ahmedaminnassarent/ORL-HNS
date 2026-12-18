@@ -588,7 +588,7 @@ try { if ("serviceWorker" in navigator && location.protocol === "https:" && !/cl
   }
 
   function run() {
-    navigator.serviceWorker.register("sw.js").catch(function () {});
+    navigator.serviceWorker.register("sw.js").then(function (r) { try { r.update(); } catch (e) {} }).catch(function () {});   /* pick up a new service worker straight away */
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
     var old = {}; try { old = JSON.parse(localStorage.getItem(CACHE + ".h") || "{}") || {}; } catch (e) {}
     fetch("offline.json?offv=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (man) {
